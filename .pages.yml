@@ -2899,35 +2899,249 @@ content:
                 label: Reference URL
                 type: string
 
+  # ==========================================================
+  # TOTAL TOOL — DATA DASHBOARD
+  # ==========================================================
+
   - name: totaltool-data-dashboard
-    label: "TOTAL - Data Dashboard"
+    label: TOTAL — Data Dashboard
     type: file
     path: content/totaltool-data-dashboard.yml
+
     fields:
+
       - name: navigation
-        label: Navigation
+        label: Project Navigation
         type: object
+        fields:
+          - name: brand
+            label: Project Name
+            type: string
+
+          - name: brand_subtitle
+            label: Brand Subtitle
+            type: string
+
+          - name: links
+            label: Navigation Links
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Link Label
+                type: string
+
+              - name: url
+                label: Page URL
+                type: string
+
       - name: hero
         label: Page Header
         type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+
+          - name: title
+            label: Page Title
+            type: string
+
+          - name: subtitle
+            label: Page Subtitle
+            type: text
+
       - name: introduction
-        label: Introduction
+        label: Historical Records Introduction
         type: object
+        fields:
+          - name: eyebrow
+            label: Section Label
+            type: string
+
+          - name: title
+            label: Section Heading
+            type: string
+
+          - name: description
+            label: Description
+            type: text
+
+          - name: year_label
+            label: Year Selector Label
+            type: string
+
       - name: closure
         label: Closure History
         type: object
+        fields:
+          - name: eyebrow
+            label: Section Label
+            type: string
+
+          - name: title
+            label: Section Heading
+            type: string
+
+          - name: subtitle
+            label: Section Subtitle
+            type: string
+
+          - name: season_suffix
+            label: Season Label
+            type: string
+
+          - name: no_closure_text
+            label: No Closure Message
+            type: text
+
+          - name: closure_prefix
+            label: Closure Message Introduction
+            type: text
+
+          - name: closure_between
+            label: Closure Date Separator
+            type: string
+
+          - name: notice_label
+            label: Federal Register Notice Link Label
+            type: string
+
+          - name: source_label
+            label: Closure Information Source
+            type: string
+
+          - name: source_url
+            label: Closure Information Source URL
+            type: string
+
       - name: environment
         label: Environmental Conditions
         type: object
+        fields:
+          - name: eyebrow
+            label: Section Label
+            type: string
+
+          - name: title
+            label: Section Heading
+            type: string
+
+          - name: subtitle
+            label: Section Subtitle
+            type: string
+
+          - name: season_suffix
+            label: Season Label
+            type: string
+
+          - name: table
+            label: Environmental Table Column Headings
+            type: object
+            fields:
+              - name: month
+                label: Month Column
+                type: string
+
+              - name: status
+                label: El Niño Status Column
+                type: string
+
+              - name: forecast
+                label: El Niño Forecast Column
+                type: string
+
+              - name: temperature
+                label: Sea Surface Temperature Column
+                type: string
+
+              - name: anomaly
+                label: Temperature Anomaly Column
+                type: string
+
       - name: bycatch
-        label: TOTAL Bycatch Tool
+        label: TOTAL Bycatch Avoidance Tool
         type: object
+        fields:
+          - name: eyebrow
+            label: Section Label
+            type: string
+
+          - name: title
+            label: Section Heading
+            type: string
+
+          - name: subtitle
+            label: Section Subtitle
+            type: string
+
+          - name: description
+            label: TOTAL Indicator Description
+            type: text
+
+          - name: missing_image
+            label: Missing Indicator Plot Message
+            type: string
+
       - name: maps
         label: Monthly Sea Surface Maps
         type: object
+        fields:
+          - name: eyebrow
+            label: Section Label
+            type: string
+
+          - name: title
+            label: Section Heading
+            type: string
+
+          - name: previous_label
+            label: Previous Map Button
+            type: string
+
+          - name: next_label
+            label: Next Map Button
+            type: string
+
+          - name: sst
+            label: Sea Surface Temperature Maps
+            type: object
+            fields:
+              - name: title
+                label: Map Title
+                type: string
+
+              - name: description
+                label: Map Description
+                type: text
+
+          - name: anomaly
+            label: Sea Surface Temperature Anomaly Maps
+            type: object
+            fields:
+              - name: title
+                label: Map Title
+                type: string
+
+              - name: description
+                label: Map Description
+                type: text
+
+          - name: missing_image
+            label: Missing Map Message
+            type: string
+
       - name: disclaimer
-        label: Disclaimer
+        label: Data Use & Disclaimer
         type: object
+        fields:
+          - name: title
+            label: Disclaimer Heading
+            type: string
+
+          - name: text
+            label: Disclaimer Text
+            type: text
 
   - name: totaltool-environmental-history
     label: "TOTAL - Historical Environmental Data"
