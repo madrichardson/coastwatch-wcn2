@@ -1,0 +1,656 @@
+/* ==========================================================
+   SECURE ERDDAP AUTOMATION PROJECT
+   Modern CoastWatch Project Styling
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. PAGE CONTAINER & VARIABLES
+   ---------------------------------------------------------- */
+
+.course-slides-page {
+  --course-slides-navy: #123B5D;
+  --course-slides-blue: #176A91;
+  --course-slides-teal: #168C96;
+  --course-slides-pale: #EAF3F7;
+  --course-slides-border: #DCE7ED;
+  --course-slides-text: #293E4D;
+  --course-slides-muted: #536B7B;
+
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.25rem 1.75rem 4rem;
+
+  color: var(--course-slides-text);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+
+.course-slides-page *,
+.course-slides-page *::before,
+.course-slides-page *::after {
+  box-sizing: border-box;
+}
+
+
+.course-slides-page a {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+/* ----------------------------------------------------------
+   2. PROJECT NAVIGATION
+   ---------------------------------------------------------- */
+
+.course-slides-project-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+
+  padding: 0.65rem 0;
+  margin-bottom: 2rem;
+
+  border-bottom: 1px solid var(--course-slides-border);
+}
+
+
+.course-slides-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.75rem 1.1rem;
+
+  border-radius: 7px 7px 0 0;
+  background: transparent;
+
+  color: var(--course-slides-navy);
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none !important;
+}
+
+
+.course-slides-nav-link:hover {
+  background: var(--course-slides-pale);
+  color: var(--course-slides-blue);
+}
+
+
+.course-slides-nav-link.active,
+.course-slides-nav-link.active:hover {
+  background: var(--course-slides-navy);
+  color: #FFFFFF;
+}
+
+
+/* ----------------------------------------------------------
+   3. MODERN HERO
+   ---------------------------------------------------------- */
+
+.course-slides-hero-modern {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.05fr);
+
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+
+  padding: 2rem 0 3.5rem;
+}
+
+
+.course-slides-hero-content {
+  min-width: 0;
+  max-width: 600px;
+}
+
+
+.course-slides-eyebrow,
+.course-slides-section-eyebrow {
+  display: block;
+
+  color: var(--course-slides-teal);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+
+  margin-bottom: 0.9rem;
+}
+
+
+.course-slides-hero-content h1 {
+  color: var(--course-slides-navy);
+
+  font-size: clamp(2.1rem, 3.5vw, 3.35rem);
+  font-weight: 750;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+
+  margin: 0 0 1.2rem;
+}
+
+
+.course-slides-hero-subtitle {
+  color: var(--course-slides-blue);
+
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.5;
+
+  margin: 0 0 1rem;
+}
+
+
+.course-slides-hero-description {
+  color: var(--course-slides-muted);
+
+  font-size: 1rem;
+  line-height: 1.8;
+
+  margin: 0 0 1.75rem;
+}
+
+
+.course-slides-hero-image {
+  min-width: 0;
+  overflow: hidden;
+
+  background: var(--course-slides-pale);
+  border: 1px solid var(--course-slides-border);
+  border-radius: 14px;
+
+  box-shadow: 0 12px 35px rgba(18, 59, 93, 0.08);
+}
+
+
+.course-slides-hero-image img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+
+/* ----------------------------------------------------------
+   4. PRIMARY BUTTONS
+   ---------------------------------------------------------- */
+
+.course-slides-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.85rem 1.4rem;
+
+  border: 1px solid var(--course-slides-blue);
+  border-radius: 7px;
+
+  background: var(--course-slides-blue);
+  color: #FFFFFF !important;
+
+  font-size: 0.94rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none !important;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.course-slides-primary-button:hover {
+  background: var(--course-slides-navy);
+  border-color: var(--course-slides-navy);
+  color: #FFFFFF !important;
+
+  transform: translateY(-2px);
+}
+
+
+/* ----------------------------------------------------------
+   5. CONTENT SECTIONS
+   ---------------------------------------------------------- */
+
+.course-slides-section {
+  padding: 2.5rem 0;
+
+  border-top: 1px solid #E4EDF1;
+
+  scroll-margin-top: 100px;
+}
+
+
+.course-slides-section:last-child {
+  border-bottom: 1px solid #E4EDF1;
+}
+
+
+.course-slides-section-heading {
+  margin-bottom: 1.25rem;
+}
+
+
+.course-slides-section-heading h2 {
+  color: var(--course-slides-navy);
+
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+
+  margin: 0 0 0.75rem;
+}
+
+
+.course-slides-section-heading > p {
+  max-width: 950px;
+
+  color: var(--course-slides-muted);
+  line-height: 1.8;
+
+  margin-bottom: 0;
+}
+
+
+.course-slides-section-body {
+  max-width: 1050px;
+
+  color: var(--course-slides-text);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+
+.course-slides-section-body p {
+  margin: 0 0 1.25rem;
+}
+
+
+.course-slides-section-body p:last-child {
+  margin-bottom: 0;
+}
+
+
+.course-slides-section-body h3 {
+  color: var(--course-slides-navy);
+
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+
+  margin: 1.75rem 0 0.75rem;
+}
+
+
+.course-slides-section-body a,
+.course-slides-section-heading a {
+  color: var(--course-slides-blue);
+
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 106, 145, 0.35);
+  text-underline-offset: 3px;
+}
+
+
+.course-slides-section-body a:hover,
+.course-slides-section-heading a:hover {
+  color: var(--course-slides-navy);
+  text-decoration-color: currentColor;
+}
+
+
+.course-slides-section-body strong {
+  color: var(--course-slides-navy);
+  font-weight: 700;
+}
+
+
+/* ----------------------------------------------------------
+   6. PROJECT CARDS
+   ---------------------------------------------------------- */
+
+.course-slides-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+
+.course-slides-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  padding: 1.85rem;
+
+  background: #FFFFFF;
+
+  border: 1px solid var(--course-slides-border);
+  border-top: 4px solid var(--course-slides-teal);
+  border-radius: 12px;
+
+  box-shadow: 0 5px 22px rgba(18, 59, 93, 0.045);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+.course-slides-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 30px rgba(18, 59, 93, 0.09);
+}
+
+
+.course-slides-card-tag {
+  display: inline-block;
+
+  padding: 0.38rem 0.7rem;
+  margin-bottom: 1rem;
+
+  background: #EAF5F5;
+  border-radius: 5px;
+
+  color: var(--course-slides-teal);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+
+.course-slides-card h3 {
+  color: var(--course-slides-navy);
+
+  font-size: 1.35rem;
+  font-weight: 750;
+  line-height: 1.3;
+
+  margin: 0 0 0.85rem;
+}
+
+
+.course-slides-card-description {
+  flex-grow: 1;
+
+  color: var(--course-slides-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+
+  margin-bottom: 1.5rem;
+}
+
+
+.course-slides-card-description p {
+  margin: 0 0 1rem;
+}
+
+
+.course-slides-card-description p:last-child {
+  margin-bottom: 0;
+}
+
+
+.course-slides-card .course-slides-primary-button {
+  margin-top: auto;
+}
+
+
+/* ----------------------------------------------------------
+   7. CONTENT LISTS
+   ---------------------------------------------------------- */
+
+.course-slides-section-body ul,
+.course-slides-section-body ol {
+  padding-left: 1.65rem;
+  margin: 1.5rem 0;
+}
+
+
+.course-slides-section-body li {
+  padding-left: 0.5rem;
+  margin-bottom: 0.75rem;
+
+  line-height: 1.8;
+}
+
+
+.course-slides-section-body li::marker {
+  color: var(--course-slides-teal);
+  font-weight: 700;
+}
+
+
+.course-slides-section-body li p {
+  margin: 0;
+}
+
+
+/* ----------------------------------------------------------
+   8. CONTENT IMAGES
+   ---------------------------------------------------------- */
+
+.course-slides-section-body img {
+  display: block;
+
+  max-width: 100%;
+  height: auto;
+
+  margin: 1.5rem auto;
+
+  border: 1px solid var(--course-slides-border);
+  border-radius: 10px;
+}
+
+
+/* ----------------------------------------------------------
+   9. RESPONSIVE — TABLETS
+   ---------------------------------------------------------- */
+
+@media (max-width: 900px) {
+
+  .course-slides-page {
+    padding: 1rem 1.25rem 3rem;
+  }
+
+  .course-slides-hero-modern {
+    grid-template-columns: 1fr;
+
+    gap: 2rem;
+    padding: 1.5rem 0 3rem;
+  }
+
+  .course-slides-hero-content {
+    max-width: 750px;
+  }
+
+  .course-slides-hero-image {
+    max-width: 850px;
+  }
+
+  .course-slides-hero-image img {
+    max-height: 400px;
+  }
+
+  .course-slides-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-slides-section {
+    padding: 2rem 0;
+  }
+
+}
+
+
+/* ----------------------------------------------------------
+   10. RESPONSIVE — MOBILE
+   ---------------------------------------------------------- */
+
+@media (max-width: 700px) {
+
+  .course-slides-page {
+    padding: 0.75rem 1rem 2.5rem;
+  }
+
+  .course-slides-project-nav {
+    gap: 0.35rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .course-slides-nav-link {
+    flex: 1 1 calc(50% - 0.35rem);
+
+    padding: 0.7rem 0.6rem;
+
+    font-size: 0.83rem;
+
+    border-radius: 7px;
+  }
+
+  .course-slides-hero-modern {
+    gap: 1.5rem;
+    padding: 1rem 0 2.5rem;
+  }
+
+  .course-slides-hero-content h1 {
+    font-size: clamp(1.9rem, 6vw, 2.5rem);
+  }
+
+  .course-slides-hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .course-slides-hero-image img {
+    max-height: 300px;
+  }
+
+  .course-slides-card-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .course-slides-card {
+    padding: 1.5rem;
+  }
+
+  .course-slides-section {
+    padding: 1.75rem 0;
+  }
+
+  .course-slides-section-heading h2 {
+    font-size: 1.5rem;
+  }
+
+  .course-slides-section-body {
+    font-size: 0.96rem;
+  }
+
+}
+
+
+/* ----------------------------------------------------------
+   11. RESPONSIVE — SMALL PHONES
+   ---------------------------------------------------------- */
+
+@media (max-width: 420px) {
+
+  .course-slides-page {
+    padding: 0.5rem 0.75rem 2rem;
+  }
+
+  .course-slides-nav-link {
+    font-size: 0.78rem;
+    padding: 0.65rem 0.4rem;
+  }
+
+  .course-slides-hero-content h1 {
+    font-size: 1.85rem;
+  }
+
+  .course-slides-primary-button {
+    width: 100%;
+  }
+
+  .course-slides-card {
+    padding: 1.2rem;
+  }
+
+  .course-slides-card h3 {
+    font-size: 1.25rem;
+  }
+
+}
+
+
+/* ----------------------------------------------------------
+   12. ACCESSIBILITY
+   ---------------------------------------------------------- */
+
+.course-slides-page a:focus-visible {
+  outline: 3px solid var(--course-slides-teal);
+  outline-offset: 3px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .course-slides-page *,
+  .course-slides-page *::before,
+  .course-slides-page *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}
+
+/* ==========================================================
+   ACTIVE PROJECT NAVIGATION TAB
+   ========================================================== */
+
+.course-slides-page .course-slides-project-nav
+.course-slides-nav-link.is-active,
+
+.course-slides-page .course-slides-project-nav
+.course-slides-nav-link.active,
+
+.course-slides-page .course-slides-project-nav
+.course-slides-nav-link[aria-current="page"] {
+  background: #123b5d;
+  color: #ffffff;
+  border-color: #123b5d;
+  border-radius: 6px;
+}
+
+/* Preserve active styling on hover */
+
+.course-slides-page .course-slides-project-nav
+.course-slides-nav-link[aria-current="page"]:hover {
+  background: #123b5d;
+  color: #ffffff;
+}

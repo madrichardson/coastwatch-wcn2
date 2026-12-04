@@ -1,0 +1,836 @@
+/* ==========================================================
+   SECURE ERDDAP AUTOMATION — TECHNICAL WORKFLOW
+   ========================================================== */
+
+.course-workflow-page {
+  --workflow-navy: #123b5d;
+  --workflow-blue: #176a91;
+  --workflow-teal: #168c96;
+  --workflow-pale: #eaf3f7;
+  --workflow-border: #dce7ed;
+  --workflow-text: #293e4d;
+  --workflow-muted: #536b7b;
+  --workflow-white: #ffffff;
+  --workflow-radius: 12px;
+  --workflow-shadow: 0 4px 16px rgba(18, 59, 93, 0.06);
+
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  color: var(--workflow-text);
+}
+
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+
+.course-workflow-page .course-workflow-hero {
+  position: relative;
+  overflow: hidden;
+
+  margin: 1.5rem 0 2.75rem;
+  padding: clamp(2rem, 5vw, 3.5rem);
+
+  background: linear-gradient(
+    120deg,
+    #123b5d 0%,
+    #176a91 100%
+  );
+
+  color: var(--workflow-white);
+  border-radius: var(--workflow-radius);
+}
+
+.course-workflow-page .course-workflow-hero-eyebrow {
+  display: block;
+  margin-bottom: 0.8rem;
+
+  color: #c4e8ed;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.course-workflow-page .course-workflow-hero h1 {
+  max-width: 950px;
+  margin: 0 0 1rem;
+
+  color: var(--workflow-white);
+  font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  border: none;
+}
+
+.course-workflow-page .course-workflow-hero-subtitle {
+  max-width: 850px;
+  margin: 0;
+
+  color: #e0edf4;
+  font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+  line-height: 1.7;
+}
+
+
+/* ==========================================================
+   SECTIONS
+   ========================================================== */
+
+.course-workflow-page .course-workflow-section {
+  margin-bottom: 2.75rem;
+  scroll-margin-top: 100px;
+}
+
+.course-workflow-page .course-workflow-section-heading {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+
+  border-bottom: 1px solid var(--workflow-border);
+}
+
+.course-workflow-page .course-workflow-section-eyebrow {
+  display: block;
+  margin-bottom: 0.4rem;
+
+  color: var(--workflow-teal);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.course-workflow-page .course-workflow-section-heading h2 {
+  margin: 0;
+  padding: 0;
+
+  color: var(--workflow-navy);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  border: none;
+}
+
+
+/* ==========================================================
+   MARKDOWN CONTENT
+   ========================================================== */
+
+.course-workflow-page .course-workflow-description {
+  color: var(--workflow-text);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.course-workflow-page .course-workflow-description p {
+  margin: 0 0 1rem;
+}
+
+.course-workflow-page .course-workflow-description
+  > :last-child {
+  margin-bottom: 0;
+}
+
+.course-workflow-page .course-workflow-description strong {
+  color: var(--workflow-navy);
+  font-weight: 700;
+}
+
+.course-workflow-page .course-workflow-description a {
+  color: var(--workflow-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.course-workflow-page .course-workflow-description a:hover {
+  color: var(--workflow-navy);
+}
+
+.course-workflow-page .course-workflow-description ul,
+.course-workflow-page .course-workflow-description ol {
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.course-workflow-page .course-workflow-description li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.15rem;
+}
+
+.course-workflow-page .course-workflow-description
+  li::marker {
+  color: var(--workflow-teal);
+}
+
+.course-workflow-page .course-workflow-description
+  :not(pre) > code {
+  padding: 0.15rem 0.35rem;
+
+  background: var(--workflow-pale);
+  color: var(--workflow-navy);
+  border-radius: 4px;
+
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+.course-workflow-page .course-workflow-description pre {
+  margin: 1rem 0;
+  padding: 1rem;
+
+  background: #f3f7fa;
+  border: 1px solid var(--workflow-border);
+  border-left: 4px solid var(--workflow-blue);
+  border-radius: 7px;
+
+  overflow-x: auto;
+}
+
+.course-workflow-page .course-workflow-description pre code {
+  padding: 0;
+
+  background: transparent;
+  color: var(--workflow-navy);
+
+  font-size: 0.88rem;
+  white-space: pre;
+}
+
+
+/* ==========================================================
+   IMAGES
+   ========================================================== */
+
+.course-workflow-page .course-workflow-figure {
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  text-align: center;
+}
+
+.course-workflow-page .course-workflow-figure img {
+  display: block;
+
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 420px;
+
+  margin: 0 auto;
+
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.course-workflow-page .course-workflow-figure figcaption {
+  margin-top: 0.75rem;
+
+  color: var(--workflow-muted);
+  font-size: 0.82rem;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+}
+
+
+/* ==========================================================
+   WORKFLOW INTRODUCTION
+   ========================================================== */
+
+.course-workflow-page .course-workflow-intro {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+
+  align-items: center;
+  gap: 2rem;
+
+  padding: clamp(1.5rem, 3vw, 2rem);
+
+  background: #f4f8fa;
+  border: 1px solid var(--workflow-border);
+  border-radius: var(--workflow-radius);
+}
+
+.course-workflow-page .course-workflow-intro-content,
+.course-workflow-page .course-workflow-intro-media {
+  min-width: 0;
+}
+
+.course-workflow-page .course-workflow-intro-media
+  .course-workflow-figure img {
+  max-height: 520px;
+}
+
+
+/* ==========================================================
+   WORKFLOW STEP NAVIGATION
+   ========================================================== */
+
+.course-workflow-page .course-workflow-step-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+
+  margin: 0 0 2rem;
+}
+
+.course-workflow-page .course-workflow-step-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+
+  min-width: 0;
+  padding: 1rem 0.6rem;
+
+  background: #f4f8fa;
+  color: var(--workflow-navy);
+
+  border: 1px solid var(--workflow-border);
+  border-radius: 8px;
+
+  text-align: center;
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.course-workflow-page .course-workflow-step-nav-item:hover {
+  background: var(--workflow-pale);
+  color: var(--workflow-navy);
+  border-color: var(--workflow-teal);
+  text-decoration: none;
+}
+
+.course-workflow-page .course-workflow-step-nav-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  background: var(--workflow-navy);
+  color: var(--workflow-white);
+  border-radius: 50%;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.course-workflow-page .course-workflow-step-nav-label {
+  color: var(--workflow-blue);
+
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   WORKFLOW STEPS
+   ========================================================== */
+
+.course-workflow-page .course-workflow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.course-workflow-page .course-workflow-step {
+  min-width: 0;
+
+  background: var(--workflow-white);
+  border: 1px solid var(--workflow-border);
+  border-radius: var(--workflow-radius);
+  box-shadow: var(--workflow-shadow);
+
+  overflow: hidden;
+  scroll-margin-top: 110px;
+}
+
+.course-workflow-page .course-workflow-step:target {
+  border-color: var(--workflow-teal);
+}
+
+
+/* ==========================================================
+   STEP HEADER
+   ========================================================== */
+
+.course-workflow-page .course-workflow-step-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 1.2rem 1.5rem;
+
+  background: #f4f8fa;
+  border-bottom: 1px solid var(--workflow-border);
+  border-left: 4px solid var(--workflow-teal);
+}
+
+.course-workflow-page .course-workflow-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  background: var(--workflow-navy);
+  color: var(--workflow-white);
+  border-radius: 50%;
+
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.course-workflow-page .course-workflow-step-heading {
+  min-width: 0;
+}
+
+.course-workflow-page .course-workflow-step-tag {
+  display: block;
+  margin-bottom: 0.3rem;
+
+  color: var(--workflow-teal);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.course-workflow-page .course-workflow-step-heading h3 {
+  margin: 0;
+  padding: 0;
+
+  color: var(--workflow-navy);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  border: none;
+}
+
+
+/* ==========================================================
+   STEP BODY
+   ========================================================== */
+
+.course-workflow-page .course-workflow-step-body {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr);
+
+  align-items: center;
+  gap: 2rem;
+
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.course-workflow-page .course-workflow-step-media,
+.course-workflow-page .course-workflow-step-content {
+  min-width: 0;
+}
+
+.course-workflow-page .course-workflow-step-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1rem;
+}
+
+.course-workflow-page .course-workflow-step-media
+  .course-workflow-figure img {
+  max-width: 100%;
+  max-height: 340px;
+}
+
+
+/* ==========================================================
+   SUPPORTING SECTIONS — SELENIUM
+   ========================================================== */
+
+.course-workflow-page .course-workflow-support {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+
+  align-items: center;
+  gap: 2rem;
+
+  margin-left: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+
+  background: #f4f8fa;
+  border: 1px solid var(--workflow-border);
+  border-left: 4px solid var(--workflow-blue);
+  border-radius: var(--workflow-radius);
+}
+
+.course-workflow-page .course-workflow-support-content,
+.course-workflow-page .course-workflow-support-media {
+  min-width: 0;
+}
+
+.course-workflow-page .course-workflow-support-eyebrow {
+  display: block;
+  margin-bottom: 0.6rem;
+
+  color: var(--workflow-blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.course-workflow-page .course-workflow-support h3 {
+  margin: 0 0 1rem;
+
+  color: var(--workflow-navy);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  border: none;
+}
+
+.course-workflow-page .course-workflow-support-media
+  .course-workflow-figure img {
+  max-height: 360px;
+}
+
+
+/* ==========================================================
+   END PRODUCT
+   ========================================================== */
+
+.course-workflow-page .course-workflow-product {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 2rem;
+
+  padding: clamp(1.5rem, 3vw, 2rem);
+
+  background: #f5fbfb;
+  border: 1px solid var(--workflow-border);
+  border-top: 4px solid var(--workflow-teal);
+  border-radius: var(--workflow-radius);
+  box-shadow: var(--workflow-shadow);
+}
+
+.course-workflow-page .course-workflow-product-content,
+.course-workflow-page .course-workflow-product-media {
+  min-width: 0;
+}
+
+.course-workflow-page .course-workflow-product-media
+  .course-workflow-figure img {
+  max-width: 100%;
+  max-height: 420px;
+}
+
+
+/* ==========================================================
+   STRENGTHS AND LIMITATIONS
+   ========================================================== */
+
+.course-workflow-page .course-workflow-assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.4rem;
+}
+
+.course-workflow-page .course-workflow-assessment-card {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+
+  background: var(--workflow-white);
+  border: 1px solid var(--workflow-border);
+  border-top: 4px solid var(--workflow-blue);
+  border-radius: var(--workflow-radius);
+  box-shadow: var(--workflow-shadow);
+}
+
+.course-workflow-page .course-workflow-assessment-tag {
+  display: inline-block;
+
+  margin-bottom: 0.8rem;
+  padding: 0.35rem 0.65rem;
+
+  background: var(--workflow-pale);
+  color: var(--workflow-blue);
+  border-radius: 5px;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.course-workflow-page .course-workflow-assessment-card h3 {
+  margin: 0 0 0.9rem;
+
+  color: var(--workflow-navy);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  border: none;
+}
+
+
+/* ==========================================================
+   STRENGTHS CARD
+   ========================================================== */
+
+.course-workflow-page .course-workflow-assessment-card
+  .course-workflow-description {
+  margin-bottom: 0;
+}
+
+.course-workflow-page
+  .course-workflow-assessment-card.is-strengths {
+  background: #f5fbfb;
+  border-top-color: var(--workflow-teal);
+}
+
+.course-workflow-page
+  .course-workflow-assessment-card.is-strengths
+  .course-workflow-assessment-tag {
+  background: #dcefee;
+  color: #176e75;
+}
+
+
+/* ==========================================================
+   LIMITATIONS CARD
+   ========================================================== */
+
+.course-workflow-page
+  .course-workflow-assessment-card.is-limitations {
+  background: #fcfaf6;
+  border-top-color: #b58b42;
+}
+
+.course-workflow-page
+  .course-workflow-assessment-card.is-limitations
+  .course-workflow-assessment-tag {
+  background: #f3ead9;
+  color: #805c25;
+}
+
+
+/* ==========================================================
+   OPTIONAL TEXT-ONLY LAYOUTS
+   ========================================================== */
+
+.course-workflow-page .course-workflow-intro.is-text-only,
+.course-workflow-page .course-workflow-step-body.is-text-only,
+.course-workflow-page .course-workflow-support.is-text-only,
+.course-workflow-page .course-workflow-product.is-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+
+/* ==========================================================
+   ACCESSIBILITY
+   ========================================================== */
+
+.course-workflow-page a:focus-visible {
+  outline: 3px solid var(--workflow-teal);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+
+/* ==========================================================
+   RESPONSIVE LAYOUT
+   ========================================================== */
+
+@media (max-width: 1000px) {
+
+  .course-workflow-page .course-workflow-step-nav {
+    gap: 0.5rem;
+  }
+
+  .course-workflow-page .course-workflow-step-nav-label {
+    font-size: 0.64rem;
+  }
+
+  .course-workflow-page .course-workflow-intro,
+  .course-workflow-page .course-workflow-step-body,
+  .course-workflow-page .course-workflow-support,
+  .course-workflow-page .course-workflow-product {
+    gap: 1.25rem;
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .course-workflow-page .course-workflow-step-body {
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.15fr);
+  }
+
+  .course-workflow-page .course-workflow-step-media {
+    padding: 0.5rem;
+  }
+
+  .course-workflow-page .course-workflow-support {
+    margin-left: 0.75rem;
+  }
+
+  .course-workflow-page .course-workflow-assessment-grid {
+    gap: 1rem;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .course-workflow-page .course-workflow-hero {
+    margin: 1rem 0 2rem;
+    padding: 1.75rem 1.25rem;
+  }
+
+  .course-workflow-page .course-workflow-section {
+    margin-bottom: 2rem;
+  }
+
+  .course-workflow-page .course-workflow-intro,
+  .course-workflow-page .course-workflow-step-body,
+  .course-workflow-page .course-workflow-support,
+  .course-workflow-page .course-workflow-product,
+  .course-workflow-page .course-workflow-assessment-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-workflow-page .course-workflow-step-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-workflow-page .course-workflow-step-nav-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 0.75rem;
+    text-align: left;
+  }
+
+  .course-workflow-page .course-workflow-step-nav-number {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+
+  .course-workflow-page .course-workflow-step-nav-label {
+    font-size: 0.68rem;
+  }
+
+  .course-workflow-page .course-workflow-step-header {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .course-workflow-page .course-workflow-step-number {
+    width: 40px;
+    height: 40px;
+    font-size: 1.05rem;
+  }
+
+  .course-workflow-page .course-workflow-step-body,
+  .course-workflow-page .course-workflow-intro,
+  .course-workflow-page .course-workflow-support,
+  .course-workflow-page .course-workflow-product {
+    padding: 1.25rem;
+  }
+
+  .course-workflow-page .course-workflow-support {
+    margin-left: 0;
+  }
+
+  .course-workflow-page .course-workflow-step-media {
+    padding: 0;
+  }
+
+  .course-workflow-page .course-workflow-step-media
+    .course-workflow-figure img {
+    max-height: 280px;
+  }
+
+  .course-workflow-page .course-workflow-description {
+    font-size: 0.93rem;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .course-workflow-page .course-workflow-hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .course-workflow-page .course-workflow-section-heading h2 {
+    font-size: 1.3rem;
+  }
+
+  .course-workflow-page .course-workflow-step-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-workflow-page .course-workflow-step-body,
+  .course-workflow-page .course-workflow-intro,
+  .course-workflow-page .course-workflow-support,
+  .course-workflow-page .course-workflow-product,
+  .course-workflow-page .course-workflow-assessment-card {
+    padding: 1rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .course-workflow-page *,
+  .course-workflow-page *::before,
+  .course-workflow-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}

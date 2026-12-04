@@ -1,0 +1,450 @@
+/* ==========================================================
+   SECURE ERDDAP AUTOMATION — RESOURCES PAGE
+   ========================================================== */
+
+.course-resources-page {
+  --resources-navy: #123b5d;
+  --resources-blue: #176a91;
+  --resources-teal: #168c96;
+  --resources-pale: #eaf3f7;
+  --resources-border: #dce7ed;
+  --resources-text: #293e4d;
+  --resources-muted: #536b7b;
+  --resources-white: #ffffff;
+  --resources-radius: 12px;
+  --resources-shadow: 0 4px 16px rgba(18, 59, 93, 0.06);
+
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  color: var(--resources-text);
+}
+
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+
+.course-resources-page .course-resources-hero {
+  position: relative;
+  overflow: hidden;
+
+  margin: 1.5rem 0 2.75rem;
+  padding: clamp(2rem, 5vw, 3.5rem);
+
+  background: linear-gradient(
+    120deg,
+    #123b5d 0%,
+    #176a91 100%
+  );
+
+  color: var(--resources-white);
+  border-radius: var(--resources-radius);
+}
+
+.course-resources-page .course-resources-hero-eyebrow {
+  display: block;
+  margin-bottom: 0.8rem;
+
+  color: #c4e8ed;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.course-resources-page .course-resources-hero h1 {
+  max-width: 950px;
+  margin: 0 0 1rem;
+
+  color: var(--resources-white);
+  font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  border: none;
+}
+
+.course-resources-page .course-resources-hero-description {
+  max-width: 1000px;
+
+  color: #e0edf4;
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  line-height: 1.75;
+}
+
+.course-resources-page .course-resources-hero-description p {
+  margin: 0 0 1rem;
+}
+
+.course-resources-page .course-resources-hero-description
+  > :last-child {
+  margin-bottom: 0;
+}
+
+.course-resources-page .course-resources-hero-description strong {
+  color: var(--resources-white);
+}
+
+.course-resources-page .course-resources-hero-description a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+
+/* ==========================================================
+   SECTIONS
+   ========================================================== */
+
+.course-resources-page .course-resources-section {
+  margin-bottom: 2.75rem;
+  scroll-margin-top: 100px;
+}
+
+.course-resources-page .course-resources-section-heading {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+
+  border-bottom: 1px solid var(--resources-border);
+}
+
+.course-resources-page .course-resources-section-eyebrow {
+  display: block;
+  margin-bottom: 0.4rem;
+
+  color: var(--resources-teal);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.course-resources-page .course-resources-section-heading h2 {
+  margin: 0;
+  padding: 0;
+
+  color: var(--resources-navy);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  border: none;
+}
+
+
+/* ==========================================================
+   RESOURCE CARD GRID
+   ========================================================== */
+
+.course-resources-page .course-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.4rem;
+}
+
+
+/* ==========================================================
+   RESOURCE CARDS
+   ========================================================== */
+
+.course-resources-page .course-resources-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+
+  background: var(--resources-white);
+  border: 1px solid var(--resources-border);
+  border-top: 4px solid var(--resources-teal);
+  border-radius: var(--resources-radius);
+  box-shadow: var(--resources-shadow);
+}
+
+.course-resources-page .course-resources-card-tag {
+  display: inline-block;
+  align-self: flex-start;
+
+  margin-bottom: 0.9rem;
+  padding: 0.35rem 0.65rem;
+
+  background: var(--resources-pale);
+  color: var(--resources-blue);
+  border-radius: 5px;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.course-resources-page .course-resources-card h3 {
+  margin: 0 0 0.65rem;
+
+  color: var(--resources-navy);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  border: none;
+}
+
+
+/* ==========================================================
+   FILE TYPE
+   ========================================================== */
+
+.course-resources-page .course-resources-file-type {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+
+  color: var(--resources-muted);
+  border-bottom: 1px solid var(--resources-border);
+
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.course-resources-page .course-resources-file-type i {
+  flex-shrink: 0;
+  color: var(--resources-blue);
+  font-size: 1rem;
+}
+
+
+/* ==========================================================
+   CARD DESCRIPTIONS
+   ========================================================== */
+
+.course-resources-page .course-resources-card-description {
+  flex: 1;
+
+  margin-bottom: 1.5rem;
+
+  color: var(--resources-text);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.course-resources-page .course-resources-card-description p {
+  margin: 0 0 1rem;
+}
+
+.course-resources-page .course-resources-card-description
+  > :last-child {
+  margin-bottom: 0;
+}
+
+.course-resources-page .course-resources-card-description strong {
+  color: var(--resources-navy);
+  font-weight: 700;
+}
+
+.course-resources-page .course-resources-card-description a {
+  color: var(--resources-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.course-resources-page .course-resources-card-description ul,
+.course-resources-page .course-resources-card-description ol {
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.course-resources-page .course-resources-card-description li {
+  margin-bottom: 0.5rem;
+}
+
+
+/* ==========================================================
+   RESOURCE BUTTONS
+   ========================================================== */
+
+.course-resources-page .course-resources-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  width: 100%;
+  margin-top: auto;
+  padding: 0.8rem 1rem;
+
+  background: var(--resources-blue);
+  color: var(--resources-white);
+
+  border: 1px solid var(--resources-blue);
+  border-radius: 6px;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.course-resources-page .course-resources-button:hover {
+  background: var(--resources-navy);
+  border-color: var(--resources-navy);
+  color: var(--resources-white);
+  text-decoration: none;
+}
+
+.course-resources-page .course-resources-button:visited {
+  color: var(--resources-white);
+}
+
+.course-resources-page .course-resources-button span {
+  min-width: 0;
+}
+
+.course-resources-page .course-resources-button i {
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: inherit;
+}
+
+
+/* ==========================================================
+   ACKNOWLEDGEMENTS
+   ========================================================== */
+
+.course-resources-page .course-resources-acknowledgements {
+  padding: clamp(1.5rem, 3vw, 2rem);
+
+  background: #f4f8fa;
+  border: 1px solid var(--resources-border);
+  border-left: 4px solid var(--resources-teal);
+  border-radius: var(--resources-radius);
+
+  color: var(--resources-text);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.course-resources-page .course-resources-acknowledgements p {
+  margin: 0 0 1rem;
+}
+
+.course-resources-page .course-resources-acknowledgements
+  > :last-child {
+  margin-bottom: 0;
+}
+
+.course-resources-page .course-resources-acknowledgements strong {
+  color: var(--resources-navy);
+  font-weight: 700;
+}
+
+.course-resources-page .course-resources-acknowledgements a {
+  color: var(--resources-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
+/* ==========================================================
+   ACCESSIBILITY
+   ========================================================== */
+
+.course-resources-page a:focus-visible {
+  outline: 3px solid var(--resources-teal);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+
+/* ==========================================================
+   RESPONSIVE LAYOUT
+   ========================================================== */
+
+@media (max-width: 1000px) {
+
+  .course-resources-page .course-resources-grid {
+    gap: 1rem;
+  }
+
+  .course-resources-page .course-resources-card {
+    padding: 1.25rem;
+  }
+
+  .course-resources-page .course-resources-card h3 {
+    font-size: 1.15rem;
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .course-resources-page .course-resources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .course-resources-page .course-resources-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-resources-page .course-resources-hero {
+    margin: 1rem 0 2rem;
+    padding: 1.75rem 1.25rem;
+  }
+
+  .course-resources-page .course-resources-section {
+    margin-bottom: 2rem;
+  }
+
+  .course-resources-page .course-resources-acknowledgements {
+    padding: 1.25rem;
+  }
+
+  .course-resources-page .course-resources-card-description {
+    font-size: 0.93rem;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .course-resources-page .course-resources-card {
+    padding: 1rem;
+  }
+
+  .course-resources-page .course-resources-hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .course-resources-page .course-resources-section-heading h2 {
+    font-size: 1.3rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .course-resources-page *,
+  .course-resources-page *::before,
+  .course-resources-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}
