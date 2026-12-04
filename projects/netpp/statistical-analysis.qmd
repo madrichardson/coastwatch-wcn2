@@ -1,0 +1,256 @@
+
+---
+pagetitle: "Statistical Analysis"
+anchor-sections: false
+format:
+  html:
+    toc: false
+    page-layout: full
+    css: ../../css/statistical-analysis.css
+---
+
+```{r}
+#| include: false
+
+library(yaml)
+library(htmltools)
+
+content <- yaml::read_yaml("../../content/statistical-analysis.yml")
+
+esc <- function(x) {
+  as.character(htmltools::htmlEscape(
+    as.character(x),
+    attribute = TRUE
+  ))
+}
+
+emit <- function(...) {
+  cat(..., "\n", sep = "")
+}
+
+md <- function(x) {
+  cat("\n", x, "\n\n", sep = "")
+}
+
+section_heading <- function(eyebrow, title, id) {
+  emit('<section class="netpp-section" id="', esc(id), '">')
+  emit('<div class="netpp-section-heading">')
+  emit('<span class="netpp-section-eyebrow">', esc(eyebrow), '</span>')
+  emit('<h2>', esc(title), '</h2>')
+  emit('</div>')
+}
+
+figure_block <- function(fig) {
+  emit('<figure class="netpp-figure">')
+
+  if (!is.null(fig$title) && nzchar(fig$title)) {
+    emit('<h3>', esc(fig$title), '</h3>')
+  }
+
+  emit(
+    '<img src="', esc(fig$image),
+    '" alt="', esc(fig$alt),
+    '" loading="lazy">'
+  )
+
+  emit('<figcaption>')
+  emit('<strong>', esc(fig$number), '</strong> ')
+  emit(esc(fig$caption))
+  emit('</figcaption>')
+  emit('</figure>')
+}
+```
+
+```{r}
+#| results: asis
+#| echo: false
+
+emit('<div class="netpp-page">')
+
+# NAVIGATION
+emit('<nav class="netpp-project-nav" aria-label="NetPP navigation">')
+
+for (link in content$navigation$links) {
+  active <- if (link$url == "statistical-analysis.qmd") " active" else ""
+  emit(
+    '<a class="netpp-nav-link', active,
+    '" href="', esc(link$url), '">',
+    esc(link$label), '</a>'
+  )
+}
+
+emit('</nav>')
+
+# HEADER
+emit('<header class="netpp-subpage-header">')
+emit('<span class="netpp-eyebrow">', esc(content$header$eyebrow), '</span>')
+emit('<h1>', esc(content$header$title), '</h1>')
+emit('<p>', esc(content$header$description), '</p>')
+emit('</header>')
+
+# INTRODUCTION
+section_heading("STUDY DESIGN", content$introduction$title, "analysis-overview")
+md(content$introduction$description)
+md(content$introduction$methods)
+md(content$introduction$periods)
+emit('</section>')
+
+# SUMMARY
+section_heading("KEY FINDINGS", content$summary$title, "summary")
+md(content$summary$findings)
+md(content$summary$conclusion)
+md(content$summary$resources)
+emit('</section>')
+
+# UNBIASED RELATIVE DIFFERENCE
+section_heading("PRODUCT COMPARISON", content$psi$title, "psi")
+md(content$psi$introduction)
+md(content$psi$method)
+figure_block(content$psi$workflow)
+
+emit('<h3 class="netpp-subheading">', esc(content$psi$temporal$title), '</h3>')
+md(content$psi$temporal$description)
+figure_block(content$psi$temporal$figure)
+
+emit('<h3 class="netpp-subheading">', esc(content$psi$spatial$title), '</h3>')
+md(content$psi$spatial$description)
+figure_block(content$psi$spatial$figure)
+emit('</section>')
+
+# TRENDS
+section_heading("TEMPORAL CHANGE", content$trends$title, "trends-analysis")
+md(content$trends$introduction)
+figure_block(content$trends$workflow)
+md(content$trends$results)
+figure_block(content$trends$maps)
+
+emit(
+  '<h3 class="netpp-subheading" id="contingency-matrices-and-cohens-kappa">',
+  esc(content$trends$contingency$title), '</h3>'
+)
+md(content$trends$contingency$introduction)
+figure_block(content$trends$contingency$diagram)
+md(content$trends$contingency$interpretation)
+figure_block(content$trends$contingency$scale)
+md(content$trends$contingency$results)
+figure_block(content$trends$contingency$results_figure)
+emit('</section>')
+
+# REFERENCES
+section_heading("SCIENTIFIC LITERATURE", content$references$title, "references")
+for (reference in content$references$items) {
+  md(reference)
+}
+emit('</section>')
+
+# APPENDIX INTRO
+section_heading("METHODOLOGY", content$appendix$title, "appendix")
+md(content$appendix$introduction)
+emit('</section>')
+
+emit('</div>')
+```
+
+::: {.netpp-page}
+
+::: {.netpp-appendix}
+
+### Unbiased Relative Difference {#psi_appendix}
+
+```{r}
+#| results: asis
+#| echo: false
+md(content$appendix$psi$introduction)
+```
+
+::: {.netpp-equation-panel}
+
+$$
+\psi^{netPP} =
+\frac{netPP_{VIIRS}-netPP_{MODIS}}
+{\left(\frac{netPP_{VIIRS}+netPP_{MODIS}}{2}\right)}
+$$
+
+:::
+
+```{r}
+#| results: asis
+#| echo: false
+md(content$appendix$psi$explanation)
+```
+
+### Trends Analysis {#trends_appendix}
+
+```{r}
+#| results: asis
+#| echo: false
+md(content$appendix$trends$description)
+```
+
+### Contingency Matrix and Cohen's Kappa {#tables_appendix}
+
+```{r}
+#| results: asis
+#| echo: false
+md(content$appendix$contingency$description)
+```
+
+| | VIIRS Positive | VIIRS Negative | VIIRS No Trend |
+|---|---|---|---|
+| **MODIS Positive** | a | b | c |
+| **MODIS Negative** | d | e | f |
+| **MODIS No Trend** | g | h | i |
+
+```{r}
+#| results: asis
+#| echo: false
+md(content$appendix$contingency$interpretation)
+```
+
+#### Cohen's Kappa: Measuring Agreement Beyond Chance
+
+```{r}
+#| results: asis
+#| echo: false
+md(content$appendix$kappa$introduction)
+```
+
+::: {.netpp-equation-panel}
+
+$$
+\kappa = \frac{P_o-P_e}{1-P_e}
+$$
+
+:::
+
+Where:
+
+**Observed agreement** (\(P_o\)):
+
+$$
+P_o = \frac{a+e+i}{N}
+$$
+
+**Expected agreement by chance** (\(P_e\)):
+
+$$
+P_e =
+\frac{
+(a+b+c)(a+d+g)
++
+(d+e+f)(b+e+h)
++
+(g+h+i)(c+f+i)
+}{N^2}
+$$
+
+**Total valid pixels** (\(N\)):
+
+$$
+N = a+b+c+d+e+f+g+h+i
+$$
+
+:::
+
+:::
+

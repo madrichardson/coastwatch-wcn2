@@ -127,7 +127,7 @@ projects:
   description: CoastWatch West Coast Node has created satellite indices for the Alaskan Fishery Management areas to be used in the Ecosystem and Socioeconomic Profiles (ESP), which are submitted as part of the annual Stock Assessment and Fishery Evaluation (SAFE) Reports.
   funding: NOAA Alaska Fisheries Science Center and CoastWatch West Coast Node.
   homepage_url: ''
-  project_href: projects/afsc/AFSC-Stock-Assessment-Tool.qmd
+  project_href: projects/afsc/afsc.qmd
 - image: images/non-traditional-erddap.png
   alt: Non-Traditional Use of ERDDAP Image
   category_title: Non-Traditional Use of ERDDAP

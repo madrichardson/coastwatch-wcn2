@@ -1,0 +1,355 @@
+---
+pagetitle: "Resources"
+anchor-sections: false
+page-layout: full
+format:
+  html:
+    toc: false
+    css:
+      - ../../css/course-slides.css
+      - ../../css/course-slides-resources.css
+resources:
+  - resources/**
+---
+
+```{r}
+#| echo: false
+#| results: asis
+#| message: false
+#| warning: false
+
+library(yaml)
+library(htmltools)
+library(commonmark)
+
+# ==========================================================
+# LOAD PAGES CMS CONTENT
+# ==========================================================
+
+content <- yaml::read_yaml(
+  "../../content/course-slides-resources.yml"
+)
+
+# ==========================================================
+# HELPERS
+# ==========================================================
+
+`%||%` <- function(x, y) {
+  if (is.null(x)) y else x
+}
+
+esc <- function(x) {
+  htmltools::htmlEscape(
+    as.character(x %||% ""),
+    attribute = TRUE
+  )
+}
+
+md <- function(x) {
+  commonmark::markdown_html(
+    as.character(x %||% ""),
+    extensions = c("table", "strikethrough")
+  )
+}
+
+emit <- function(...) {
+  cat(..., "\n", sep = "")
+}
+
+has_content <- function(x) {
+  !is.null(x) &&
+    length(x) > 0 &&
+    nzchar(trimws(as.character(x)[1]))
+}
+
+page_url <- function(x) {
+
+  url <- trimws(as.character(x %||% ""))
+
+  if (grepl("^(https?:)?//", url)) {
+    return(url)
+  }
+
+  sub(
+    "\\.qmd(?=([?#]|$))",
+    ".html",
+    url,
+    perl = TRUE
+  )
+}
+
+# ==========================================================
+# CONTENT
+# ==========================================================
+
+navigation <- content$navigation %||% list()
+hero <- content$hero %||% list()
+resources <- content$resources %||% list()
+acknowledgements <- content$acknowledgements %||% list()
+
+# ==========================================================
+# PAGE WRAPPER
+# ==========================================================
+
+emit(
+  '<div class="course-slides-page course-resources-page">'
+)
+
+# ==========================================================
+# PROJECT NAVIGATION
+# ==========================================================
+
+emit(
+  '<nav class="course-slides-project-nav" ',
+  'aria-label="Secure ERDDAP Automation navigation">'
+)
+
+for (link in navigation$links %||% list()) {
+
+  url <- page_url(link$url)
+
+  active <- identical(
+    basename(sub("[?#].*$", "", url)),
+    "course-slides-resources.html"
+  )
+
+  classes <- paste0(
+    "course-slides-nav-link",
+    if (active) " active is-active" else ""
+  )
+
+  aria <- if (active) {
+    ' aria-current="page"'
+  } else {
+    ""
+  }
+
+  emit(
+    '<a class="', classes, '" ',
+    'href="', esc(url), '"',
+    aria, '>',
+    esc(link$label),
+    '</a>'
+  )
+}
+
+emit('</nav>')
+
+# ==========================================================
+# HERO
+# ==========================================================
+
+emit('<section class="course-resources-hero">')
+
+if (has_content(hero$eyebrow)) {
+  emit(
+    '<span class="course-resources-hero-eyebrow">',
+    esc(hero$eyebrow),
+    '</span>'
+  )
+}
+
+emit(
+  '<h1>',
+  esc(hero$title),
+  '</h1>'
+)
+
+if (has_content(hero$description)) {
+
+  emit(
+    '<div class="course-resources-hero-description">',
+    md(hero$description),
+    '</div>'
+  )
+}
+
+emit('</section>')
+
+# ==========================================================
+# RESOURCE CARDS
+# ==========================================================
+
+emit(
+  '<section class="course-resources-section" ',
+  'id="tutorials-and-resources">'
+)
+
+# ----------------------------------------------------------
+# Section heading
+# ----------------------------------------------------------
+
+emit(
+  '<div class="course-resources-section-heading">'
+)
+
+if (has_content(resources$eyebrow)) {
+  emit(
+    '<span class="course-resources-section-eyebrow">',
+    esc(resources$eyebrow),
+    '</span>'
+  )
+}
+
+emit(
+  '<h2>',
+  esc(resources$title),
+  '</h2>'
+)
+
+emit('</div>')
+
+# ----------------------------------------------------------
+# Resource grid
+# ----------------------------------------------------------
+
+emit('<div class="course-resources-grid">')
+
+for (card in resources$cards %||% list()) {
+
+  emit('<article class="course-resources-card">')
+
+  # Resource category
+
+  if (has_content(card$tag)) {
+    emit(
+      '<span class="course-resources-card-tag">',
+      esc(card$tag),
+      '</span>'
+    )
+  }
+
+  # Resource title
+
+  emit(
+    '<h3>',
+    esc(card$title),
+    '</h3>'
+  )
+
+  # File type
+
+  if (has_content(card$file_type)) {
+    emit(
+      '<div class="course-resources-file-type">',
+      '<i class="bi bi-file-earmark-text" ',
+      'aria-hidden="true"></i>',
+      '<span>',
+      esc(card$file_type),
+      '</span>',
+      '</div>'
+    )
+  }
+
+  # Description
+
+  if (has_content(card$description)) {
+    emit(
+      '<div class="course-resources-card-description">',
+      md(card$description),
+      '</div>'
+    )
+  }
+
+  # --------------------------------------------------------
+  # Resource button
+  # --------------------------------------------------------
+
+  if (has_content(card$button_url)) {
+
+    url <- page_url(card$button_url)
+
+    external <- grepl(
+      "^(https?:)?//",
+      url
+    )
+
+    downloadable <- isTRUE(card$download)
+
+    download_attr <- if (downloadable) {
+      ' download'
+    } else {
+      ""
+    }
+
+    target <- if (external && !downloadable) {
+      ' target="_blank" rel="noopener noreferrer"'
+    } else {
+      ""
+    }
+
+    button_icon <- if (downloadable) {
+      "bi-download"
+    } else {
+      "bi-arrow-up-right"
+    }
+
+    default_label <- if (downloadable) {
+      "Download Resource"
+    } else {
+      "View Resource"
+    }
+
+    emit(
+      '<a class="course-resources-button" ',
+      'href="', esc(url), '"',
+      download_attr,
+      target, '>',
+      '<span>',
+      esc(card$button_label %||% default_label),
+      '</span>',
+      '<i class="bi ', button_icon, '" ',
+      'aria-hidden="true"></i>',
+      '</a>'
+    )
+  }
+
+  emit('</article>')
+}
+
+emit('</div>')
+emit('</section>')
+
+# ==========================================================
+# ACKNOWLEDGEMENTS
+# ==========================================================
+
+emit(
+  '<section class="course-resources-section" ',
+  'id="acknowledgements">'
+)
+
+emit(
+  '<div class="course-resources-section-heading">'
+)
+
+if (has_content(acknowledgements$eyebrow)) {
+  emit(
+    '<span class="course-resources-section-eyebrow">',
+    esc(acknowledgements$eyebrow),
+    '</span>'
+  )
+}
+
+emit(
+  '<h2>',
+  esc(acknowledgements$title),
+  '</h2>'
+)
+
+emit('</div>')
+
+emit(
+  '<div class="course-resources-acknowledgements">',
+  md(acknowledgements$description),
+  '</div>'
+)
+
+emit('</section>')
+
+# ==========================================================
+# CLOSE PAGE WRAPPER
+# ==========================================================
+
+emit('</div>')
+```

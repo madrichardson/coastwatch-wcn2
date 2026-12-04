@@ -1,0 +1,580 @@
+---
+pagetitle: "Secure Automated ERDDAP Workflow"
+anchor-sections: false
+page-layout: full
+format:
+  html:
+    toc: false
+    css:
+      - ../../css/course-slides.css
+      - ../../css/course-slides-workflow.css
+resources:
+  - images/**
+---
+
+```{r}
+#| echo: false
+#| results: asis
+#| message: false
+#| warning: false
+
+library(yaml)
+library(htmltools)
+library(commonmark)
+
+# ==========================================================
+# LOAD PAGES CMS CONTENT
+# ==========================================================
+
+content <- yaml::read_yaml(
+  "../../content/course-slides-workflow.yml"
+)
+
+# ==========================================================
+# HELPERS
+# ==========================================================
+
+`%||%` <- function(x, y) {
+  if (is.null(x)) y else x
+}
+
+esc <- function(x) {
+  htmltools::htmlEscape(
+    as.character(x %||% ""),
+    attribute = TRUE
+  )
+}
+
+md <- function(x) {
+  commonmark::markdown_html(
+    as.character(x %||% ""),
+    extensions = c("table", "strikethrough")
+  )
+}
+
+emit <- function(...) {
+  cat(..., "\n", sep = "")
+}
+
+has_content <- function(x) {
+  !is.null(x) &&
+    length(x) > 0 &&
+    nzchar(trimws(as.character(x)[1]))
+}
+
+page_url <- function(x) {
+
+  url <- trimws(as.character(x %||% ""))
+
+  if (grepl("^(https?:)?//", url)) {
+    return(url)
+  }
+
+  sub(
+    "\\.qmd(?=([?#]|$))",
+    ".html",
+    url,
+    perl = TRUE
+  )
+}
+
+# ==========================================================
+# CONTENT
+# ==========================================================
+
+navigation <- content$navigation %||% list()
+hero <- content$hero %||% list()
+introduction <- content$introduction %||% list()
+workflow <- content$workflow %||% list()
+end_product <- content$end_product %||% list()
+assessment <- content$assessment %||% list()
+
+# ==========================================================
+# SECTION HEADING HELPER
+# ==========================================================
+
+render_heading <- function(title, eyebrow = "") {
+
+  emit('<div class="course-workflow-section-heading">')
+
+  if (has_content(eyebrow)) {
+    emit(
+      '<span class="course-workflow-section-eyebrow">',
+      esc(eyebrow),
+      '</span>'
+    )
+  }
+
+  emit(
+    '<h2>',
+    esc(title),
+    '</h2>'
+  )
+
+  emit('</div>')
+}
+
+# ==========================================================
+# IMAGE RENDERING HELPER
+# ==========================================================
+
+render_image <- function(item) {
+
+  if (!has_content(item$image)) {
+    return(invisible(NULL))
+  }
+
+  emit('<figure class="course-workflow-figure">')
+
+  emit(
+    '<img src="', esc(item$image), '" ',
+    'alt="', esc(item$image_alt), '" ',
+    'loading="lazy">'
+  )
+
+  if (has_content(item$image_caption)) {
+    emit(
+      '<figcaption>',
+      esc(item$image_caption),
+      '</figcaption>'
+    )
+  }
+
+  emit('</figure>')
+}
+
+# ==========================================================
+# DESCRIPTION HELPER
+# ==========================================================
+
+render_description <- function(item) {
+
+  if (has_content(item$description)) {
+
+    emit(
+      '<div class="course-workflow-description">',
+      md(item$description),
+      '</div>'
+    )
+  }
+}
+
+# ==========================================================
+# PAGE WRAPPER
+# ==========================================================
+
+emit(
+  '<div class="course-slides-page course-workflow-page">'
+)
+
+# ==========================================================
+# PROJECT NAVIGATION
+# ==========================================================
+
+emit(
+  '<nav class="course-slides-project-nav" ',
+  'aria-label="Secure ERDDAP Automation navigation">'
+)
+
+for (link in navigation$links %||% list()) {
+
+  url <- page_url(link$url)
+
+  active <- identical(
+    basename(sub("[?#].*$", "", url)),
+    "course-slides-workflow.html"
+  )
+
+  classes <- paste0(
+    "course-slides-nav-link",
+    if (active) " active is-active" else ""
+  )
+
+  aria <- if (active) {
+    ' aria-current="page"'
+  } else {
+    ""
+  }
+
+  emit(
+    '<a class="', classes, '" ',
+    'href="', esc(url), '"',
+    aria, '>',
+    esc(link$label),
+    '</a>'
+  )
+}
+
+emit('</nav>')
+
+# ==========================================================
+# HERO
+# ==========================================================
+
+emit('<section class="course-workflow-hero">')
+
+if (has_content(hero$eyebrow)) {
+
+  emit(
+    '<span class="course-workflow-hero-eyebrow">',
+    esc(hero$eyebrow),
+    '</span>'
+  )
+}
+
+emit(
+  '<h1>',
+  esc(hero$title),
+  '</h1>'
+)
+
+if (has_content(hero$subtitle)) {
+
+  emit(
+    '<p class="course-workflow-hero-subtitle">',
+    esc(hero$subtitle),
+    '</p>'
+  )
+}
+
+emit('</section>')
+
+# ==========================================================
+# WORKFLOW INTRODUCTION
+# ==========================================================
+
+emit(
+  '<section class="course-workflow-section" ',
+  'id="workflow-overview">'
+)
+
+render_heading(
+  introduction$title,
+  introduction$eyebrow
+)
+
+intro_class <- if (has_content(introduction$image)) {
+  "course-workflow-intro"
+} else {
+  "course-workflow-intro is-text-only"
+}
+
+emit(
+  '<article class="', intro_class, '">'
+)
+
+emit('<div class="course-workflow-intro-content">')
+
+render_description(introduction)
+
+emit('</div>')
+
+if (has_content(introduction$image)) {
+
+  emit('<div class="course-workflow-intro-media">')
+
+  render_image(introduction)
+
+  emit('</div>')
+}
+
+emit('</article>')
+emit('</section>')
+
+# ==========================================================
+# WORKFLOW STEPS
+# ==========================================================
+
+emit(
+  '<section class="course-workflow-section" ',
+  'id="workflow-steps">'
+)
+
+render_heading(
+  workflow$title,
+  workflow$eyebrow
+)
+
+steps <- workflow$steps %||% list()
+
+# ----------------------------------------------------------
+# Workflow step navigation
+# ----------------------------------------------------------
+
+if (length(steps) > 0) {
+
+  emit(
+    '<nav class="course-workflow-step-nav" ',
+    'aria-label="Workflow steps">'
+  )
+
+  for (i in seq_along(steps)) {
+
+    step <- steps[[i]]
+
+    number <- step$number %||% as.character(i)
+
+    emit(
+      '<a class="course-workflow-step-nav-item" ',
+      'href="#workflow-step-', i, '">',
+      '<span class="course-workflow-step-nav-number">',
+      esc(number),
+      '</span>',
+      '<span class="course-workflow-step-nav-label">',
+      esc(step$tag %||% step$title),
+      '</span>',
+      '</a>'
+    )
+  }
+
+  emit('</nav>')
+}
+
+# ----------------------------------------------------------
+# Individual workflow steps
+# ----------------------------------------------------------
+
+emit('<div class="course-workflow-steps">')
+
+for (i in seq_along(steps)) {
+
+  step <- steps[[i]]
+
+  number <- step$number %||% as.character(i)
+
+  step_id <- paste0(
+    "workflow-step-",
+    i
+  )
+
+  emit(
+    '<article class="course-workflow-step" ',
+    'id="', step_id, '">'
+  )
+
+  # --------------------------------------------------------
+  # Step heading
+  # --------------------------------------------------------
+
+  emit('<header class="course-workflow-step-header">')
+
+  emit(
+    '<span class="course-workflow-step-number" ',
+    'aria-hidden="true">',
+    esc(number),
+    '</span>'
+  )
+
+  emit('<div class="course-workflow-step-heading">')
+
+  if (has_content(step$tag)) {
+
+    emit(
+      '<span class="course-workflow-step-tag">',
+      esc(step$tag),
+      '</span>'
+    )
+  }
+
+  emit(
+    '<h3>Step ',
+    esc(number),
+    ': ',
+    esc(step$title),
+    '</h3>'
+  )
+
+  emit('</div>')
+  emit('</header>')
+
+  # --------------------------------------------------------
+  # Step image and description
+  # --------------------------------------------------------
+
+  body_class <- if (has_content(step$image)) {
+    "course-workflow-step-body"
+  } else {
+    "course-workflow-step-body is-text-only"
+  }
+
+  emit(
+    '<div class="', body_class, '">'
+  )
+
+  if (has_content(step$image)) {
+
+    emit('<div class="course-workflow-step-media">')
+
+    render_image(step)
+
+    emit('</div>')
+  }
+
+  emit('<div class="course-workflow-step-content">')
+
+  render_description(step)
+
+  emit('</div>')
+  emit('</div>')
+  emit('</article>')
+
+  # --------------------------------------------------------
+  # Optional supporting sections
+  # --------------------------------------------------------
+
+  supporting_sections <- step$supporting_sections %||% list()
+
+  for (support in supporting_sections) {
+
+    support_class <- if (has_content(support$image)) {
+      "course-workflow-support"
+    } else {
+      "course-workflow-support is-text-only"
+    }
+
+    emit(
+      '<article class="', support_class, '">'
+    )
+
+    emit('<div class="course-workflow-support-content">')
+
+    if (has_content(support$eyebrow)) {
+
+      emit(
+        '<span class="course-workflow-support-eyebrow">',
+        esc(support$eyebrow),
+        '</span>'
+      )
+    }
+
+    emit(
+      '<h3>',
+      esc(support$title),
+      '</h3>'
+    )
+
+    render_description(support)
+
+    emit('</div>')
+
+    if (has_content(support$image)) {
+
+      emit('<div class="course-workflow-support-media">')
+
+      render_image(support)
+
+      emit('</div>')
+    }
+
+    emit('</article>')
+  }
+}
+
+emit('</div>')
+emit('</section>')
+
+# ==========================================================
+# END PRODUCT
+# ==========================================================
+
+emit(
+  '<section class="course-workflow-section" ',
+  'id="end-product">'
+)
+
+render_heading(
+  end_product$title,
+  end_product$eyebrow
+)
+
+product_class <- if (has_content(end_product$image)) {
+  "course-workflow-product"
+} else {
+  "course-workflow-product is-text-only"
+}
+
+emit(
+  '<article class="', product_class, '">'
+)
+
+if (has_content(end_product$image)) {
+
+  emit('<div class="course-workflow-product-media">')
+
+  render_image(end_product)
+
+  emit('</div>')
+}
+
+emit('<div class="course-workflow-product-content">')
+
+render_description(end_product)
+
+emit('</div>')
+emit('</article>')
+emit('</section>')
+
+# ==========================================================
+# STRENGTHS AND LIMITATIONS
+# ==========================================================
+
+emit(
+  '<section class="course-workflow-section" ',
+  'id="strengths-and-limitations">'
+)
+
+render_heading(
+  assessment$title,
+  assessment$eyebrow
+)
+
+emit('<div class="course-workflow-assessment-grid">')
+
+for (card in assessment$cards %||% list()) {
+
+  card_style <- card$style %||% ""
+
+  card_class <- "course-workflow-assessment-card"
+
+  if (card_style %in% c("strengths", "limitations")) {
+
+    card_class <- paste0(
+      card_class,
+      " is-",
+      card_style
+    )
+  }
+
+  emit(
+    '<article class="', card_class, '">'
+  )
+
+  if (has_content(card$tag)) {
+
+    emit(
+      '<span class="course-workflow-assessment-tag">',
+      esc(card$tag),
+      '</span>'
+    )
+  }
+
+  emit(
+    '<h3>',
+    esc(card$title),
+    '</h3>'
+  )
+
+  render_description(card)
+
+  emit('</article>')
+}
+
+emit('</div>')
+emit('</section>')
+
+# ==========================================================
+# CLOSE PAGE WRAPPER
+# ==========================================================
+
+emit('</div>')
+```

@@ -1,0 +1,340 @@
+
+---
+pagetitle: "CoastWatch Primary Productivity Project"
+anchor-sections: false
+format:
+  html:
+    toc: false
+    page-layout: full
+    css: ../../css/netpp.css
+---
+
+```{r}
+#| include: false
+#| echo: false
+
+library(yaml)
+library(htmltools)
+library(commonmark)
+
+content <- yaml::read_yaml("../../content/netpp.yml")
+
+`%||%` <- function(x, y) {
+  if (is.null(x)) y else x
+}
+
+esc <- function(x) {
+  as.character(htmltools::htmlEscape(as.character(x %||% ""), attribute = TRUE))
+}
+
+md <- function(x) {
+  as.character(commonmark::markdown_html(
+    as.character(x %||% ""),
+    extensions = c("table", "strikethrough")
+  ))
+}
+
+emit <- function(...) {
+  cat(..., "\n", sep = "")
+}
+
+section_start <- function(id, title, eyebrow = NULL) {
+  emit(
+    '<section class="netpp-section" id="', esc(id), '">',
+    '<div class="netpp-section-heading">'
+  )
+
+  if (!is.null(eyebrow)) {
+    emit(
+      '<span class="netpp-section-eyebrow">',
+      esc(eyebrow),
+      '</span>'
+    )
+  }
+
+  emit('<h2>', esc(title), '</h2></div>')
+}
+
+section_end <- function() {
+  emit('</section>')
+}
+```
+
+```{r}
+#| results: asis
+#| echo: false
+
+emit('<div class="netpp-page">')
+
+# ============================================================
+# PROJECT NAVIGATION
+# ============================================================
+
+emit('<nav class="netpp-project-nav" aria-label="NetPP navigation">')
+
+for (i in seq_along(content$navigation$links)) {
+
+  link <- content$navigation$links[[i]]
+
+  active_class <- if (i == 1) " active" else ""
+
+  emit(
+    '<a class="netpp-nav-link', active_class,
+    '" href="', esc(link$url), '">',
+    esc(link$label),
+    '</a>'
+  )
+}
+
+emit('</nav>')
+
+
+# ============================================================
+# HERO
+# ============================================================
+
+emit('<section class="netpp-hero-modern">')
+
+emit('<div class="netpp-hero-content">')
+
+emit(
+  '<span class="netpp-eyebrow">',
+  esc(content$hero$eyebrow),
+  '</span>'
+)
+
+emit(
+  '<h1>',
+  esc(content$hero$title),
+  '</h1>'
+)
+
+emit(
+  '<p class="netpp-hero-subtitle">',
+  esc(content$hero$subtitle),
+  '</p>'
+)
+
+emit(
+  '<p class="netpp-hero-description">',
+  'Providing continuity in satellite-derived marine primary ',
+  'productivity through interim VIIRS-based products.',
+  '</p>'
+)
+
+emit(
+  '<a href="#netpp-downloads" class="netpp-primary-button">',
+  'Explore Data Products',
+  '</a>'
+)
+
+emit('</div>')
+
+emit('<div class="netpp-hero-image">')
+
+emit(
+  '<img src="', esc(content$hero$image),
+  '" alt="', esc(content$hero$image_alt),
+  '">'
+)
+
+emit('</div>')
+
+emit('</section>')
+
+
+# ============================================================
+# PROJECT OVERVIEW
+# ============================================================
+
+section_start(
+  "overview",
+  content$overview$title,
+  "PROJECT BACKGROUND"
+)
+
+emit('<div class="netpp-section-body">')
+
+for (paragraph in content$overview$paragraphs) {
+  emit(md(paragraph))
+}
+
+emit('</div>')
+
+section_end()
+
+
+# ============================================================
+# PROJECT GOALS
+# ============================================================
+
+section_start(
+  "goals",
+  content$goals$title,
+  "PROJECT OBJECTIVES"
+)
+
+emit('<div class="netpp-section-body">')
+
+emit(md(content$goals$introduction))
+
+emit('<ol class="netpp-goals">')
+
+for (item in content$goals$items) {
+  emit('<li>', md(item), '</li>')
+}
+
+emit('</ol>')
+
+emit(md(content$goals$conclusion))
+
+emit('</div>')
+
+section_end()
+
+
+# ============================================================
+# IMPORTANCE OF PRIMARY PRODUCTIVITY
+# ============================================================
+
+section_start(
+  "importance",
+  content$importance$title,
+  "WHY IT MATTERS"
+)
+
+emit('<div class="netpp-section-body">')
+
+emit(md(content$importance$description))
+
+emit('</div>')
+
+section_end()
+
+
+# ============================================================
+# DOWNLOAD INTERIM PRODUCT DATA
+# ============================================================
+
+emit('<section class="netpp-section" id="netpp-downloads">')
+
+emit('<div class="netpp-section-heading">')
+
+emit(
+  '<span class="netpp-section-eyebrow">',
+  'DATA ACCESS',
+  '</span>'
+)
+
+emit(
+  '<h2>',
+  esc(content$downloads$title),
+  '</h2>'
+)
+
+emit(md(content$downloads$introduction))
+
+emit('</div>')
+
+emit('<div class="netpp-product-grid">')
+
+for (i in seq_along(content$downloads$products)) {
+
+  product <- content$downloads$products[[i]]
+
+  product_tag <- if (i == 1) {
+    "SUOMI NPP"
+  } else if (i == 2) {
+    "NOAA-20"
+  } else {
+    "VIIRS"
+  }
+
+  emit('<article class="netpp-product-card">')
+
+  emit(
+    '<span class="netpp-product-tag">',
+    esc(product_tag),
+    '</span>'
+  )
+
+  emit(
+    '<h3>',
+    esc(product$title),
+    '</h3>'
+  )
+
+  emit(
+    '<p>Daily and monthly satellite-derived ',
+    'primary productivity products</p>'
+  )
+
+  emit('<div class="netpp-product-links">')
+
+  for (link in product$links) {
+
+    emit(
+      '<a href="', esc(link$url),
+      '" target="_blank" rel="noopener noreferrer">',
+      esc(link$label),
+      ' <span aria-hidden="true">↗</span>',
+      '</a>'
+    )
+  }
+
+  emit('</div>')
+  emit('</article>')
+}
+
+emit('</div>')
+emit('</section>')
+
+
+# ============================================================
+# PROJECT TEAM AND FUNDING
+# ============================================================
+
+section_start(
+  "team",
+  content$team$title,
+  "PROJECT CONTRIBUTORS"
+)
+
+emit('<div class="netpp-section-body">')
+
+for (paragraph in content$team$paragraphs) {
+  emit(md(paragraph))
+}
+
+emit('</div>')
+
+section_end()
+
+
+# ============================================================
+# REFERENCES
+# ============================================================
+
+section_start(
+  "references",
+  content$references$title,
+  "SCIENTIFIC LITERATURE"
+)
+
+emit('<div class="netpp-section-body">')
+
+for (item in content$references$items) {
+  emit(md(item$text))
+}
+
+emit('</div>')
+
+section_end()
+
+
+# ============================================================
+# CLOSE PAGE
+# ============================================================
+
+emit('</div>')
+```

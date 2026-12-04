@@ -1,0 +1,108 @@
+# ==========================================================
+# SECURE ERDDAP AUTOMATION — HOMEPAGE
+# ==========================================================
+
+
+# ==========================================================
+# HERO
+# ==========================================================
+
+hero:
+  eyebrow: "COASTWATCH PROJECT"
+
+  title: "Secure ERDDAP Automation"
+
+  subtitle: >-
+    Secure login enables automated access to protected
+    ERDDAP datasets
+
+  image: "images/hero-img.png"
+
+  image_alt: "Secure ERDDAP automation project illustration"
+
+
+# ==========================================================
+# PROJECT NAVIGATION
+# ==========================================================
+
+navigation:
+  links:
+    - label: "Secure ERDDAP Automation"
+      url: "course-slides-erddap.qmd"
+
+    - label: "Overview"
+      url: "course-slides-overview.qmd"
+
+    - label: "Technical Workflow"
+      url: "course-slides-workflow.qmd"
+
+    - label: "Resources"
+      url: "course-slides-resources.qmd"
+
+
+# ==========================================================
+# PROJECT SECTIONS
+# ==========================================================
+
+sections:
+  eyebrow: "PROJECT INFORMATION"
+
+  title: "Explore the Project"
+
+  cards:
+
+    # ------------------------------------------------------
+    # PROJECT OVERVIEW
+    # ------------------------------------------------------
+
+    - tag: "PROJECT BACKGROUND"
+
+      title: "Project Overview"
+
+      description: >-
+        This project demonstrates a non-traditional use of
+        ERDDAP: not just as a public data portal, but as a
+        secure searchable database and image server that
+        can feed an end-to-end automation workflow.
+
+      button_label: "Learn More"
+
+      button_url: "course-slides-overview.qmd"
+
+
+    # ------------------------------------------------------
+    # TECHNICAL WORKFLOW
+    # ------------------------------------------------------
+
+    - tag: "IMPLEMENTATION"
+
+      title: "Technical Workflow"
+
+      description: >-
+        Because the ERDDAP datasets contain personally
+        identifiable information (PII), they cannot be
+        accessed anonymously. Instead, this workflow uses
+        Selenium WebDriver to automate the browser login
+        process safely and reproducibly.
+
+      button_label: "View Technical Workflow"
+
+      button_url: "course-slides-workflow.qmd"
+
+
+    # ------------------------------------------------------
+    # TUTORIALS AND RESOURCES
+    # ------------------------------------------------------
+
+    - tag: "USER RESOURCES"
+
+      title: "Tutorials and Resources"
+
+      description: >-
+        The Python and R tutorials show how to securely
+        query protected ERDDAP datasets and automate
+        reporting workflows.
+
+      button_label: "Open Resources"
+
+      button_url: "course-slides-resources.qmd"

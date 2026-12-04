@@ -1,0 +1,308 @@
+
+---
+pagetitle: "Algorithm and Data"
+anchor-sections: false
+format:
+  html:
+    toc: false
+    page-layout: full
+    css: ../../css/algorithm-data.css
+---
+
+```{r}
+#| include: false
+
+library(yaml)
+library(htmltools)
+library(commonmark)
+
+content <- yaml::read_yaml("../../content/netpp_algorithm.yml")
+
+esc <- function(x) {
+  as.character(htmltools::htmlEscape(
+    as.character(x %||% ""),
+    attribute = TRUE
+  ))
+}
+
+`%||%` <- function(x, y) {
+  if (is.null(x)) y else x
+}
+
+md <- function(x) {
+  as.character(commonmark::markdown_html(
+    as.character(x %||% "")
+  ))
+}
+
+emit <- function(...) {
+  cat(..., "\n", sep = "")
+}
+```
+
+```{r}
+#| results: asis
+#| echo: false
+
+emit('<div class="netpp-page">')
+
+# ============================================================
+# PROJECT NAVIGATION
+# ============================================================
+
+emit('<nav class="netpp-project-nav" aria-label="NetPP navigation">')
+
+for (link in content$navigation$links) {
+
+  active <- if (link$url == "algorithm-data.qmd") {
+    " active"
+  } else {
+    ""
+  }
+
+  emit(
+    '<a class="netpp-nav-link', active,
+    '" href="', esc(link$url), '">',
+    esc(link$label),
+    '</a>'
+  )
+}
+
+emit('</nav>')
+
+
+# ============================================================
+# PAGE HEADER
+# ============================================================
+
+emit('<header class="netpp-subpage-header">')
+
+emit(
+  '<span class="netpp-eyebrow">',
+  esc(content$header$eyebrow),
+  '</span>'
+)
+
+emit(
+  '<h1>',
+  esc(content$header$title),
+  '</h1>'
+)
+
+emit(
+  '<p>',
+  esc(content$header$description),
+  '</p>'
+)
+
+emit('</header>')
+
+
+# ============================================================
+# ALGORITHM OVERVIEW
+# ============================================================
+
+emit('<section class="netpp-section" id="algorithm">')
+
+emit(
+  '<div class="netpp-section-heading">',
+  '<span class="netpp-section-eyebrow">THE MODEL</span>',
+  '<h2>', esc(content$algorithm$title), '</h2>',
+  '</div>'
+)
+
+emit('<div class="netpp-section-body">')
+emit(md(content$algorithm$description))
+emit('</div>')
+
+emit('<div class="netpp-equation-panel">')
+emit('<div class="netpp-equation-label">PRIMARY PRODUCTIVITY EQUATION</div>')
+emit('<div class="netpp-equation">')
+emit('$$')
+emit('netPP = 0.66125 \\times P_{opt}^{b} \\times')
+emit('\\frac{PAR^{o}}{PAR^{o}+4.1} \\times Z_{eu} \\times CHL \\times DL')
+emit('$$')
+emit('</div>')
+emit('</div>')
+
+emit('</section>')
+
+
+# ============================================================
+# SATELLITE MEASUREMENTS
+# ============================================================
+
+emit('<section class="netpp-section" id="measurements">')
+
+emit(
+  '<div class="netpp-section-heading">',
+  '<span class="netpp-section-eyebrow">MODEL INPUTS</span>',
+  '<h2>', esc(content$measurements$title), '</h2>',
+  '</div>'
+)
+
+emit(md(content$measurements$introduction))
+
+emit('<div class="netpp-info-grid">')
+
+for (item in content$measurements$items) {
+
+  emit('<article class="netpp-info-card">')
+
+  emit(
+    '<span class="netpp-info-tag">',
+    esc(item$abbreviation),
+    '</span>'
+  )
+
+  emit('<h3>', esc(item$title), '</h3>')
+  emit('<p>', esc(item$description), '</p>')
+
+  emit('</article>')
+}
+
+emit('</div>')
+emit('</section>')
+
+
+# ============================================================
+# DERIVED PARAMETERS
+# ============================================================
+
+emit('<section class="netpp-section" id="parameters">')
+
+emit(
+  '<div class="netpp-section-heading">',
+  '<span class="netpp-section-eyebrow">MODEL COMPONENTS</span>',
+  '<h2>', esc(content$parameters$title), '</h2>',
+  '</div>'
+)
+
+emit(md(content$parameters$introduction))
+
+# Popt
+emit('<article class="netpp-parameter-card">')
+emit('<h3>Maximum Carbon Fixation Rate</h3>')
+emit(md(content$parameters$popt$description))
+emit('</article>')
+
+emit('<div class="netpp-equation-panel">')
+emit('<div class="netpp-equation-label">TEMPERATURE-DEPENDENT RELATIONSHIP</div>')
+emit('$$')
+emit('\\begin{aligned}')
+emit('P_{opt}^{b} ={}& -3.27 \\times 10^{-8} SST^{7}')
+emit('+ 3.4132 \\times 10^{-6} SST^{6} \\\\')
+emit('&- 1.348 \\times 10^{-4} SST^{5}')
+emit('+ 2.462 \\times 10^{-3} SST^{4} \\\\')
+emit('&- 0.0205 SST^{3}')
+emit('+ 0.0617 SST^{2}')
+emit('+ 0.2749 SST')
+emit('\\end{aligned}')
+emit('$$')
+emit('</div>')
+
+# Light limitation
+emit('<article class="netpp-parameter-card">')
+emit('<h3>Light-Saturated Fraction</h3>')
+emit(md(content$parameters$light$description))
+emit('</article>')
+
+# Zeu
+emit('<article class="netpp-parameter-card">')
+emit('<h3>Euphotic Zone Depth</h3>')
+emit(md(content$parameters$zeu$description))
+emit('</article>')
+
+emit('<div class="netpp-equation-panel">')
+emit('<div class="netpp-equation-label">EUPHOTIC ZONE DEPTH</div>')
+emit('$$')
+emit('\\begin{aligned}')
+emit('Z_{eu} &= 568.2 \\cdot CHL^{-0.746}')
+emit('&& \\text{when } CHL_{eu} > 10.0 \\\\')
+emit('Z_{eu} &= 200.0 \\cdot CHL^{-0.293}')
+emit('&& \\text{when } CHL_{eu} \\leq 10.0')
+emit('\\end{aligned}')
+emit('$$')
+emit('</div>')
+
+emit(md(content$parameters$chleu$description))
+
+emit('<div class="netpp-equation-panel">')
+emit('<div class="netpp-equation-label">EUPHOTIC-LAYER CHLOROPHYLL</div>')
+emit('$$')
+emit('\\begin{aligned}')
+emit('CHL_{eu} &= 38.0 \\cdot CHL^{0.4250}')
+emit('&& \\text{when } CHL \\leq 1.0 \\\\')
+emit('CHL_{eu} &= 40.2 \\cdot CHL^{0.5070}')
+emit('&& \\text{when } CHL > 1.0')
+emit('\\end{aligned}')
+emit('$$')
+emit('</div>')
+
+# Daylength
+emit('<article class="netpp-parameter-card">')
+emit('<h3>Daylength</h3>')
+emit(md(content$parameters$daylength$description))
+emit('</article>')
+
+emit('</section>')
+
+
+# ============================================================
+# SATELLITE DATA PRODUCTS
+# ============================================================
+
+emit('<section class="netpp-section" id="satellite-data">')
+
+emit(
+  '<div class="netpp-section-heading">',
+  '<span class="netpp-section-eyebrow">DATA SOURCES</span>',
+  '<h2>', esc(content$data$title), '</h2>',
+  '</div>'
+)
+
+emit('<div class="netpp-data-grid">')
+
+for (product in content$data$products) {
+
+  emit('<article class="netpp-data-card">')
+
+  emit(
+    '<span class="netpp-product-tag">',
+    esc(product$tag),
+    '</span>'
+  )
+
+  emit('<h3>', esc(product$title), '</h3>')
+
+  emit(
+    '<div class="netpp-data-period">',
+    esc(product$period),
+    '</div>'
+  )
+
+  emit(md(product$description))
+
+  emit('</article>')
+}
+
+emit('</div>')
+
+emit(
+  '<div class="netpp-resource-callout">',
+  '<div>',
+  '<h3>', esc(content$data$resource_title), '</h3>',
+  '<p>', esc(content$data$resource_description), '</p>',
+  '</div>',
+  '<a href="', esc(content$data$resource_url),
+  '" class="netpp-primary-button">',
+  esc(content$data$resource_button),
+  '</a>',
+  '</div>'
+)
+
+emit('</section>')
+
+emit('</div>')
+```
+

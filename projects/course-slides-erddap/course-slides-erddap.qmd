@@ -1,0 +1,188 @@
+---
+pagetitle: "Secure ERDDAP Automation"
+anchor-sections: false
+format:
+  html:
+    toc: false
+    page-layout: full
+    css: ../../css/course-slides.css
+---
+
+```{r}
+#| include: false
+#| echo: false
+
+library(yaml)
+library(htmltools)
+library(commonmark)
+
+content <- yaml::read_yaml("../../content/course-slides-erddap.yml")
+
+`%||%` <- function(x, y) {
+  if (is.null(x)) y else x
+}
+
+esc <- function(x) {
+  as.character(htmltools::htmlEscape(
+    as.character(x %||% ""),
+    attribute = TRUE
+  ))
+}
+
+md <- function(x) {
+  as.character(commonmark::markdown_html(
+    as.character(x %||% ""),
+    extensions = c("table", "strikethrough")
+  ))
+}
+
+emit <- function(...) {
+  cat(..., "\n", sep = "")
+}
+```
+
+```{r}
+#| results: asis
+#| echo: false
+
+emit('<div class="course-slides-page">')
+
+# ============================================================
+# PROJECT NAVIGATION
+# ============================================================
+
+emit(
+  '<nav class="course-slides-project-nav" ',
+  'aria-label="Secure ERDDAP Automation navigation">'
+)
+
+for (link in content$navigation$links) {
+
+  is_active <- identical(
+    link$url,
+    "course-slides-erddap.qmd"
+  )
+
+  active_class <- if (is_active) " active" else ""
+  aria_current <- if (is_active) ' aria-current="page"' else ""
+
+  emit(
+    '<a class="course-slides-nav-link', active_class,
+    '" href="', esc(link$url), '"',
+    aria_current, '>',
+    esc(link$label),
+    '</a>'
+  )
+}
+
+emit('</nav>')
+
+
+# ============================================================
+# HERO
+# ============================================================
+
+emit('<section class="course-slides-hero-modern">')
+
+emit('<div class="course-slides-hero-content">')
+
+emit(
+  '<span class="course-slides-eyebrow">',
+  esc(content$hero$eyebrow),
+  '</span>'
+)
+
+emit(
+  '<h1>',
+  esc(content$hero$title),
+  '</h1>'
+)
+
+emit(
+  '<p class="course-slides-hero-subtitle">',
+  esc(content$hero$subtitle),
+  '</p>'
+)
+
+emit('</div>')
+
+emit('<div class="course-slides-hero-image">')
+
+emit(
+  '<img src="', esc(content$hero$image),
+  '" alt="', esc(content$hero$image_alt),
+  '">'
+)
+
+emit('</div>')
+
+emit('</section>')
+
+
+# ============================================================
+# PROJECT SECTIONS
+# ============================================================
+
+emit('<section class="course-slides-section" id="project-sections">')
+
+emit('<div class="course-slides-section-heading">')
+
+emit(
+  '<span class="course-slides-section-eyebrow">',
+  esc(content$sections$eyebrow),
+  '</span>'
+)
+
+emit(
+  '<h2>',
+  esc(content$sections$title),
+  '</h2>'
+)
+
+emit('</div>')
+
+emit('<div class="course-slides-card-grid">')
+
+for (card in content$sections$cards) {
+
+  emit('<article class="course-slides-card">')
+
+  emit(
+    '<span class="course-slides-card-tag">',
+    esc(card$tag),
+    '</span>'
+  )
+
+  emit(
+    '<h3>',
+    esc(card$title),
+    '</h3>'
+  )
+
+  emit('<div class="course-slides-card-description">')
+
+  emit(md(card$description))
+
+  emit('</div>')
+
+  emit(
+    '<a class="course-slides-primary-button" href="',
+    esc(card$button_url), '">',
+    esc(card$button_label),
+    '</a>'
+  )
+
+  emit('</article>')
+}
+
+emit('</div>')
+
+emit('</section>')
+
+
+# ============================================================
+# CLOSE PAGE
+# ============================================================
+
+emit('</div>')
+```

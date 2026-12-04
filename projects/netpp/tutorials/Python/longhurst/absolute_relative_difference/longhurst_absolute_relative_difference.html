@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Primary Productivity Absolute Relative Difference Analysis – CoastWatch West Coast Node</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../../../">
+<link href="../../../../../../images/coastwatch.png" rel="icon" type="image/png">
+<script src="../../../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../../../site_libs/bootstrap/bootstrap-82c25294a6b206928756579d4d8cddff.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+<link rel="stylesheet" href="../../../../../../css/styles.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../../../../images/coastwatch_logo.png" alt="" class="navbar-logo light-content">
+    <img src="../../../../../../images/coastwatch_logo.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../../../../../index.html">
+    <span class="navbar-title">CoastWatch West Coast Node</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../../../index.html"> 
+<span class="menu-text"> </span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-access" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Access</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-data-access">    
+        <li>
+    <a class="dropdown-item" href="../../../../../../data_catalog.html">
+ <span class="dropdown-text">Data Catalog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../../../dataset_monitor.html">
+ <span class="dropdown-text">Dataset Monitor</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../../../data_server.html">
+ <span class="dropdown-text">Data Server</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tools-and-training" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tools and Training</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-tools-and-training">    
+        <li>
+    <a class="dropdown-item" href="../../../../../../tools.html">
+ <span class="dropdown-text">Tools</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../../../training.html">
+ <span class="dropdown-text">Training</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../../../code_gallery.html">
+ <span class="dropdown-text">Code Gallery</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../../../applications.html"> 
+<span class="menu-text">Applications</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-about" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">About</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-about">    
+        <li>
+    <a class="dropdown-item" href="../../../../../../coastwatch.html">
+ <span class="dropdown-text">CoastWatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../../../people.html">
+ <span class="dropdown-text">People</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../../../contact_us.html">
+ <span class="dropdown-text">Contact Us</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../../../customer_survey.html">
+ <span class="dropdown-text">Customer Survey</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../../../news_archive.html">
+ <span class="dropdown-text">News Archive</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Primary Productivity Absolute Relative Difference Analysis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="absolute-relative-difference-analysis-of-the-interim-and-legacy-products" class="level2">
+<h2 class="anchored" data-anchor-id="absolute-relative-difference-analysis-of-the-interim-and-legacy-products">Absolute relative difference analysis of the interim and legacy products</h2>
+<blockquote class="blockquote">
+<p>History | Updated Nov 2025</p>
+</blockquote>
+</section>
+<section id="objectives" class="level2">
+<h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
+<p>Calculate the mean absolute relative difference (Δ<sub>rel</sub>) of the interim VIIRS netPP product (netPP<sub>VIIRS</sub>) and legacy MODIS netPP product (netPP<sub>MODIS</sub>) within a user-specified region for each month from a timeseries dependent on the user-specified VIIRS sensor.</p>
+<p>For <strong>VIIRS-SNPP</strong>, the result will be a <strong>120-month (10-year)</strong> mean monthly timeseries of Δ<sup>netPP</sup> within your area of interest.</p>
+<p>For <strong>VIIRS-NOAA20</strong>, the result will be a <strong>60-month (5-year)</strong> mean monthly timeseries of Δ<sup>netPP</sup> within your area of interest.</p>
+<ul>
+<li><p>Δ<sub>rel</sub> was calculated as the difference between VIIRS-SNPP (netPP<sub>VIIRS</sub>) and MODIS-Aqua netPP (netPP<sub>MODIS</sub>) values divided by netPP<sub>MODIS</sub>.</p></li>
+<li><p>Normalizing by netPP<sub>MODIS</sub> allow users to evaluate how much difference to expect in the netPP values used in their applications when switching to the interim product.</p></li>
+</ul>
+<section id="steps" class="level3">
+<h3 class="anchored" data-anchor-id="steps">Steps:</h3>
+<blockquote class="blockquote">
+<ul>
+<li>Download an area of monthly Δ<sub>rel</sub> values from the ERDDAP server for each month from the timeseries.<br>
+</li>
+<li>Mask the timeseries so that only data within a shapefile is retained.<br>
+</li>
+<li>Calculate the mean values of Δ<sub>rel</sub> for each month.</li>
+<li>Visualized the timeseries and save the data.</li>
+<li>Visualize the spatial variability in the timeseries monthly Δ<sup>lat/lon</sup> mean.</li>
+</ul>
+</blockquote>
+</section>
+</section>
+<section id="satellite-datasets" class="level2">
+<h2 class="anchored" data-anchor-id="satellite-datasets">Satellite Datasets:</h2>
+<section id="absolute-relative-difference" class="level3">
+<h3 class="anchored" data-anchor-id="absolute-relative-difference">Absolute Relative Difference</h3>
+<p>The absolute relative difference (Δ<sup>netPP</sup>) is calculated, for each pixel as follows:</p>
+<p>$ ^{netPP} = <br>
+$</p>
+<p>Where: * The difference between VIIRS and MODIS values for that pixel is divided by MODIS values.</p>
+</section>
+<section id="datasets-overview" class="level3">
+<h3 class="anchored" data-anchor-id="datasets-overview">Datasets Overview</h3>
+<p>We created the pixel-by-pixel unbiased relative difference (Δ<sup>netPP</sup>) for the globe for each monthy at a 9km resolution across two datasets:</p>
+<ol type="1">
+<li><strong>Relative Difference of Net Primary Productivity, VIIRS SNPP vs MODIS Aqua, 9Km, Monthly, 2013-2022, Global</strong></li>
+</ol>
+<ul>
+<li>Distributed via the West Coast Node ERDDAP dataset at the following link: &gt; https://coastwatch.pfeg.noaa.gov/wcn/erddap/griddap/netpp_delta_snpp_modis.graph</li>
+</ul>
+<ol start="2" type="1">
+<li><strong>Pixel by pixel Delta, VIIRS NOAA-20 minus MODIS Aqua</strong></li>
+</ol>
+<ul>
+<li>Distributed via the West Coast Node ERDDAP dataset at the following link: &gt; https://coastwatch.pfeg.noaa.gov/wcn/erddap/griddap/netpp_delta_noaa20_modis.graph</li>
+</ul>
+</section>
+<section id="tutorial-for-this-notebook" class="level3">
+<h3 class="anchored" data-anchor-id="tutorial-for-this-notebook">Tutorial for this notebook</h3>
+<p>The VIIRS-SNPP - MODIS-Aqua dataset will be used in this notebook to generate a timeseries of monthly mean values of Δ<sup>netPP</sup>. We will access the data using the xr_open_ds() function below. The function requires:<br>
+* The url of the ERDDAP server being use, in this case: https://coastwatch.pfeg.noaa.gov/wcn/erddap</p>
+<ul>
+<li>The ID of the dataset, in this case “netpp_delta_snpp_modis”.</li>
+</ul>
+<p><strong>To use the VIIRS-NOAA20 sensor instead,</strong> set ‘sensor = “noaa20”’ in the code below.</p>
+<div id="84ac298b" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-stdout">
+<pre><code>Dataset ID: netpp_delta_snpp_modis</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="shapefiles" class="level2">
+<h2 class="anchored" data-anchor-id="shapefiles">Shapefiles</h2>
+<section id="longhurst-marine-provinces" class="level4">
+<h4 class="anchored" data-anchor-id="longhurst-marine-provinces">Longhurst Marine Provinces</h4>
+<p>The dataset represents the division of the world oceans into provinces as defined by Longhurst (1995; 1998; 2006). This division has been based on the prevailing role of physical forcing as a regulator of phytoplankton distribution. The Longhurst Marine Provinces dataset is available online (https://www.marineregions.org/downloads.php) and within the shapes folder associated with this repository.</p>
+<p><img src="longhurst.png" class="img-fluid"></p>
+<p><strong>For our example we will use the shapefile for the “California Upwelling Coastal Province” (ProvCode: CCAL) within the Longhurst Marine Provinces classification</strong>.</p>
+</section>
+</section>
+<section id="resource-requirements" class="level2">
+<h2 class="anchored" data-anchor-id="resource-requirements">Resource requirements</h2>
+<ul>
+<li><p><strong>Jupyter Notebook</strong></p></li>
+<li><p><strong>Python 3</strong> with the modules included within the <em>Import packages</em>”* section below</p></li>
+<li><p><strong>Shapefile</strong> of your area of interest</p>
+<ul>
+<li>If you don’t have shapefile, we will include some workarounds in the notebook.</li>
+</ul></li>
+<li><p><strong>Internet connection</strong></p></li>
+</ul>
+</section>
+<section id="import-packages" class="level2">
+<h2 class="anchored" data-anchor-id="import-packages">Import packages</h2>
+</section>
+<section id="create-a-few-useful-functions" class="level2">
+<h2 class="anchored" data-anchor-id="create-a-few-useful-functions">Create a few useful functions</h2>
+<section id="function-to-make-an-xarray-dataset-connection-to-an-erddap-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="function-to-make-an-xarray-dataset-connection-to-an-erddap-dataset">Function to make an Xarray dataset connection to an ERDDAP dataset</h3>
+</section>
+<section id="function-to-spatially-subset-an-xarray-dataset-using-latitude-and-longitude" class="level3">
+<h3 class="anchored" data-anchor-id="function-to-spatially-subset-an-xarray-dataset-using-latitude-and-longitude">Function to spatially subset an Xarray dataset using latitude and longitude</h3>
+</section>
+</section>
+<section id="load-the-longhurst-provinces-shapefiles-into-a-geopandas-dataframe" class="level2">
+<h2 class="anchored" data-anchor-id="load-the-longhurst-provinces-shapefiles-into-a-geopandas-dataframe">Load the Longhurst Provinces shapefiles into a geopandas dataframe</h2>
+<p>In this example, we’ll use the shapefile for the <strong>California Upwelling Coastal Province</strong> (ProvCode: CCAL) from the Longhurst Marine Provinces classification.</p>
+<ul>
+<li><p>This step also isolates the California Upwelling Coastal Province.</p></li>
+<li><p>To inspect the shapefile’s position within the dataframe, uncomment the line: ‘print(shapefiles[40:45])’</p></li>
+</ul>
+<div id="b8f4f525" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2024-03-15T05:06:24.591369Z&quot;,&quot;start_time&quot;:&quot;2024-03-15T05:06:24.359466Z&quot;}}" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ProvCode</th>
+<th data-quarto-table-cell-role="th">ProvDescr</th>
+<th data-quarto-table-cell-role="th">geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">43</th>
+<td>CCAL</td>
+<td>Coastal - California Upwelling Coastal Province</td>
+<td>MULTIPOLYGON (((-110.5 24.5, -110.5 24.22013, ...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="create-the-regional-mask-for-the-california-upwelling-coastal-province" class="level2">
+<h2 class="anchored" data-anchor-id="create-the-regional-mask-for-the-california-upwelling-coastal-province">Create the regional mask for the California Upwelling Coastal Province</h2>
+<p>Display the region after creating it.</p>
+<div id="b213d994" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="longhurst_absolute_relative_difference_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="find-the-coordinates-of-the-bounding-box" class="level2">
+<h2 class="anchored" data-anchor-id="find-the-coordinates-of-the-bounding-box">Find the coordinates of the bounding box</h2>
+<ul>
+<li><p>The bounding box is the smallest rectangle that will completely enclose the province.</p></li>
+<li><p>We will use the bounding box coordinates to subset the satellite data.</p></li>
+</ul>
+<div id="07ca5fe4" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">minx</th>
+<th data-quarto-table-cell-role="th">miny</th>
+<th data-quarto-table-cell-role="th">maxx</th>
+<th data-quarto-table-cell-role="th">maxy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">43</th>
+<td>-134.5</td>
+<td>16.5</td>
+<td>-110.5</td>
+<td>51.383431</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="to-make-it-easier-to-use-the-subset_ds-function-without-a-shapefile-put-the-bounding-box-coordinates-in-a-python-dictionary." class="level3">
+<h3 class="anchored" data-anchor-id="to-make-it-easier-to-use-the-subset_ds-function-without-a-shapefile-put-the-bounding-box-coordinates-in-a-python-dictionary.">To make it easier to use the subset_ds() function without a shapefile, put the bounding box coordinates in a Python dictionary.</h3>
+</section>
+</section>
+<section id="open-the-δnetpp-dataset-into-an-xarray-dataset-object." class="level2">
+<h2 class="anchored" data-anchor-id="open-the-δnetpp-dataset-into-an-xarray-dataset-object.">Open the Δ<sup>netPP</sup> dataset into an Xarray dataset object.</h2>
+<p>Pass the dataset ID and the ERDDAP server location to the xr_open_ds() function.</p>
+<ul>
+<li><p>For details on xr_open_ds(), refer to the function’s document string.</p></li>
+<li><p><strong>Reminder</strong>: The erddap_id and erddap_url variables were set above.</p></li>
+</ul>
+<div id="82e64f03" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div><svg style="position: absolute; width: 0; height: 0; overflow: hidden">
+<defs>
+<symbol id="icon-database" viewbox="0 0 32 32">
+<path d="M16 0c-8.837 0-16 2.239-16 5v4c0 2.761 7.163 5 16 5s16-2.239 16-5v-4c0-2.761-7.163-5-16-5z"></path>
+<path d="M16 17c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+<path d="M16 26c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+</symbol>
+<symbol id="icon-file-text2" viewbox="0 0 32 32">
+<path d="M28.681 7.159c-0.694-0.947-1.662-2.053-2.724-3.116s-2.169-2.030-3.116-2.724c-1.612-1.182-2.393-1.319-2.841-1.319h-15.5c-1.378 0-2.5 1.121-2.5 2.5v27c0 1.378 1.122 2.5 2.5 2.5h23c1.378 0 2.5-1.122 2.5-2.5v-19.5c0-0.448-0.137-1.23-1.319-2.841zM24.543 5.457c0.959 0.959 1.712 1.825 2.268 2.543h-4.811v-4.811c0.718 0.556 1.584 1.309 2.543 2.268zM28 29.5c0 0.271-0.229 0.5-0.5 0.5h-23c-0.271 0-0.5-0.229-0.5-0.5v-27c0-0.271 0.229-0.5 0.5-0.5 0 0 15.499-0 15.5 0v7c0 0.552 0.448 1 1 1h7v19.5z"></path>
+<path d="M23 26h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 22h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 18h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+</symbol>
+</defs>
+</svg>
+<style>/* CSS stylesheet for displaying xarray objects in jupyterlab.
+ *
+ */
+
+:root {
+  --xr-font-color0: var(
+    --jp-content-font-color0,
+    var(--pst-color-text-base rgba(0, 0, 0, 1))
+  );
+  --xr-font-color2: var(
+    --jp-content-font-color2,
+    var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+  );
+  --xr-font-color3: var(
+    --jp-content-font-color3,
+    var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+  );
+  --xr-border-color: var(
+    --jp-border-color2,
+    hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+  );
+  --xr-disabled-color: var(
+    --jp-layout-color3,
+    hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+  );
+  --xr-background-color: var(
+    --jp-layout-color0,
+    var(--pst-color-on-background, white)
+  );
+  --xr-background-color-row-even: var(
+    --jp-layout-color1,
+    hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+  );
+  --xr-background-color-row-odd: var(
+    --jp-layout-color2,
+    hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+  );
+}
+
+html[theme="dark"],
+html[data-theme="dark"],
+body[data-theme="dark"],
+body.vscode-dark {
+  --xr-font-color0: var(
+    --jp-content-font-color0,
+    var(--pst-color-text-base, rgba(255, 255, 255, 1))
+  );
+  --xr-font-color2: var(
+    --jp-content-font-color2,
+    var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+  );
+  --xr-font-color3: var(
+    --jp-content-font-color3,
+    var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+  );
+  --xr-border-color: var(
+    --jp-border-color2,
+    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+  );
+  --xr-disabled-color: var(
+    --jp-layout-color3,
+    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+  );
+  --xr-background-color: var(
+    --jp-layout-color0,
+    var(--pst-color-on-background, #111111)
+  );
+  --xr-background-color-row-even: var(
+    --jp-layout-color1,
+    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+  );
+  --xr-background-color-row-odd: var(
+    --jp-layout-color2,
+    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+  );
+}
+
+.xr-wrap {
+  display: block !important;
+  min-width: 300px;
+  max-width: 700px;
+}
+
+.xr-text-repr-fallback {
+  /* fallback to plain text repr when CSS is not injected (untrusted notebook) */
+  display: none;
+}
+
+.xr-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  border-bottom: solid 1px var(--xr-border-color);
+}
+
+.xr-header > div,
+.xr-header > ul {
+  display: inline;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.xr-obj-type,
+.xr-array-name {
+  margin-left: 2px;
+  margin-right: 10px;
+}
+
+.xr-obj-type {
+  color: var(--xr-font-color2);
+}
+
+.xr-sections {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: 150px auto auto 1fr 0 20px 0 20px;
+}
+
+.xr-section-item {
+  display: contents;
+}
+
+.xr-section-item input {
+  display: inline-block;
+  opacity: 0;
+  height: 0;
+}
+
+.xr-section-item input + label {
+  color: var(--xr-disabled-color);
+  border: 2px solid transparent !important;
+}
+
+.xr-section-item input:enabled + label {
+  cursor: pointer;
+  color: var(--xr-font-color2);
+}
+
+.xr-section-item input:focus + label {
+  border: 2px solid var(--xr-font-color0) !important;
+}
+
+.xr-section-item input:enabled + label:hover {
+  color: var(--xr-font-color0);
+}
+
+.xr-section-summary {
+  grid-column: 1;
+  color: var(--xr-font-color2);
+  font-weight: 500;
+}
+
+.xr-section-summary > span {
+  display: inline-block;
+  padding-left: 0.5em;
+}
+
+.xr-section-summary-in:disabled + label {
+  color: var(--xr-font-color2);
+}
+
+.xr-section-summary-in + label:before {
+  display: inline-block;
+  content: "►";
+  font-size: 11px;
+  width: 15px;
+  text-align: center;
+}
+
+.xr-section-summary-in:disabled + label:before {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-summary-in:checked + label:before {
+  content: "▼";
+}
+
+.xr-section-summary-in:checked + label > span {
+  display: none;
+}
+
+.xr-section-summary,
+.xr-section-inline-details {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.xr-section-inline-details {
+  grid-column: 2 / -1;
+}
+
+.xr-section-details {
+  display: none;
+  grid-column: 1 / -1;
+  margin-bottom: 5px;
+}
+
+.xr-section-summary-in:checked ~ .xr-section-details {
+  display: contents;
+}
+
+.xr-array-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 20px auto;
+}
+
+.xr-array-wrap > label {
+  grid-column: 1;
+  vertical-align: top;
+}
+
+.xr-preview {
+  color: var(--xr-font-color3);
+}
+
+.xr-array-preview,
+.xr-array-data {
+  padding: 0 5px !important;
+  grid-column: 2;
+}
+
+.xr-array-data,
+.xr-array-in:checked ~ .xr-array-preview {
+  display: none;
+}
+
+.xr-array-in:checked ~ .xr-array-data,
+.xr-array-preview {
+  display: inline-block;
+}
+
+.xr-dim-list {
+  display: inline-block !important;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.xr-dim-list li {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+.xr-dim-list:before {
+  content: "(";
+}
+
+.xr-dim-list:after {
+  content: ")";
+}
+
+.xr-dim-list li:not(:last-child):after {
+  content: ",";
+  padding-right: 5px;
+}
+
+.xr-has-index {
+  font-weight: bold;
+}
+
+.xr-var-list,
+.xr-var-item {
+  display: contents;
+}
+
+.xr-var-item > div,
+.xr-var-item label,
+.xr-var-item > .xr-var-name span {
+  background-color: var(--xr-background-color-row-even);
+  border-color: var(--xr-background-color-row-odd);
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.xr-var-item > .xr-var-name:hover span {
+  padding-right: 5px;
+}
+
+.xr-var-list > li:nth-child(odd) > div,
+.xr-var-list > li:nth-child(odd) > label,
+.xr-var-list > li:nth-child(odd) > .xr-var-name span {
+  background-color: var(--xr-background-color-row-odd);
+  border-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-name {
+  grid-column: 1;
+}
+
+.xr-var-dims {
+  grid-column: 2;
+}
+
+.xr-var-dtype {
+  grid-column: 3;
+  text-align: right;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-preview {
+  grid-column: 4;
+}
+
+.xr-index-preview {
+  grid-column: 2 / 5;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-name,
+.xr-var-dims,
+.xr-var-dtype,
+.xr-preview,
+.xr-attrs dt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+
+.xr-var-name:hover,
+.xr-var-dims:hover,
+.xr-var-dtype:hover,
+.xr-attrs dt:hover {
+  overflow: visible;
+  width: auto;
+  z-index: 1;
+}
+
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  display: none;
+  border-top: 2px dotted var(--xr-background-color);
+  padding-bottom: 20px !important;
+  padding-top: 10px !important;
+}
+
+.xr-var-attrs-in + label,
+.xr-var-data-in + label,
+.xr-index-data-in + label {
+  padding: 0 1px;
+}
+
+.xr-var-attrs-in:checked ~ .xr-var-attrs,
+.xr-var-data-in:checked ~ .xr-var-data,
+.xr-index-data-in:checked ~ .xr-index-data {
+  display: block;
+}
+
+.xr-var-data > table {
+  float: right;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre,
+.xr-var-data > table > tbody > tr {
+  background-color: transparent !important;
+}
+
+.xr-var-name span,
+.xr-var-data,
+.xr-index-name div,
+.xr-index-data,
+.xr-attrs {
+  padding-left: 25px !important;
+}
+
+.xr-attrs,
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  grid-column: 1 / -1;
+}
+
+dl.xr-attrs {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 125px auto;
+}
+
+.xr-attrs dt,
+.xr-attrs dd {
+  padding: 0;
+  margin: 0;
+  float: left;
+  padding-right: 10px;
+  width: auto;
+}
+
+.xr-attrs dt {
+  font-weight: normal;
+  grid-column: 1;
+}
+
+.xr-attrs dt:hover span {
+  display: inline-block;
+  background: var(--xr-background-color);
+  padding-right: 10px;
+}
+
+.xr-attrs dd {
+  grid-column: 2;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.xr-icon-database,
+.xr-icon-file-text2,
+.xr-no-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1.5em !important;
+  stroke-width: 0;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.xr-var-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-var-data-in:checked + label > .xr-icon-database,
+.xr-index-data-in:checked + label > .xr-icon-database {
+  color: var(--xr-font-color0);
+  filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
+  stroke-width: 0.8px;
+}
+</style><pre class="xr-text-repr-fallback">&lt;xarray.Dataset&gt; Size: 4GB
+Dimensions:    (time: 120, latitude: 2160, longitude: 4320)
+Coordinates:
+  * time       (time) datetime64[ns] 960B 2013-01-16T08:00:00 ... 2022-12-16T...
+  * latitude   (latitude) float64 17kB 89.96 89.88 89.79 ... -89.88 -89.96
+  * longitude  (longitude) float64 35kB -180.0 -179.9 -179.8 ... 179.9 180.0
+Data variables:
+    delta      (time, latitude, longitude) float32 4GB ...
+Attributes: (12/44)
+    acknowledgement:           This project was supported by the NOAA Office ...
+    cdm_data_type:             Grid
+    contributor:               Dale Robinson, Isaac Schroeder
+    contributor_role:          development and project management, production...
+    Conventions:               COARDS, CF-1.6, ACDD-1.3
+    creator_name:              NOAA CoastWatch West Coast Node
+    ...                        ...
+    summary:                   The relative difference (rel_delta) between pr...
+    time_coverage_end:         2022-12-16T08:00:00Z
+    time_coverage_resolution:  P1M
+    time_coverage_start:       2013-01-16T08:00:00Z
+    title:                     Relative Difference of Net Primary Productivit...
+    Westernmost_Easting:       -179.9583</pre><div class="xr-wrap" style="display:none"><div class="xr-header"><div class="xr-obj-type">xarray.Dataset</div></div><ul class="xr-sections"><li class="xr-section-item"><input id="section-4246af52-622d-4d34-99b8-6faeae94ed74" class="xr-section-summary-in" type="checkbox" disabled=""><label for="section-4246af52-622d-4d34-99b8-6faeae94ed74" class="xr-section-summary" title="Expand/collapse section">Dimensions:</label><div class="xr-section-inline-details"><ul class="xr-dim-list"><li><span class="xr-has-index">time</span>: 120</li><li><span class="xr-has-index">latitude</span>: 2160</li><li><span class="xr-has-index">longitude</span>: 4320</li></ul></div><div class="xr-section-details"></div></li><li class="xr-section-item"><input id="section-1d295364-645c-4a9a-90ba-5dbe07610d69" class="xr-section-summary-in" type="checkbox" checked=""><label for="section-1d295364-645c-4a9a-90ba-5dbe07610d69" class="xr-section-summary">Coordinates: <span>(3)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-var-name"><span class="xr-has-index">time</span></div><div class="xr-var-dims">(time)</div><div class="xr-var-dtype">datetime64[ns]</div><div class="xr-var-preview xr-preview">2013-01-16T08:00:00 ... 2022-12-...</div><input id="attrs-c70ee099-4314-4982-8091-0e2cae7f60fc" class="xr-var-attrs-in" type="checkbox"><label for="attrs-c70ee099-4314-4982-8091-0e2cae7f60fc" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-a441d1db-6caa-44e3-b474-47f09deddbcf" class="xr-var-data-in" type="checkbox"><label for="data-a441d1db-6caa-44e3-b474-47f09deddbcf" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>_CoordinateAxisType :</span></dt><dd>Time</dd><dt><span>actual_range :</span></dt><dd>[1.3583232e+09 1.6711776e+09]</dd><dt><span>axis :</span></dt><dd>T</dd><dt><span>ioos_category :</span></dt><dd>Time</dd><dt><span>long_name :</span></dt><dd>Centered Time</dd><dt><span>standard_name :</span></dt><dd>time</dd><dt><span>time_origin :</span></dt><dd>01-JAN-1970 00:00:00</dd></dl></div><div class="xr-var-data"><pre>array(['2013-01-16T08:00:00.000000000', '2013-02-16T08:00:00.000000000',
+       '2013-03-16T07:00:00.000000000', '2013-04-16T07:00:00.000000000',
+       '2013-05-16T07:00:00.000000000', '2013-06-16T07:00:00.000000000',
+       '2013-07-16T07:00:00.000000000', '2013-08-16T07:00:00.000000000',
+       '2013-09-16T07:00:00.000000000', '2013-10-16T07:00:00.000000000',
+       '2013-11-16T08:00:00.000000000', '2013-12-16T08:00:00.000000000',
+       '2014-01-16T08:00:00.000000000', '2014-02-16T08:00:00.000000000',
+       '2014-03-16T07:00:00.000000000', '2014-04-16T07:00:00.000000000',
+       '2014-05-16T07:00:00.000000000', '2014-06-16T07:00:00.000000000',
+       '2014-07-16T07:00:00.000000000', '2014-08-16T07:00:00.000000000',
+       '2014-09-16T07:00:00.000000000', '2014-10-16T07:00:00.000000000',
+       '2014-11-16T08:00:00.000000000', '2014-12-16T08:00:00.000000000',
+       '2015-01-16T08:00:00.000000000', '2015-02-16T08:00:00.000000000',
+       '2015-03-16T07:00:00.000000000', '2015-04-16T07:00:00.000000000',
+       '2015-05-16T07:00:00.000000000', '2015-06-16T07:00:00.000000000',
+       '2015-07-16T07:00:00.000000000', '2015-08-16T07:00:00.000000000',
+       '2015-09-16T07:00:00.000000000', '2015-10-16T07:00:00.000000000',
+       '2015-11-16T08:00:00.000000000', '2015-12-16T08:00:00.000000000',
+       '2016-01-16T08:00:00.000000000', '2016-02-16T08:00:00.000000000',
+       '2016-03-16T07:00:00.000000000', '2016-04-16T07:00:00.000000000',
+       '2016-05-16T07:00:00.000000000', '2016-06-16T07:00:00.000000000',
+       '2016-07-16T07:00:00.000000000', '2016-08-16T07:00:00.000000000',
+       '2016-09-16T07:00:00.000000000', '2016-10-16T07:00:00.000000000',
+       '2016-11-16T08:00:00.000000000', '2016-12-16T08:00:00.000000000',
+       '2017-01-16T08:00:00.000000000', '2017-02-16T08:00:00.000000000',
+       '2017-03-16T07:00:00.000000000', '2017-04-16T07:00:00.000000000',
+       '2017-05-16T07:00:00.000000000', '2017-06-16T07:00:00.000000000',
+       '2017-07-16T07:00:00.000000000', '2017-08-16T07:00:00.000000000',
+       '2017-09-16T07:00:00.000000000', '2017-10-16T07:00:00.000000000',
+       '2017-11-16T08:00:00.000000000', '2017-12-16T08:00:00.000000000',
+       '2018-01-16T08:00:00.000000000', '2018-02-16T08:00:00.000000000',
+       '2018-03-16T07:00:00.000000000', '2018-04-16T07:00:00.000000000',
+       '2018-05-16T07:00:00.000000000', '2018-06-16T07:00:00.000000000',
+       '2018-07-16T07:00:00.000000000', '2018-08-16T07:00:00.000000000',
+       '2018-09-16T07:00:00.000000000', '2018-10-16T07:00:00.000000000',
+       '2018-11-16T08:00:00.000000000', '2018-12-16T08:00:00.000000000',
+       '2019-01-16T08:00:00.000000000', '2019-02-16T08:00:00.000000000',
+       '2019-03-16T07:00:00.000000000', '2019-04-16T07:00:00.000000000',
+       '2019-05-16T07:00:00.000000000', '2019-06-16T07:00:00.000000000',
+       '2019-07-16T07:00:00.000000000', '2019-08-16T07:00:00.000000000',
+       '2019-09-16T07:00:00.000000000', '2019-10-16T07:00:00.000000000',
+       '2019-11-16T08:00:00.000000000', '2019-12-16T08:00:00.000000000',
+       '2020-01-16T08:00:00.000000000', '2020-02-16T08:00:00.000000000',
+       '2020-03-16T07:00:00.000000000', '2020-04-16T07:00:00.000000000',
+       '2020-05-16T07:00:00.000000000', '2020-06-16T07:00:00.000000000',
+       '2020-07-16T07:00:00.000000000', '2020-08-16T07:00:00.000000000',
+       '2020-09-16T07:00:00.000000000', '2020-10-16T07:00:00.000000000',
+       '2020-11-16T08:00:00.000000000', '2020-12-16T08:00:00.000000000',
+       '2021-01-16T08:00:00.000000000', '2021-02-16T08:00:00.000000000',
+       '2021-03-16T07:00:00.000000000', '2021-04-16T07:00:00.000000000',
+       '2021-05-16T07:00:00.000000000', '2021-06-16T07:00:00.000000000',
+       '2021-07-16T07:00:00.000000000', '2021-08-16T07:00:00.000000000',
+       '2021-09-16T07:00:00.000000000', '2021-10-16T07:00:00.000000000',
+       '2021-11-16T08:00:00.000000000', '2021-12-16T08:00:00.000000000',
+       '2022-01-16T08:00:00.000000000', '2022-02-16T08:00:00.000000000',
+       '2022-03-16T07:00:00.000000000', '2022-04-16T07:00:00.000000000',
+       '2022-05-16T07:00:00.000000000', '2022-06-16T07:00:00.000000000',
+       '2022-07-16T07:00:00.000000000', '2022-08-16T07:00:00.000000000',
+       '2022-09-16T07:00:00.000000000', '2022-10-16T07:00:00.000000000',
+       '2022-11-16T08:00:00.000000000', '2022-12-16T08:00:00.000000000'],
+      dtype='datetime64[ns]')</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span class="xr-has-index">latitude</span></div><div class="xr-var-dims">(latitude)</div><div class="xr-var-dtype">float64</div><div class="xr-var-preview xr-preview">89.96 89.88 89.79 ... -89.88 -89.96</div><input id="attrs-09da8656-cb66-43f9-9440-a33a78ea5198" class="xr-var-attrs-in" type="checkbox"><label for="attrs-09da8656-cb66-43f9-9440-a33a78ea5198" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-3524c482-770c-471d-8e08-f6c4eee695a5" class="xr-var-data-in" type="checkbox"><label for="data-3524c482-770c-471d-8e08-f6c4eee695a5" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>_CoordinateAxisType :</span></dt><dd>Lat</dd><dt><span>actual_range :</span></dt><dd>[-89.95834  89.95834]</dd><dt><span>axis :</span></dt><dd>Y</dd><dt><span>ioos_category :</span></dt><dd>Location</dd><dt><span>long_name :</span></dt><dd>Latitude</dd><dt><span>standard_name :</span></dt><dd>latitude</dd><dt><span>units :</span></dt><dd>degrees_north</dd><dt><span>valid_max :</span></dt><dd>90.0</dd><dt><span>valid_min :</span></dt><dd>-90.0</dd></dl></div><div class="xr-var-data"><pre>array([ 89.95834,  89.875  ,  89.79166, ..., -89.79167, -89.87501, -89.95834])</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span class="xr-has-index">longitude</span></div><div class="xr-var-dims">(longitude)</div><div class="xr-var-dtype">float64</div><div class="xr-var-preview xr-preview">-180.0 -179.9 ... 179.9 180.0</div><input id="attrs-5e6e69c1-dd79-48e7-9775-bd29027f4a49" class="xr-var-attrs-in" type="checkbox"><label for="attrs-5e6e69c1-dd79-48e7-9775-bd29027f4a49" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-f1768d74-0f17-4110-ac88-9f31d6d05ddb" class="xr-var-data-in" type="checkbox"><label for="data-f1768d74-0f17-4110-ac88-9f31d6d05ddb" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>_CoordinateAxisType :</span></dt><dd>Lon</dd><dt><span>actual_range :</span></dt><dd>[-179.9583  179.9583]</dd><dt><span>axis :</span></dt><dd>X</dd><dt><span>ioos_category :</span></dt><dd>Location</dd><dt><span>long_name :</span></dt><dd>Longitude</dd><dt><span>standard_name :</span></dt><dd>longitude</dd><dt><span>units :</span></dt><dd>degrees_east</dd></dl></div><div class="xr-var-data"><pre>array([-179.9583, -179.875 , -179.7917, ...,  179.7917,  179.875 ,  179.9583])</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-dcfdea7a-432b-4e7a-b153-6b43e2e91578" class="xr-section-summary-in" type="checkbox" checked=""><label for="section-dcfdea7a-432b-4e7a-b153-6b43e2e91578" class="xr-section-summary">Data variables: <span>(1)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-var-name"><span>delta</span></div><div class="xr-var-dims">(time, latitude, longitude)</div><div class="xr-var-dtype">float32</div><div class="xr-var-preview xr-preview">...</div><input id="attrs-4e41ade8-7814-4e8e-bda6-d2bcc952f8ea" class="xr-var-attrs-in" type="checkbox"><label for="attrs-4e41ade8-7814-4e8e-bda6-d2bcc952f8ea" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-39eb87b0-0c02-40ac-8ef2-ea1abf912b06" class="xr-var-data-in" type="checkbox"><label for="data-39eb87b0-0c02-40ac-8ef2-ea1abf912b06" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>colorBarContinuous :</span></dt><dd>false</dd><dt><span>colorBarMaximum :</span></dt><dd>0.4</dd><dt><span>colorBarMinimum :</span></dt><dd>-0.4</dd><dt><span>colorBarNSections :</span></dt><dd>8</dd><dt><span>coverage_content_type :</span></dt><dd>modelResult</dd><dt><span>ioos_category :</span></dt><dd>Other</dd><dt><span>long_name :</span></dt><dd>Relative Difference of Net Primary Productivity</dd><dt><span>source :</span></dt><dd>NOAA CoastWatch West Coast Node</dd><dt><span>units :</span></dt><dd>1</dd></dl></div><div class="xr-var-data"><pre>[1119744000 values with dtype=float32]</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-02b057c7-5618-4115-a67a-f95efe148f66" class="xr-section-summary-in" type="checkbox"><label for="section-02b057c7-5618-4115-a67a-f95efe148f66" class="xr-section-summary">Indexes: <span>(3)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-index-name"><div>time</div></div><div class="xr-index-preview">PandasIndex</div><input type="checkbox" disabled=""><label></label><input id="index-3eab2606-956b-4b04-b17e-b42946f7118f" class="xr-index-data-in" type="checkbox"><label for="index-3eab2606-956b-4b04-b17e-b42946f7118f" title="Show/Hide index repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-index-data"><pre>PandasIndex(DatetimeIndex(['2013-01-16 08:00:00', '2013-02-16 08:00:00',
+               '2013-03-16 07:00:00', '2013-04-16 07:00:00',
+               '2013-05-16 07:00:00', '2013-06-16 07:00:00',
+               '2013-07-16 07:00:00', '2013-08-16 07:00:00',
+               '2013-09-16 07:00:00', '2013-10-16 07:00:00',
+               ...
+               '2022-03-16 07:00:00', '2022-04-16 07:00:00',
+               '2022-05-16 07:00:00', '2022-06-16 07:00:00',
+               '2022-07-16 07:00:00', '2022-08-16 07:00:00',
+               '2022-09-16 07:00:00', '2022-10-16 07:00:00',
+               '2022-11-16 08:00:00', '2022-12-16 08:00:00'],
+              dtype='datetime64[ns]', name='time', length=120, freq=None))</pre></div></li><li class="xr-var-item"><div class="xr-index-name"><div>latitude</div></div><div class="xr-index-preview">PandasIndex</div><input type="checkbox" disabled=""><label></label><input id="index-cc8a3c60-013d-4f1e-a03d-4bb40f99c3f6" class="xr-index-data-in" type="checkbox"><label for="index-cc8a3c60-013d-4f1e-a03d-4bb40f99c3f6" title="Show/Hide index repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-index-data"><pre>PandasIndex(Index([ 89.95834,    89.875,  89.79166,  89.70834,    89.625,  89.54166,
+        89.45834,    89.375,  89.29166,  89.20834,
+       ...
+       -89.20834, -89.29167, -89.37501, -89.45834, -89.54167, -89.62501,
+       -89.70834, -89.79167, -89.87501, -89.95834],
+      dtype='float64', name='latitude', length=2160))</pre></div></li><li class="xr-var-item"><div class="xr-index-name"><div>longitude</div></div><div class="xr-index-preview">PandasIndex</div><input type="checkbox" disabled=""><label></label><input id="index-4abca723-7ed7-47b8-8d8f-16a327144982" class="xr-index-data-in" type="checkbox"><label for="index-4abca723-7ed7-47b8-8d8f-16a327144982" title="Show/Hide index repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-index-data"><pre>PandasIndex(Index([-179.9583,  -179.875, -179.7917, -179.7083,  -179.625, -179.5417,
+       -179.4583,  -179.375, -179.2917, -179.2083,
+       ...
+        179.2083,  179.2917,   179.375,  179.4583,  179.5417,   179.625,
+        179.7083,  179.7917,   179.875,  179.9583],
+      dtype='float64', name='longitude', length=4320))</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-c7d52ada-c6f6-48fb-be7f-342ec67e0327" class="xr-section-summary-in" type="checkbox"><label for="section-c7d52ada-c6f6-48fb-be7f-342ec67e0327" class="xr-section-summary">Attributes: <span>(44)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><dl class="xr-attrs"><dt><span>acknowledgement :</span></dt><dd>This project was supported by the NOAA Office of Satellite Ground Services to CoastWatch West Coast Node via NOAA SWFSC. Support was also provided by NOAA CoastWatch.</dd><dt><span>cdm_data_type :</span></dt><dd>Grid</dd><dt><span>contributor :</span></dt><dd>Dale Robinson, Isaac Schroeder</dd><dt><span>contributor_role :</span></dt><dd>development and project management, production code</dd><dt><span>Conventions :</span></dt><dd>COARDS, CF-1.6, ACDD-1.3</dd><dt><span>creator_name :</span></dt><dd>NOAA CoastWatch West Coast Node</dd><dt><span>creator_type :</span></dt><dd>institution</dd><dt><span>creator_url :</span></dt><dd>https://coastwatch.pfeg.noaa.gov/</dd><dt><span>Easternmost_Easting :</span></dt><dd>179.9583</dd><dt><span>geospatial_lat_max :</span></dt><dd>89.95834</dd><dt><span>geospatial_lat_min :</span></dt><dd>-89.95834</dd><dt><span>geospatial_lat_units :</span></dt><dd>degrees_north</dd><dt><span>geospatial_lon_max :</span></dt><dd>179.9583</dd><dt><span>geospatial_lon_min :</span></dt><dd>-179.9583</dd><dt><span>geospatial_lon_units :</span></dt><dd>degrees_east</dd><dt><span>history :</span></dt><dd>Tue Apr  9 13:19:40 2024: The relative difference was calculated from VIIRS-SNPP and MODIS-Aqua primary productivity data using Python code stored at https://github.com/CoastWatch-WestCoast/interim_primary_productivity
+2025-09-09T22:27:37Z (local files)
+2025-09-09T22:27:37Z https://coastwatch.pfeg.noaa.gov/erddap/griddap/netpp_delta_snpp_modis.das</dd><dt><span>id :</span></dt><dd>delta_primprod_snpp_monthly_9km</dd><dt><span>infoUrl :</span></dt><dd>https://coastwatch.pfeg.noaa.gov/projects/netpp</dd><dt><span>institution :</span></dt><dd>NOAA/NESDIS/STAR/CoastWatch/West Coast</dd><dt><span>instrument :</span></dt><dd>VIIRS, MODIS</dd><dt><span>keywords :</span></dt><dd>calculating, data, latitude, longitude, psi, summation, time</dd><dt><span>keywords_vocabulary :</span></dt><dd>GCMD Science Keywords</dd><dt><span>license :</span></dt><dd>The data may be used and redistributed for free but is not intended
+for legal use, since it may contain inaccuracies. Neither the data
+Contributor, ERD, NOAA, nor the United States Government, nor any
+of their employees or contractors, makes any warranty, express or
+implied, including warranties of merchantability and fitness for a
+particular purpose, or assumes any legal liability for the accuracy,
+completeness, or usefulness, of this information.</dd><dt><span>map_projection :</span></dt><dd>geographic</dd><dt><span>naming_authority :</span></dt><dd>gov.noaa.pfeg.coastwatch</dd><dt><span>Northernmost_Northing :</span></dt><dd>89.95834</dd><dt><span>platform :</span></dt><dd>NPP, Aqua</dd><dt><span>proj4_string :</span></dt><dd>+proj=eqc +lat_ts=0 +lat_0=0 +x_0=0 +y_0=0 +ellps=WGS84 +datum=WGS84 +units=m +no_defs +lon_0=0.000000</dd><dt><span>project :</span></dt><dd>NOAA CoastWatch Interim Primary Productivity</dd><dt><span>publisher_name :</span></dt><dd>NOAA/NMFS/SWFSC/ERD, NOAA/NESDIS/STAR/CoastWatch/West Coast Node</dd><dt><span>publisher_type :</span></dt><dd>group</dd><dt><span>publisher_url :</span></dt><dd>https://coastwatch.pfeg.noaa.gov</dd><dt><span>references :</span></dt><dd>Limnol. Oceanogr. 42 (1997) 1-20.</dd><dt><span>source :</span></dt><dd>primary productivity measurements based on satellite observations from VIIRS-SNPP and MODIS-Aqua</dd><dt><span>sourceUrl :</span></dt><dd>(local files)</dd><dt><span>Southernmost_Northing :</span></dt><dd>-89.95834</dd><dt><span>spatialResolution :</span></dt><dd>9.28 km</dd><dt><span>standard_name_vocabulary :</span></dt><dd>CF Standard Name Table v70</dd><dt><span>summary :</span></dt><dd>The relative difference (rel_delta) between primary productivity (netPP) calculated using VIIRS-SNPP and MODIS-Aqua primary productivity data. For each pixel, rel_delta is calculated as netPP(viirs)- netPP(modis) divided by netPP(modis). Primary productivity was calculated as described by Behrenfeld and Falkowski 1997. This dataset contains pixel-by-pixel rel_delta for the globe for each month between January 2013 to December 2022 at 9 kilometer spatial resolution.</dd><dt><span>time_coverage_end :</span></dt><dd>2022-12-16T08:00:00Z</dd><dt><span>time_coverage_resolution :</span></dt><dd>P1M</dd><dt><span>time_coverage_start :</span></dt><dd>2013-01-16T08:00:00Z</dd><dt><span>title :</span></dt><dd>Relative Difference of Net Primary Productivity, VIIRS SNPP vs MODIS Aqua, 9Km, Monthly, 2013-
+2022, Global</dd><dt><span>Westernmost_Easting :</span></dt><dd>-179.9583</dd></dl></div></li></ul></div></div>
+</div>
+</div>
+<section id="note-that-the-data-variable-above-output-is-named-delta." class="level3">
+<h3 class="anchored" data-anchor-id="note-that-the-data-variable-above-output-is-named-delta.">Note that the Data variable (above output) is named “delta”.</h3>
+<ul>
+<li><p>We will need that name when using the subset_ds() function.</p></li>
+<li><p>Let’s put the Data variable name into a variable.</p></li>
+</ul>
+</section>
+</section>
+<section id="subset-the-satellite-data" class="level2">
+<h2 class="anchored" data-anchor-id="subset-the-satellite-data">Subset the satellite data</h2>
+<ul>
+<li>Pass the geo_bnds variable containing bounding box coordinates to the subset_ds() function.</li>
+</ul>
+<p><strong>The result will be a dataset that is:</strong><br>
+* Spatially subsetted to the dimensions of the bounding box that contains all the months of the timeseries corresponding to the specified VIIRS sensor (either SNPP or NOAA20).</p>
+<pre><code>- **120 months (10-years) for VIIRS-SNPP**
+
+- **60 months (5-years) for VIIRS-NOAA20**</code></pre>
+</section>
+<section id="determine-the-approximate-download-size" class="level2">
+<h2 class="anchored" data-anchor-id="determine-the-approximate-download-size">Determine the approximate download size</h2>
+<p>Before downloading the data, it’s helpful to estimate the size of your data request to ERDDAP. * The data still has not been downloaded. That will happen later when an operation that needs the data is initiated.</p>
+<p>Depending on the installation, ERDDAP has maximum single download <strong>limit of 2 Gigabytes.</strong><br>
+* That seems large, but with satellite dataset large data volume adds up quickly.</p>
+<p>The calculation for data download size estimate is below. * If the download size is nearing the single download limit, try splitting your download request into 2 or several separate requests and concatenate the data from the separate request.</p>
+<section id="the-request-in-this-example-is-around-85-mb-well-within-the-single-download-limit." class="level4">
+<h4 class="anchored" data-anchor-id="the-request-in-this-example-is-around-85-mb-well-within-the-single-download-limit.">The request in this example is around 85 MB, well within the single download limit.</h4>
+<div id="2af37b77" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-stdout">
+<pre><code>download_size 84.26928 Mb</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="create-a-mask-and-apply-it-to-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="create-a-mask-and-apply-it-to-the-data">Create a mask and apply it to the data</h2>
+<p><strong>The result will be datasets that are:</strong><br>
+* Masked to retain only the data within the shapefile.</p>
+</section>
+<section id="workaround-if-you-do-not-have-a-shapefile" class="level2">
+<h2 class="anchored" data-anchor-id="workaround-if-you-do-not-have-a-shapefile">Workaround if you do not have a shapefile</h2>
+<p>If you don’t have a shapefile, you can instead select a rectangular area define by a latitude and a longitude range that encompasses your area of interest.</p>
+<section id="please-see-appendix-b-steps-for-use-without-a-shapfile-below." class="level4">
+<h4 class="anchored" data-anchor-id="please-see-appendix-b-steps-for-use-without-a-shapfile-below.">Please see <a href="#no_shapefile">Appendix B: Steps for use without a shapfile</a> below.</h4>
+</section>
+</section>
+<section id="calculate-the-monthly-mean-for-each-month-to-create-a-timeseries." class="level2">
+<h2 class="anchored" data-anchor-id="calculate-the-monthly-mean-for-each-month-to-create-a-timeseries.">Calculate the monthly mean for each month to create a timeseries.</h2>
+<p>For each month of the timeseries (120-month for SNPP or 60-month for NOAA20) generate the mean Δ<sup>netPP</sup>.</p>
+<p>$ {}^{netPP} = &nbsp;<em>{i=1}^{N} ^{netPP}</em>{i} $</p>
+<ul>
+<li>Where for each month N is the the number of pixels (<i>i</i>) within a month’s grid with Δ<sup>netPP</sup> values.</li>
+</ul>
+<p>Plot the timeseries on an XY graph. * Uncomment the last three lines to save the graph and dataframe.</p>
+<section id="results-for-viirs-snpp---modis-aqua-using-shapefile-workaround-results-will-be-different" class="level4">
+<h4 class="anchored" data-anchor-id="results-for-viirs-snpp---modis-aqua-using-shapefile-workaround-results-will-be-different"><strong>Results for VIIRS-SNPP - MODIS-Aqua using shapefile</strong> (workaround results will be different):</h4>
+<ul>
+<li><p><span style="text-decoration: overline;">Δ</span><sup>netPP</sup> values in general were between -0.05 and 0.10 over most of the timeseries, meaning netPP<sub>VIIRS</sub> was -5% to +10% of the value for netPP<sub>MODIS</sub>.</p></li>
+<li><p><span style="text-decoration: overline;">Δ</span><sup>netPP</sup> showed greater variability from 2022-2023.</p></li>
+</ul>
+<div id="6ff9eb33" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="longhurst_absolute_relative_difference_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="visualize-the-spatial-variability-in-the-10-year-monthly-δ-mean-for-viirs-snpp---modis-aqua" class="level2">
+<h2 class="anchored" data-anchor-id="visualize-the-spatial-variability-in-the-10-year-monthly-δ-mean-for-viirs-snpp---modis-aqua">Visualize the spatial variability in the 10-year monthly Δ mean for VIIRS-SNPP - MODIS-Aqua</h2>
+<p>Plot the spatial variability in the 10-year monthly Δ mean on the selected Longhurst Province. * Uncomment the last line to save the graph.</p>
+<section id="results-for-viirs-snpp---modis-aqua-ccal-region-using-shapefile-workaround-results-will-be-different" class="level4">
+<h4 class="anchored" data-anchor-id="results-for-viirs-snpp---modis-aqua-ccal-region-using-shapefile-workaround-results-will-be-different"><strong>Results for VIIRS-SNPP - MODIS-Aqua CCAL Region using shapefile</strong> (workaround results will be different):</h4>
+<ul>
+<li><p>Most of the region is positive, meaning VIIRS-SNPP values &gt; MODIS-Aqua values.</p></li>
+<li><p>The spots of higher difference are shown along the coastline where upwelling occurs.</p></li>
+</ul>
+<div id="1898ec47" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="longhurst_absolute_relative_difference_files/figure-html/cell-16-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="appendix-a-visualize-the-unmasked-and-masked-data-on-a-map" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-a-visualize-the-unmasked-and-masked-data-on-a-map">Appendix A: Visualize the unmasked and masked data on a map</h2>
+<p>The maps shows the full coverage of the bounding box and the masked area set by the shapefile fo CCAL.</p>
+<div id="05d31d6d" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="longhurst_absolute_relative_difference_files/figure-html/cell-17-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="appendix-b-steps-for-use-without-a-shapefile" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-b-steps-for-use-without-a-shapefile">Appendix B: Steps for use without a shapefile</h2>
+<p><a id="no_shapefile"></a> ### <strong>Do not run this code if you have used a shapefile above!</strong> Use this method in place of cells tagged “Shapefile method”.</p>
+<p>If you don’t have a shapefile, you can just select a rectangular area that encompasses your area of interest. The area is define by a the maximum and minimum values of a latitude and a longitude range.</p>
+<p><strong>Steps</strong><br>
+1. Load the geo_bnds dictionary with the minimum and maximum values for latitude and longitude the area of interest. * An area off the Oregon coast is used the example below: * Latitude range: 42.0° to 46.0° N<br>
+* Longitude range: -128.0° to -124° E 2. Proceed through the subsetting steps as listed below: * Note that the masking steps have been omitted. * The return from subset_ds() is labeled delta_ds.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+
+<!-- CoastWatch West Coast Node Footer -->
+
+<footer class="cw-site-footer">
+
+  <div class="cw-site-footer-inner">
+
+    <!-- NOAA branding -->
+    <div class="cw-site-footer-brand">
+      <img src="../../../../../../images/noaa_logo.png" alt="NOAA logo" class="cw-site-footer-logo">
+
+      <div class="cw-site-footer-identity">
+        <div class="cw-site-footer-name">
+          NOAA CoastWatch West Coast Node
+        </div>
+
+        <div class="cw-site-footer-tagline">
+          Science. Service. Stewardship.
+        </div>
+      </div>
+    </div>
+
+    <!-- Organization links -->
+    <nav class="cw-site-footer-links" aria-label="NOAA organization links">
+      <a href="https://www.fisheries.noaa.gov/">NOAA Fisheries</a>
+      <a href="https://www.star.nesdis.noaa.gov/star/index.php">STAR</a>
+      <a href="https://coastwatch.noaa.gov/cwn/index.html">CoastWatch</a>
+      <a href="https://www.fisheries.noaa.gov/about/southwest-fisheries-science-center">Southwest Fisheries</a>
+      <a href="https://www.fisheries.noaa.gov/about/climate-and-ecosystems-program-southwest-fisheries-science-center">Environmental Research Division</a>
+    </nav>
+
+    <div class="cw-site-footer-divider"></div>
+
+    <!-- Legal links -->
+    <nav class="cw-site-footer-legal" aria-label="Government information links">
+      <a href="https://www.noaa.gov/protecting-your-privacy">Privacy</a>
+      <a href="https://www.noaa.gov/information-technology/foia">FOIA</a>
+      <a href="https://www.noaa.gov/information-technology">Information Quality</a>
+      <a href="https://www.noaa.gov/disclaimer">Disclaimer</a>
+      <a href="https://www.commerce.gov/">Commerce.gov</a>
+    </nav>
+
+    <!-- Copyright -->
+    <div class="cw-site-footer-bottom">
+      <span>© 2026 NOAA CoastWatch West Coast Node</span>
+      <span>Built with <a href="https://quarto.org/">Quarto</a></span>
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const footer = document.querySelector(".cw-site-footer");
+
+  if (footer && footer.parentElement !== document.body) {
+    document.body.appendChild(footer);
+  }
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/madrichardson\.github\.io\/coastwatch-wcn2\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

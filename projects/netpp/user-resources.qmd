@@ -1,0 +1,269 @@
+
+---
+pagetitle: "User Resources"
+anchor-sections: false
+format:
+  html:
+    toc: false
+    page-layout: full
+    css: ../../css/user-resources.css
+---
+
+```{r}
+#| include: false
+
+library(yaml)
+library(htmltools)
+library(commonmark)
+
+content <- yaml::read_yaml("../../content/user-resources.yml")
+
+esc <- function(x) {
+  as.character(htmltools::htmlEscape(
+    as.character(x %||% ""),
+    attribute = TRUE
+  ))
+}
+
+`%||%` <- function(x, y) {
+  if (is.null(x)) y else x
+}
+
+emit <- function(...) {
+  cat(..., "\n", sep = "")
+}
+
+md <- function(x) {
+  as.character(commonmark::markdown_html(
+    as.character(x %||% "")
+  ))
+}
+
+section_start <- function(title, eyebrow, id) {
+  emit('<section class="netpp-section" id="', esc(id), '">')
+  emit('<div class="netpp-section-heading">')
+  emit('<span class="netpp-section-eyebrow">', esc(eyebrow), '</span>')
+  emit('<h2>', esc(title), '</h2>')
+  emit('</div>')
+}
+
+tutorial_card <- function(item) {
+  emit('<article class="netpp-tutorial-card">')
+
+  if (!is.null(item$image) && nzchar(item$image)) {
+    emit(
+      '<button class="netpp-image-trigger" type="button" ',
+      'aria-label="Enlarge tutorial image: ', esc(item$title), '">',
+      '<img src="', esc(item$image),
+      '" alt="', esc(item$image_alt %||% item$title),
+      '" loading="lazy">',
+      '</button>'
+    )
+  }
+
+  emit('<div class="netpp-tutorial-content">')
+  emit('<h4>', esc(item$title), '</h4>')
+  emit(md(item$description))
+
+  emit('<div class="netpp-tutorial-links">')
+
+  for (link in item$links) {
+    emit(
+      '<a href="', esc(link$url),
+      '" target="_blank" rel="noopener noreferrer" ',
+      'class="netpp-tutorial-button">',
+      esc(link$label),
+      '</a>'
+    )
+  }
+
+  emit('</div>')
+  emit('</div>')
+  emit('</article>')
+}
+
+download_card <- function(item) {
+  emit('<article class="netpp-download-card">')
+  emit('<h3>', esc(item$title), '</h3>')
+  emit('<div class="netpp-download-links">')
+
+  for (link in item$links) {
+    emit(
+      '<a href="', esc(link$url),
+      '" target="_blank" rel="noopener noreferrer" ',
+      'class="netpp-download-link">',
+      '<span>', esc(link$label), '</span>',
+      '<span class="netpp-external-arrow" aria-hidden="true">↗</span>',
+      '</a>'
+    )
+  }
+
+  emit('</div>')
+  emit('</article>')
+}
+```
+
+```{r}
+#| results: asis
+#| echo: false
+
+emit('<div class="netpp-page">')
+
+# ============================================================
+# NAVIGATION
+# ============================================================
+
+emit('<nav class="netpp-project-nav" aria-label="NetPP navigation">')
+
+for (link in content$navigation$links) {
+  active <- if (link$url == "user-resources.qmd") " active" else ""
+
+  emit(
+    '<a class="netpp-nav-link', active,
+    '" href="', esc(link$url), '">',
+    esc(link$label),
+    '</a>'
+  )
+}
+
+emit('</nav>')
+
+
+# ============================================================
+# PAGE HEADER
+# ============================================================
+
+emit('<header class="netpp-subpage-header">')
+
+emit(
+  '<span class="netpp-eyebrow">',
+  esc(content$header$eyebrow),
+  '</span>'
+)
+
+emit('<h1>', esc(content$header$title), '</h1>')
+emit('<p>', esc(content$header$description), '</p>')
+
+emit('</header>')
+
+
+# ============================================================
+# CODE GALLERY
+# ============================================================
+
+section_start(
+  content$gallery$title,
+  "LEARN & EXPLORE",
+  "code-gallery"
+)
+
+emit(md(content$gallery$introduction))
+
+for (group in content$gallery$groups) {
+
+  emit('<div class="netpp-tutorial-group">')
+  emit('<h3 class="netpp-group-title">', esc(group$title), '</h3>')
+
+  emit('<div class="netpp-tutorial-grid">')
+
+  for (item in group$tutorials) {
+    tutorial_card(item)
+  }
+
+  emit('</div>')
+  emit('</div>')
+}
+
+emit('</section>')
+
+
+# ============================================================
+# DOWNLOAD SECTIONS
+# ============================================================
+
+for (section in content$downloads) {
+
+  section_start(
+    section$title,
+    section$eyebrow,
+    section$id
+  )
+
+  if (!is.null(section$introduction)) {
+    emit(md(section$introduction))
+  }
+
+  emit('<div class="netpp-download-grid">')
+
+  for (item in section$products) {
+    download_card(item)
+  }
+
+  emit('</div>')
+  emit('</section>')
+}
+
+emit('</div>')
+```
+
+<!-- Image enlargement modal -->
+
+<div id="netpp-lightbox" class="netpp-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged tutorial image">
+  <button id="netpp-lightbox-close" class="netpp-lightbox-close" type="button" aria-label="Close enlarged image">×</button>
+  <img id="netpp-lightbox-image" alt="">
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const modal = document.getElementById("netpp-lightbox");
+  const modalImage = document.getElementById("netpp-lightbox-image");
+  const closeButton = document.getElementById("netpp-lightbox-close");
+  let previousFocus = null;
+
+  document.querySelectorAll(".netpp-image-trigger").forEach(button => {
+    button.addEventListener("click", () => {
+      const image = button.querySelector("img");
+      if (!image) return;
+
+      previousFocus = document.activeElement;
+      modalImage.src = image.src;
+      modalImage.alt = image.alt;
+      modal.hidden = false;
+      document.body.classList.add("netpp-lightbox-open");
+      closeButton.focus();
+    });
+  });
+
+  function closeLightbox() {
+    modal.hidden = true;
+    modalImage.removeAttribute("src");
+    document.body.classList.remove("netpp-lightbox-open");
+
+    if (previousFocus) {
+      previousFocus.focus();
+    }
+  }
+
+  closeButton.addEventListener("click", closeLightbox);
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (modal.hidden) return;
+
+    if (event.key === "Escape") {
+      closeLightbox();
+    }
+
+    if (event.key === "Tab") {
+      event.preventDefault();
+      closeButton.focus();
+    }
+  });
+});
+</script>
+
