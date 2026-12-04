@@ -2538,10 +2538,11 @@ content:
             label: Image Position
             type: select
             options:
-              - label: Left
-                value: left
-              - label: Right
-                value: right
+              values:
+                - label: Left
+                  value: left
+                - label: Right
+                  value: right
 
           - name: image
             label: Section Image
@@ -2707,14 +2708,15 @@ content:
                 label: Input Type
                 type: select
                 options:
-                  - label: Text
-                    value: text
-                  - label: Email
-                    value: email
-                  - label: Phone
-                    value: tel
-                  - label: Text Area
-                    value: textarea
+                  values:
+                    - label: Text
+                      value: text
+                    - label: Email
+                      value: email
+                    - label: Phone
+                      value: tel
+                    - label: Text Area
+                      value: textarea
 
               - name: placeholder
                 label: Placeholder Text
