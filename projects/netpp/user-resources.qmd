@@ -1,209 +1,358 @@
-
 ---
 pagetitle: "User Resources"
 anchor-sections: false
+page-layout: full
+jupyter: python3
 format:
   html:
     toc: false
-    page-layout: full
     css: ../../css/user-resources.css
+resources:
+  - images/**
 ---
 
-```{r}
-#| include: false
-
-library(yaml)
-library(htmltools)
-library(commonmark)
-
-content <- yaml::read_yaml("../../content/user-resources.yml")
-
-esc <- function(x) {
-  as.character(htmltools::htmlEscape(
-    as.character(x %||% ""),
-    attribute = TRUE
-  ))
-}
-
-`%||%` <- function(x, y) {
-  if (is.null(x)) y else x
-}
-
-emit <- function(...) {
-  cat(..., "\n", sep = "")
-}
-
-md <- function(x) {
-  as.character(commonmark::markdown_html(
-    as.character(x %||% "")
-  ))
-}
-
-section_start <- function(title, eyebrow, id) {
-  emit('<section class="netpp-section" id="', esc(id), '">')
-  emit('<div class="netpp-section-heading">')
-  emit('<span class="netpp-section-eyebrow">', esc(eyebrow), '</span>')
-  emit('<h2>', esc(title), '</h2>')
-  emit('</div>')
-}
-
-tutorial_card <- function(item) {
-  emit('<article class="netpp-tutorial-card">')
-
-  if (!is.null(item$image) && nzchar(item$image)) {
-    emit(
-      '<button class="netpp-image-trigger" type="button" ',
-      'aria-label="Enlarge tutorial image: ', esc(item$title), '">',
-      '<img src="', esc(item$image),
-      '" alt="', esc(item$image_alt %||% item$title),
-      '" loading="lazy">',
-      '</button>'
-    )
-  }
-
-  emit('<div class="netpp-tutorial-content">')
-  emit('<h4>', esc(item$title), '</h4>')
-  emit(md(item$description))
-
-  emit('<div class="netpp-tutorial-links">')
-
-  for (link in item$links) {
-    emit(
-      '<a href="', esc(link$url),
-      '" target="_blank" rel="noopener noreferrer" ',
-      'class="netpp-tutorial-button">',
-      esc(link$label),
-      '</a>'
-    )
-  }
-
-  emit('</div>')
-  emit('</div>')
-  emit('</article>')
-}
-
-download_card <- function(item) {
-  emit('<article class="netpp-download-card">')
-  emit('<h3>', esc(item$title), '</h3>')
-  emit('<div class="netpp-download-links">')
-
-  for (link in item$links) {
-    emit(
-      '<a href="', esc(link$url),
-      '" target="_blank" rel="noopener noreferrer" ',
-      'class="netpp-download-link">',
-      '<span>', esc(link$label), '</span>',
-      '<span class="netpp-external-arrow" aria-hidden="true">↗</span>',
-      '</a>'
-    )
-  }
-
-  emit('</div>')
-  emit('</article>')
-}
-```
-
-```{r}
-#| results: asis
+```{python}
 #| echo: false
+#| output: asis
+
+import yaml
+import re
+import markdown
+
+from html import escape
+from IPython.display import display, HTML
+
+# ==========================================================
+# LOAD PAGES CMS CONTENT
+# ==========================================================
+
+with open(
+    "../../content/user-resources.yml",
+    encoding="utf-8"
+) as f:
+    content = yaml.safe_load(f) or {}
+
+# ==========================================================
+# HELPERS
+# ==========================================================
+
+def esc(value):
+    return escape(
+        str(value if value is not None else ""),
+        quote=True
+    )
+
+
+def md(value):
+    return markdown.markdown(
+        str(value if value is not None else ""),
+        extensions=["tables", "extra", "sane_lists"]
+    )
+
+
+def has_content(value):
+    return value is not None and bool(str(value).strip())
+
+
+def page_url(value):
+
+    url = str(value or "").strip()
+
+    if re.match(r"^(https?:)?//", url):
+        return url
+
+    return re.sub(
+        r"\.qmd(?=([?#]|$))",
+        ".html",
+        url
+    )
+
+
+html_parts = []
+
+
+def emit(*args):
+    html_parts.append("".join(str(arg) for arg in args))
+
+
+# ==========================================================
+# SECTION HEADING HELPER
+# ==========================================================
+
+def section_start(title, eyebrow, section_id):
+
+    emit(
+        '<section class="netpp-section" ',
+        'id="', esc(section_id), '">'
+    )
+
+    emit('<div class="netpp-section-heading">')
+
+    if has_content(eyebrow):
+
+        emit(
+            '<span class="netpp-section-eyebrow">',
+            esc(eyebrow),
+            '</span>'
+        )
+
+    emit(
+        '<h2>',
+        esc(title),
+        '</h2>'
+    )
+
+    emit('</div>')
+
+
+# ==========================================================
+# TUTORIAL CARD HELPER
+# ==========================================================
+
+def tutorial_card(item):
+
+    emit('<article class="netpp-tutorial-card">')
+
+    # ------------------------------------------------------
+    # Tutorial image
+    # ------------------------------------------------------
+
+    if has_content(item.get("image")):
+
+        image_alt = item.get("image_alt") or item.get("title")
+
+        emit(
+            '<button class="netpp-image-trigger" ',
+            'type="button" ',
+            'aria-label="Enlarge tutorial image: ',
+            esc(item.get("title")), '">',
+            '<img src="', esc(item.get("image")),
+            '" alt="', esc(image_alt),
+            '" loading="lazy">',
+            '</button>'
+        )
+
+    # ------------------------------------------------------
+    # Tutorial content
+    # ------------------------------------------------------
+
+    emit('<div class="netpp-tutorial-content">')
+
+    emit(
+        '<h4>',
+        esc(item.get("title")),
+        '</h4>'
+    )
+
+    emit(md(item.get("description")))
+
+    # ------------------------------------------------------
+    # Tutorial links
+    # ------------------------------------------------------
+
+    emit('<div class="netpp-tutorial-links">')
+
+    for link in item.get("links") or []:
+
+        emit(
+            '<a href="', esc(page_url(link.get("url"))),
+            '" target="_blank" rel="noopener noreferrer" ',
+            'class="netpp-tutorial-button">',
+            esc(link.get("label")),
+            '</a>'
+        )
+
+    emit('</div>')
+    emit('</div>')
+    emit('</article>')
+
+
+# ==========================================================
+# DOWNLOAD CARD HELPER
+# ==========================================================
+
+def download_card(item):
+
+    emit('<article class="netpp-download-card">')
+
+    emit(
+        '<h3>',
+        esc(item.get("title")),
+        '</h3>'
+    )
+
+    emit('<div class="netpp-download-links">')
+
+    for link in item.get("links") or []:
+
+        emit(
+            '<a href="', esc(page_url(link.get("url"))),
+            '" target="_blank" rel="noopener noreferrer" ',
+            'class="netpp-download-link">',
+            '<span>',
+            esc(link.get("label")),
+            '</span>',
+            '<span class="netpp-external-arrow" ',
+            'aria-hidden="true">↗</span>',
+            '</a>'
+        )
+
+    emit('</div>')
+    emit('</article>')
+
+
+# ==========================================================
+# CONTENT
+# ==========================================================
+
+navigation = content.get("navigation") or {}
+header = content.get("header") or {}
+gallery = content.get("gallery") or {}
+downloads = content.get("downloads") or []
+
+# ==========================================================
+# PAGE WRAPPER
+# ==========================================================
 
 emit('<div class="netpp-page">')
 
-# ============================================================
-# NAVIGATION
-# ============================================================
+# ==========================================================
+# PROJECT NAVIGATION
+# ==========================================================
 
-emit('<nav class="netpp-project-nav" aria-label="NetPP navigation">')
+emit(
+    '<nav class="netpp-project-nav" ',
+    'aria-label="NetPP navigation">'
+)
 
-for (link in content$navigation$links) {
-  active <- if (link$url == "user-resources.qmd") " active" else ""
+for link in navigation.get("links") or []:
 
-  emit(
-    '<a class="netpp-nav-link', active,
-    '" href="', esc(link$url), '">',
-    esc(link$label),
-    '</a>'
-  )
-}
+    url = page_url(link.get("url"))
+
+    filename = re.split(r"[?#]", url)[0].rsplit("/", 1)[-1]
+
+    active = filename == "user-resources.html"
+
+    classes = "netpp-nav-link"
+
+    if active:
+        classes += " active is-active"
+
+    aria = ' aria-current="page"' if active else ""
+
+    emit(
+        '<a class="', classes, '" ',
+        'href="', esc(url), '"',
+        aria, '>',
+        esc(link.get("label")),
+        '</a>'
+    )
 
 emit('</nav>')
 
-
-# ============================================================
+# ==========================================================
 # PAGE HEADER
-# ============================================================
+# ==========================================================
 
 emit('<header class="netpp-subpage-header">')
 
+if has_content(header.get("eyebrow")):
+
+    emit(
+        '<span class="netpp-eyebrow">',
+        esc(header.get("eyebrow")),
+        '</span>'
+    )
+
 emit(
-  '<span class="netpp-eyebrow">',
-  esc(content$header$eyebrow),
-  '</span>'
+    '<h1>',
+    esc(header.get("title")),
+    '</h1>'
 )
 
-emit('<h1>', esc(content$header$title), '</h1>')
-emit('<p>', esc(content$header$description), '</p>')
+if has_content(header.get("description")):
+
+    emit(
+        '<p>',
+        esc(header.get("description")),
+        '</p>'
+    )
 
 emit('</header>')
 
-
-# ============================================================
+# ==========================================================
 # CODE GALLERY
-# ============================================================
+# ==========================================================
 
 section_start(
-  content$gallery$title,
-  "LEARN & EXPLORE",
-  "code-gallery"
+    gallery.get("title"),
+    "LEARN & EXPLORE",
+    "code-gallery"
 )
 
-emit(md(content$gallery$introduction))
+emit(md(gallery.get("introduction")))
 
-for (group in content$gallery$groups) {
+# ----------------------------------------------------------
+# Tutorial groups
+# ----------------------------------------------------------
 
-  emit('<div class="netpp-tutorial-group">')
-  emit('<h3 class="netpp-group-title">', esc(group$title), '</h3>')
+for group in gallery.get("groups") or []:
 
-  emit('<div class="netpp-tutorial-grid">')
+    emit('<div class="netpp-tutorial-group">')
 
-  for (item in group$tutorials) {
-    tutorial_card(item)
-  }
+    emit(
+        '<h3 class="netpp-group-title">',
+        esc(group.get("title")),
+        '</h3>'
+    )
 
-  emit('</div>')
-  emit('</div>')
-}
+    emit('<div class="netpp-tutorial-grid">')
+
+    for item in group.get("tutorials") or []:
+
+        tutorial_card(item)
+
+    emit('</div>')
+    emit('</div>')
 
 emit('</section>')
 
-
-# ============================================================
+# ==========================================================
 # DOWNLOAD SECTIONS
-# ============================================================
+# ==========================================================
 
-for (section in content$downloads) {
+for section in downloads:
 
-  section_start(
-    section$title,
-    section$eyebrow,
-    section$id
-  )
+    section_start(
+        section.get("title"),
+        section.get("eyebrow"),
+        section.get("id")
+    )
 
-  if (!is.null(section$introduction)) {
-    emit(md(section$introduction))
-  }
+    if has_content(section.get("introduction")):
 
-  emit('<div class="netpp-download-grid">')
+        emit(md(section.get("introduction")))
 
-  for (item in section$products) {
-    download_card(item)
-  }
+    emit('<div class="netpp-download-grid">')
 
-  emit('</div>')
-  emit('</section>')
-}
+    for item in section.get("products") or []:
+
+        download_card(item)
+
+    emit('</div>')
+    emit('</section>')
+
+# ==========================================================
+# CLOSE PAGE WRAPPER
+# ==========================================================
 
 emit('</div>')
+
+# ==========================================================
+# DISPLAY PAGE
+# ==========================================================
+
+display(HTML("\n".join(html_parts)))
 ```
 
 <!-- Image enlargement modal -->
@@ -266,4 +415,3 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
-

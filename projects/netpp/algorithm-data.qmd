@@ -1,308 +1,483 @@
-
 ---
 pagetitle: "Algorithm and Data"
 anchor-sections: false
+page-layout: full
+jupyter: python3
 format:
   html:
     toc: false
-    page-layout: full
     css: ../../css/algorithm-data.css
 ---
 
-```{r}
-#| include: false
-
-library(yaml)
-library(htmltools)
-library(commonmark)
-
-content <- yaml::read_yaml("../../content/netpp_algorithm.yml")
-
-esc <- function(x) {
-  as.character(htmltools::htmlEscape(
-    as.character(x %||% ""),
-    attribute = TRUE
-  ))
-}
-
-`%||%` <- function(x, y) {
-  if (is.null(x)) y else x
-}
-
-md <- function(x) {
-  as.character(commonmark::markdown_html(
-    as.character(x %||% "")
-  ))
-}
-
-emit <- function(...) {
-  cat(..., "\n", sep = "")
-}
-```
-
-```{r}
-#| results: asis
+```{python}
 #| echo: false
+#| output: asis
+
+import yaml
+import re
+import markdown
+
+from html import escape
+from IPython.display import display, Markdown
+
+# ==========================================================
+# LOAD PAGES CMS CONTENT
+# ==========================================================
+
+with open(
+    "../../content/netpp_algorithm.yml",
+    encoding="utf-8"
+) as f:
+    content = yaml.safe_load(f) or {}
+
+# ==========================================================
+# HELPERS
+# ==========================================================
+
+def esc(value):
+    return escape(
+        str(value if value is not None else ""),
+        quote=True
+    )
+
+
+def md(value):
+    return markdown.markdown(
+        str(value if value is not None else ""),
+        extensions=["tables", "extra", "sane_lists"]
+    )
+
+
+def has_content(value):
+    return value is not None and bool(str(value).strip())
+
+
+def page_url(value):
+
+    url = str(value or "").strip()
+
+    if re.match(r"^(https?:)?//", url):
+        return url
+
+    return re.sub(
+        r"\.qmd(?=([?#]|$))",
+        ".html",
+        url
+    )
+
+
+html_parts = []
+
+
+def emit(*args):
+    html_parts.append("".join(str(arg) for arg in args))
+
+
+# ==========================================================
+# SECTION HEADING HELPER
+# ==========================================================
+
+def section_start(title, eyebrow, section_id):
+
+    emit(
+        '<section class="netpp-section" ',
+        'id="', esc(section_id), '">'
+    )
+
+    emit('<div class="netpp-section-heading">')
+
+    if has_content(eyebrow):
+
+        emit(
+            '<span class="netpp-section-eyebrow">',
+            esc(eyebrow),
+            '</span>'
+        )
+
+    emit(
+        '<h2>',
+        esc(title),
+        '</h2>'
+    )
+
+    emit('</div>')
+
+
+# ==========================================================
+# EQUATION PANEL HELPER
+# ==========================================================
+
+def equation_panel(label, equation, inner_wrapper=False):
+
+    emit('<div class="netpp-equation-panel">')
+
+    emit(
+        '<div class="netpp-equation-label">',
+        esc(label),
+        '</div>'
+    )
+
+    if inner_wrapper:
+        emit('<div class="netpp-equation">')
+
+    emit(
+        "\n\n$$\n",
+        equation.strip(),
+        "\n$$\n\n"
+    )
+
+    if inner_wrapper:
+        emit('</div>')
+
+    emit('</div>')
+
+
+# ==========================================================
+# PARAMETER CARD HELPER
+# ==========================================================
+
+def parameter_card(title, description):
+
+    emit('<article class="netpp-parameter-card">')
+
+    emit(
+        '<h3>',
+        esc(title),
+        '</h3>'
+    )
+
+    emit(md(description))
+
+    emit('</article>')
+
+
+# ==========================================================
+# CONTENT
+# ==========================================================
+
+navigation = content.get("navigation") or {}
+header = content.get("header") or {}
+algorithm = content.get("algorithm") or {}
+measurements = content.get("measurements") or {}
+parameters = content.get("parameters") or {}
+data = content.get("data") or {}
+
+# ==========================================================
+# PAGE WRAPPER
+# ==========================================================
 
 emit('<div class="netpp-page">')
 
-# ============================================================
+# ==========================================================
 # PROJECT NAVIGATION
-# ============================================================
+# ==========================================================
 
-emit('<nav class="netpp-project-nav" aria-label="NetPP navigation">')
+emit(
+    '<nav class="netpp-project-nav" ',
+    'aria-label="NetPP navigation">'
+)
 
-for (link in content$navigation$links) {
+for link in navigation.get("links") or []:
 
-  active <- if (link$url == "algorithm-data.qmd") {
-    " active"
-  } else {
-    ""
-  }
+    url = page_url(link.get("url"))
 
-  emit(
-    '<a class="netpp-nav-link', active,
-    '" href="', esc(link$url), '">',
-    esc(link$label),
-    '</a>'
-  )
-}
+    filename = re.split(r"[?#]", url)[0].rsplit("/", 1)[-1]
+
+    active = filename == "algorithm-data.html"
+
+    classes = "netpp-nav-link"
+
+    if active:
+        classes += " active is-active"
+
+    aria = ' aria-current="page"' if active else ""
+
+    emit(
+        '<a class="', classes, '" ',
+        'href="', esc(url), '"',
+        aria, '>',
+        esc(link.get("label")),
+        '</a>'
+    )
 
 emit('</nav>')
 
-
-# ============================================================
+# ==========================================================
 # PAGE HEADER
-# ============================================================
+# ==========================================================
 
 emit('<header class="netpp-subpage-header">')
 
-emit(
-  '<span class="netpp-eyebrow">',
-  esc(content$header$eyebrow),
-  '</span>'
-)
+if has_content(header.get("eyebrow")):
+
+    emit(
+        '<span class="netpp-eyebrow">',
+        esc(header.get("eyebrow")),
+        '</span>'
+    )
 
 emit(
-  '<h1>',
-  esc(content$header$title),
-  '</h1>'
+    '<h1>',
+    esc(header.get("title")),
+    '</h1>'
 )
 
-emit(
-  '<p>',
-  esc(content$header$description),
-  '</p>'
-)
+if has_content(header.get("description")):
+
+    emit(
+        '<p>',
+        esc(header.get("description")),
+        '</p>'
+    )
 
 emit('</header>')
 
-
-# ============================================================
+# ==========================================================
 # ALGORITHM OVERVIEW
-# ============================================================
+# ==========================================================
 
-emit('<section class="netpp-section" id="algorithm">')
-
-emit(
-  '<div class="netpp-section-heading">',
-  '<span class="netpp-section-eyebrow">THE MODEL</span>',
-  '<h2>', esc(content$algorithm$title), '</h2>',
-  '</div>'
+section_start(
+    algorithm.get("title"),
+    "THE MODEL",
+    "algorithm"
 )
 
 emit('<div class="netpp-section-body">')
-emit(md(content$algorithm$description))
+
+emit(md(algorithm.get("description")))
+
 emit('</div>')
 
-emit('<div class="netpp-equation-panel">')
-emit('<div class="netpp-equation-label">PRIMARY PRODUCTIVITY EQUATION</div>')
-emit('<div class="netpp-equation">')
-emit('$$')
-emit('netPP = 0.66125 \\times P_{opt}^{b} \\times')
-emit('\\frac{PAR^{o}}{PAR^{o}+4.1} \\times Z_{eu} \\times CHL \\times DL')
-emit('$$')
-emit('</div>')
-emit('</div>')
+equation_panel(
+    "PRIMARY PRODUCTIVITY EQUATION",
+    r"""
+netPP = 0.66125 \times P_{opt}^{b} \times
+\frac{PAR^{o}}{PAR^{o}+4.1} \times Z_{eu} \times CHL \times DL
+""",
+    inner_wrapper=True
+)
 
 emit('</section>')
 
-
-# ============================================================
+# ==========================================================
 # SATELLITE MEASUREMENTS
-# ============================================================
+# ==========================================================
 
-emit('<section class="netpp-section" id="measurements">')
-
-emit(
-  '<div class="netpp-section-heading">',
-  '<span class="netpp-section-eyebrow">MODEL INPUTS</span>',
-  '<h2>', esc(content$measurements$title), '</h2>',
-  '</div>'
+section_start(
+    measurements.get("title"),
+    "MODEL INPUTS",
+    "measurements"
 )
 
-emit(md(content$measurements$introduction))
+emit(md(measurements.get("introduction")))
 
 emit('<div class="netpp-info-grid">')
 
-for (item in content$measurements$items) {
+for item in measurements.get("items") or []:
 
-  emit('<article class="netpp-info-card">')
+    emit('<article class="netpp-info-card">')
 
-  emit(
-    '<span class="netpp-info-tag">',
-    esc(item$abbreviation),
-    '</span>'
-  )
+    emit(
+        '<span class="netpp-info-tag">',
+        esc(item.get("abbreviation")),
+        '</span>'
+    )
 
-  emit('<h3>', esc(item$title), '</h3>')
-  emit('<p>', esc(item$description), '</p>')
+    emit(
+        '<h3>',
+        esc(item.get("title")),
+        '</h3>'
+    )
 
-  emit('</article>')
-}
+    emit(
+        '<p>',
+        esc(item.get("description")),
+        '</p>'
+    )
+
+    emit('</article>')
 
 emit('</div>')
 emit('</section>')
 
-
-# ============================================================
+# ==========================================================
 # DERIVED PARAMETERS
-# ============================================================
+# ==========================================================
 
-emit('<section class="netpp-section" id="parameters">')
-
-emit(
-  '<div class="netpp-section-heading">',
-  '<span class="netpp-section-eyebrow">MODEL COMPONENTS</span>',
-  '<h2>', esc(content$parameters$title), '</h2>',
-  '</div>'
+section_start(
+    parameters.get("title"),
+    "MODEL COMPONENTS",
+    "parameters"
 )
 
-emit(md(content$parameters$introduction))
+emit(md(parameters.get("introduction")))
 
-# Popt
-emit('<article class="netpp-parameter-card">')
-emit('<h3>Maximum Carbon Fixation Rate</h3>')
-emit(md(content$parameters$popt$description))
-emit('</article>')
+# ----------------------------------------------------------
+# Maximum carbon fixation rate
+# ----------------------------------------------------------
 
-emit('<div class="netpp-equation-panel">')
-emit('<div class="netpp-equation-label">TEMPERATURE-DEPENDENT RELATIONSHIP</div>')
-emit('$$')
-emit('\\begin{aligned}')
-emit('P_{opt}^{b} ={}& -3.27 \\times 10^{-8} SST^{7}')
-emit('+ 3.4132 \\times 10^{-6} SST^{6} \\\\')
-emit('&- 1.348 \\times 10^{-4} SST^{5}')
-emit('+ 2.462 \\times 10^{-3} SST^{4} \\\\')
-emit('&- 0.0205 SST^{3}')
-emit('+ 0.0617 SST^{2}')
-emit('+ 0.2749 SST')
-emit('\\end{aligned}')
-emit('$$')
-emit('</div>')
+popt = parameters.get("popt") or {}
 
-# Light limitation
-emit('<article class="netpp-parameter-card">')
-emit('<h3>Light-Saturated Fraction</h3>')
-emit(md(content$parameters$light$description))
-emit('</article>')
+parameter_card(
+    "Maximum Carbon Fixation Rate",
+    popt.get("description")
+)
 
-# Zeu
-emit('<article class="netpp-parameter-card">')
-emit('<h3>Euphotic Zone Depth</h3>')
-emit(md(content$parameters$zeu$description))
-emit('</article>')
+equation_panel(
+    "TEMPERATURE-DEPENDENT RELATIONSHIP",
+    r"""
+\begin{aligned}
+P_{opt}^{b} ={}& -3.27 \times 10^{-8} SST^{7}
++ 3.4132 \times 10^{-6} SST^{6} \\
+&- 1.348 \times 10^{-4} SST^{5}
++ 2.462 \times 10^{-3} SST^{4} \\
+&- 0.0205 SST^{3}
++ 0.0617 SST^{2}
++ 0.2749 SST
+\end{aligned}
+"""
+)
 
-emit('<div class="netpp-equation-panel">')
-emit('<div class="netpp-equation-label">EUPHOTIC ZONE DEPTH</div>')
-emit('$$')
-emit('\\begin{aligned}')
-emit('Z_{eu} &= 568.2 \\cdot CHL^{-0.746}')
-emit('&& \\text{when } CHL_{eu} > 10.0 \\\\')
-emit('Z_{eu} &= 200.0 \\cdot CHL^{-0.293}')
-emit('&& \\text{when } CHL_{eu} \\leq 10.0')
-emit('\\end{aligned}')
-emit('$$')
-emit('</div>')
+# ----------------------------------------------------------
+# Light-saturated fraction
+# ----------------------------------------------------------
 
-emit(md(content$parameters$chleu$description))
+light = parameters.get("light") or {}
 
-emit('<div class="netpp-equation-panel">')
-emit('<div class="netpp-equation-label">EUPHOTIC-LAYER CHLOROPHYLL</div>')
-emit('$$')
-emit('\\begin{aligned}')
-emit('CHL_{eu} &= 38.0 \\cdot CHL^{0.4250}')
-emit('&& \\text{when } CHL \\leq 1.0 \\\\')
-emit('CHL_{eu} &= 40.2 \\cdot CHL^{0.5070}')
-emit('&& \\text{when } CHL > 1.0')
-emit('\\end{aligned}')
-emit('$$')
-emit('</div>')
+parameter_card(
+    "Light-Saturated Fraction",
+    light.get("description")
+)
 
+# ----------------------------------------------------------
+# Euphotic zone depth
+# ----------------------------------------------------------
+
+zeu = parameters.get("zeu") or {}
+
+parameter_card(
+    "Euphotic Zone Depth",
+    zeu.get("description")
+)
+
+equation_panel(
+    "EUPHOTIC ZONE DEPTH",
+    r"""
+\begin{aligned}
+Z_{eu} &= 568.2 \cdot CHL^{-0.746}
+&& \text{when } CHL_{eu} > 10.0 \\
+Z_{eu} &= 200.0 \cdot CHL^{-0.293}
+&& \text{when } CHL_{eu} \leq 10.0
+\end{aligned}
+"""
+)
+
+# ----------------------------------------------------------
+# Euphotic-layer chlorophyll
+# ----------------------------------------------------------
+
+chleu = parameters.get("chleu") or {}
+
+emit(md(chleu.get("description")))
+
+equation_panel(
+    "EUPHOTIC-LAYER CHLOROPHYLL",
+    r"""
+\begin{aligned}
+CHL_{eu} &= 38.0 \cdot CHL^{0.4250}
+&& \text{when } CHL \leq 1.0 \\
+CHL_{eu} &= 40.2 \cdot CHL^{0.5070}
+&& \text{when } CHL > 1.0
+\end{aligned}
+"""
+)
+
+# ----------------------------------------------------------
 # Daylength
-emit('<article class="netpp-parameter-card">')
-emit('<h3>Daylength</h3>')
-emit(md(content$parameters$daylength$description))
-emit('</article>')
+# ----------------------------------------------------------
+
+daylength = parameters.get("daylength") or {}
+
+parameter_card(
+    "Daylength",
+    daylength.get("description")
+)
 
 emit('</section>')
 
-
-# ============================================================
+# ==========================================================
 # SATELLITE DATA PRODUCTS
-# ============================================================
+# ==========================================================
 
-emit('<section class="netpp-section" id="satellite-data">')
-
-emit(
-  '<div class="netpp-section-heading">',
-  '<span class="netpp-section-eyebrow">DATA SOURCES</span>',
-  '<h2>', esc(content$data$title), '</h2>',
-  '</div>'
+section_start(
+    data.get("title"),
+    "DATA SOURCES",
+    "satellite-data"
 )
 
 emit('<div class="netpp-data-grid">')
 
-for (product in content$data$products) {
+for product in data.get("products") or []:
 
-  emit('<article class="netpp-data-card">')
+    emit('<article class="netpp-data-card">')
 
-  emit(
-    '<span class="netpp-product-tag">',
-    esc(product$tag),
-    '</span>'
-  )
+    emit(
+        '<span class="netpp-product-tag">',
+        esc(product.get("tag")),
+        '</span>'
+    )
 
-  emit('<h3>', esc(product$title), '</h3>')
+    emit(
+        '<h3>',
+        esc(product.get("title")),
+        '</h3>'
+    )
 
-  emit(
-    '<div class="netpp-data-period">',
-    esc(product$period),
-    '</div>'
-  )
+    emit(
+        '<div class="netpp-data-period">',
+        esc(product.get("period")),
+        '</div>'
+    )
 
-  emit(md(product$description))
+    emit(md(product.get("description")))
 
-  emit('</article>')
-}
+    emit('</article>')
 
 emit('</div>')
 
+# ----------------------------------------------------------
+# Resource callout
+# ----------------------------------------------------------
+
 emit(
-  '<div class="netpp-resource-callout">',
-  '<div>',
-  '<h3>', esc(content$data$resource_title), '</h3>',
-  '<p>', esc(content$data$resource_description), '</p>',
-  '</div>',
-  '<a href="', esc(content$data$resource_url),
-  '" class="netpp-primary-button">',
-  esc(content$data$resource_button),
-  '</a>',
-  '</div>'
+    '<div class="netpp-resource-callout">',
+    '<div>',
+    '<h3>',
+    esc(data.get("resource_title")),
+    '</h3>',
+    '<p>',
+    esc(data.get("resource_description")),
+    '</p>',
+    '</div>',
+    '<a href="',
+    esc(page_url(data.get("resource_url"))),
+    '" class="netpp-primary-button">',
+    esc(data.get("resource_button")),
+    '</a>',
+    '</div>'
 )
 
 emit('</section>')
 
-emit('</div>')
-```
+# ==========================================================
+# CLOSE PAGE WRAPPER
+# ==========================================================
 
+emit('</div>')
+
+# ==========================================================
+# DISPLAY PAGE
+# ==========================================================
+
+display(Markdown("\n".join(html_parts)))
+```

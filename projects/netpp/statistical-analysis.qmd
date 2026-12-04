@@ -1,154 +1,403 @@
-
 ---
 pagetitle: "Statistical Analysis"
 anchor-sections: false
+page-layout: full
+jupyter: python3
 format:
   html:
     toc: false
-    page-layout: full
     css: ../../css/statistical-analysis.css
+resources:
+  - images/**
 ---
 
-```{r}
-#| include: false
-
-library(yaml)
-library(htmltools)
-
-content <- yaml::read_yaml("../../content/statistical-analysis.yml")
-
-esc <- function(x) {
-  as.character(htmltools::htmlEscape(
-    as.character(x),
-    attribute = TRUE
-  ))
-}
-
-emit <- function(...) {
-  cat(..., "\n", sep = "")
-}
-
-md <- function(x) {
-  cat("\n", x, "\n\n", sep = "")
-}
-
-section_heading <- function(eyebrow, title, id) {
-  emit('<section class="netpp-section" id="', esc(id), '">')
-  emit('<div class="netpp-section-heading">')
-  emit('<span class="netpp-section-eyebrow">', esc(eyebrow), '</span>')
-  emit('<h2>', esc(title), '</h2>')
-  emit('</div>')
-}
-
-figure_block <- function(fig) {
-  emit('<figure class="netpp-figure">')
-
-  if (!is.null(fig$title) && nzchar(fig$title)) {
-    emit('<h3>', esc(fig$title), '</h3>')
-  }
-
-  emit(
-    '<img src="', esc(fig$image),
-    '" alt="', esc(fig$alt),
-    '" loading="lazy">'
-  )
-
-  emit('<figcaption>')
-  emit('<strong>', esc(fig$number), '</strong> ')
-  emit(esc(fig$caption))
-  emit('</figcaption>')
-  emit('</figure>')
-}
-```
-
-```{r}
-#| results: asis
+```{python}
 #| echo: false
+#| output: asis
+
+import yaml
+import re
+
+from html import escape
+from IPython.display import display, Markdown
+
+# ==========================================================
+# LOAD PAGES CMS CONTENT
+# ==========================================================
+
+with open(
+    "../../content/statistical-analysis.yml",
+    encoding="utf-8"
+) as f:
+    content = yaml.safe_load(f) or {}
+
+# ==========================================================
+# HELPERS
+# ==========================================================
+
+def esc(value):
+    return escape(
+        str(value if value is not None else ""),
+        quote=True
+    )
+
+
+def has_content(value):
+    return value is not None and bool(str(value).strip())
+
+
+def page_url(value):
+
+    url = str(value or "").strip()
+
+    if re.match(r"^(https?:)?//", url):
+        return url
+
+    return re.sub(
+        r"\.qmd(?=([?#]|$))",
+        ".html",
+        url
+    )
+
+
+html_parts = []
+
+
+def emit(*args):
+    html_parts.append("".join(str(arg) for arg in args))
+
+
+def md(value):
+
+    if has_content(value):
+        html_parts.append(
+            "\n" + str(value) + "\n"
+        )
+
+
+# ==========================================================
+# SECTION HEADING HELPER
+# ==========================================================
+
+def section_heading(eyebrow, title, section_id):
+
+    emit(
+        '<section class="netpp-section" ',
+        'id="', esc(section_id), '">'
+    )
+
+    emit('<div class="netpp-section-heading">')
+
+    if has_content(eyebrow):
+
+        emit(
+            '<span class="netpp-section-eyebrow">',
+            esc(eyebrow),
+            '</span>'
+        )
+
+    emit(
+        '<h2>',
+        esc(title),
+        '</h2>'
+    )
+
+    emit('</div>')
+
+
+# ==========================================================
+# FIGURE RENDERING HELPER
+# ==========================================================
+
+def figure_block(fig):
+
+    fig = fig or {}
+
+    if not has_content(fig.get("image")):
+        return
+
+    emit('<figure class="netpp-figure">')
+
+    if has_content(fig.get("title")):
+
+        emit(
+            '<h3>',
+            esc(fig.get("title")),
+            '</h3>'
+        )
+
+    emit(
+        '<img src="', esc(fig.get("image")),
+        '" alt="', esc(fig.get("alt")),
+        '" loading="lazy">'
+    )
+
+    emit('<figcaption>')
+
+    if has_content(fig.get("number")):
+
+        emit(
+            '<strong>',
+            esc(fig.get("number")),
+            '</strong> '
+        )
+
+    emit(esc(fig.get("caption")))
+
+    emit('</figcaption>')
+    emit('</figure>')
+
+
+# ==========================================================
+# CONTENT
+# ==========================================================
+
+navigation = content.get("navigation") or {}
+header = content.get("header") or {}
+introduction = content.get("introduction") or {}
+summary = content.get("summary") or {}
+psi = content.get("psi") or {}
+trends = content.get("trends") or {}
+references = content.get("references") or {}
+appendix = content.get("appendix") or {}
+
+# ==========================================================
+# PAGE WRAPPER
+# ==========================================================
 
 emit('<div class="netpp-page">')
 
-# NAVIGATION
-emit('<nav class="netpp-project-nav" aria-label="NetPP navigation">')
+# ==========================================================
+# PROJECT NAVIGATION
+# ==========================================================
 
-for (link in content$navigation$links) {
-  active <- if (link$url == "statistical-analysis.qmd") " active" else ""
-  emit(
-    '<a class="netpp-nav-link', active,
-    '" href="', esc(link$url), '">',
-    esc(link$label), '</a>'
-  )
-}
+emit(
+    '<nav class="netpp-project-nav" ',
+    'aria-label="NetPP navigation">'
+)
+
+for link in navigation.get("links") or []:
+
+    url = page_url(link.get("url"))
+
+    filename = re.split(r"[?#]", url)[0].rsplit("/", 1)[-1]
+
+    active = filename == "statistical-analysis.html"
+
+    classes = "netpp-nav-link"
+
+    if active:
+        classes += " active is-active"
+
+    aria = ' aria-current="page"' if active else ""
+
+    emit(
+        '<a class="', classes, '" ',
+        'href="', esc(url), '"',
+        aria, '>',
+        esc(link.get("label")),
+        '</a>'
+    )
 
 emit('</nav>')
 
+# ==========================================================
 # HEADER
+# ==========================================================
+
 emit('<header class="netpp-subpage-header">')
-emit('<span class="netpp-eyebrow">', esc(content$header$eyebrow), '</span>')
-emit('<h1>', esc(content$header$title), '</h1>')
-emit('<p>', esc(content$header$description), '</p>')
-emit('</header>')
 
-# INTRODUCTION
-section_heading("STUDY DESIGN", content$introduction$title, "analysis-overview")
-md(content$introduction$description)
-md(content$introduction$methods)
-md(content$introduction$periods)
-emit('</section>')
+if has_content(header.get("eyebrow")):
 
-# SUMMARY
-section_heading("KEY FINDINGS", content$summary$title, "summary")
-md(content$summary$findings)
-md(content$summary$conclusion)
-md(content$summary$resources)
-emit('</section>')
-
-# UNBIASED RELATIVE DIFFERENCE
-section_heading("PRODUCT COMPARISON", content$psi$title, "psi")
-md(content$psi$introduction)
-md(content$psi$method)
-figure_block(content$psi$workflow)
-
-emit('<h3 class="netpp-subheading">', esc(content$psi$temporal$title), '</h3>')
-md(content$psi$temporal$description)
-figure_block(content$psi$temporal$figure)
-
-emit('<h3 class="netpp-subheading">', esc(content$psi$spatial$title), '</h3>')
-md(content$psi$spatial$description)
-figure_block(content$psi$spatial$figure)
-emit('</section>')
-
-# TRENDS
-section_heading("TEMPORAL CHANGE", content$trends$title, "trends-analysis")
-md(content$trends$introduction)
-figure_block(content$trends$workflow)
-md(content$trends$results)
-figure_block(content$trends$maps)
+    emit(
+        '<span class="netpp-eyebrow">',
+        esc(header.get("eyebrow")),
+        '</span>'
+    )
 
 emit(
-  '<h3 class="netpp-subheading" id="contingency-matrices-and-cohens-kappa">',
-  esc(content$trends$contingency$title), '</h3>'
+    '<h1>',
+    esc(header.get("title")),
+    '</h1>'
 )
-md(content$trends$contingency$introduction)
-figure_block(content$trends$contingency$diagram)
-md(content$trends$contingency$interpretation)
-figure_block(content$trends$contingency$scale)
-md(content$trends$contingency$results)
-figure_block(content$trends$contingency$results_figure)
+
+if has_content(header.get("description")):
+
+    emit(
+        '<p>',
+        esc(header.get("description")),
+        '</p>'
+    )
+
+emit('</header>')
+
+# ==========================================================
+# INTRODUCTION
+# ==========================================================
+
+section_heading(
+    "STUDY DESIGN",
+    introduction.get("title"),
+    "analysis-overview"
+)
+
+md(introduction.get("description"))
+md(introduction.get("methods"))
+md(introduction.get("periods"))
+
 emit('</section>')
 
+# ==========================================================
+# SUMMARY
+# ==========================================================
+
+section_heading(
+    "KEY FINDINGS",
+    summary.get("title"),
+    "summary"
+)
+
+md(summary.get("findings"))
+md(summary.get("conclusion"))
+md(summary.get("resources"))
+
+emit('</section>')
+
+# ==========================================================
+# UNBIASED RELATIVE DIFFERENCE
+# ==========================================================
+
+section_heading(
+    "PRODUCT COMPARISON",
+    psi.get("title"),
+    "psi"
+)
+
+md(psi.get("introduction"))
+md(psi.get("method"))
+
+figure_block(psi.get("workflow"))
+
+# ----------------------------------------------------------
+# Temporal analysis
+# ----------------------------------------------------------
+
+temporal = psi.get("temporal") or {}
+
+emit(
+    '<h3 class="netpp-subheading">',
+    esc(temporal.get("title")),
+    '</h3>'
+)
+
+md(temporal.get("description"))
+
+figure_block(temporal.get("figure"))
+
+# ----------------------------------------------------------
+# Spatial analysis
+# ----------------------------------------------------------
+
+spatial = psi.get("spatial") or {}
+
+emit(
+    '<h3 class="netpp-subheading">',
+    esc(spatial.get("title")),
+    '</h3>'
+)
+
+md(spatial.get("description"))
+
+figure_block(spatial.get("figure"))
+
+emit('</section>')
+
+# ==========================================================
+# TRENDS ANALYSIS
+# ==========================================================
+
+section_heading(
+    "TEMPORAL CHANGE",
+    trends.get("title"),
+    "trends-analysis"
+)
+
+md(trends.get("introduction"))
+
+figure_block(trends.get("workflow"))
+
+md(trends.get("results"))
+
+figure_block(trends.get("maps"))
+
+# ----------------------------------------------------------
+# Contingency matrices and Cohen's Kappa
+# ----------------------------------------------------------
+
+contingency = trends.get("contingency") or {}
+
+emit(
+    '<h3 class="netpp-subheading" ',
+    'id="contingency-matrices-and-cohens-kappa">',
+    esc(contingency.get("title")),
+    '</h3>'
+)
+
+md(contingency.get("introduction"))
+
+figure_block(contingency.get("diagram"))
+
+md(contingency.get("interpretation"))
+
+figure_block(contingency.get("scale"))
+
+md(contingency.get("results"))
+
+figure_block(contingency.get("results_figure"))
+
+emit('</section>')
+
+# ==========================================================
 # REFERENCES
-section_heading("SCIENTIFIC LITERATURE", content$references$title, "references")
-for (reference in content$references$items) {
-  md(reference)
-}
+# ==========================================================
+
+section_heading(
+    "SCIENTIFIC LITERATURE",
+    references.get("title"),
+    "references"
+)
+
+for reference in references.get("items") or []:
+
+    md(reference)
+
 emit('</section>')
 
-# APPENDIX INTRO
-section_heading("METHODOLOGY", content$appendix$title, "appendix")
-md(content$appendix$introduction)
+# ==========================================================
+# APPENDIX INTRODUCTION
+# ==========================================================
+
+section_heading(
+    "METHODOLOGY",
+    appendix.get("title"),
+    "appendix"
+)
+
+md(appendix.get("introduction"))
+
 emit('</section>')
+
+# ==========================================================
+# CLOSE PAGE WRAPPER
+# ==========================================================
 
 emit('</div>')
+
+# ==========================================================
+# DISPLAY PAGE
+# ==========================================================
+
+display(Markdown("\n".join(html_parts)))
 ```
 
 ::: {.netpp-page}
@@ -157,10 +406,17 @@ emit('</div>')
 
 ### Unbiased Relative Difference {#psi_appendix}
 
-```{r}
-#| results: asis
+```{python}
 #| echo: false
-md(content$appendix$psi$introduction)
+#| output: asis
+
+appendix_psi = appendix.get("psi") or {}
+
+display(
+    Markdown(
+        str(appendix_psi.get("introduction") or "")
+    )
+)
 ```
 
 ::: {.netpp-equation-panel}
@@ -173,26 +429,45 @@ $$
 
 :::
 
-```{r}
-#| results: asis
+```{python}
 #| echo: false
-md(content$appendix$psi$explanation)
+#| output: asis
+
+display(
+    Markdown(
+        str(appendix_psi.get("explanation") or "")
+    )
+)
 ```
 
 ### Trends Analysis {#trends_appendix}
 
-```{r}
-#| results: asis
+```{python}
 #| echo: false
-md(content$appendix$trends$description)
+#| output: asis
+
+appendix_trends = appendix.get("trends") or {}
+
+display(
+    Markdown(
+        str(appendix_trends.get("description") or "")
+    )
+)
 ```
 
 ### Contingency Matrix and Cohen's Kappa {#tables_appendix}
 
-```{r}
-#| results: asis
+```{python}
 #| echo: false
-md(content$appendix$contingency$description)
+#| output: asis
+
+appendix_contingency = appendix.get("contingency") or {}
+
+display(
+    Markdown(
+        str(appendix_contingency.get("description") or "")
+    )
+)
 ```
 
 | | VIIRS Positive | VIIRS Negative | VIIRS No Trend |
@@ -201,18 +476,30 @@ md(content$appendix$contingency$description)
 | **MODIS Negative** | d | e | f |
 | **MODIS No Trend** | g | h | i |
 
-```{r}
-#| results: asis
+```{python}
 #| echo: false
-md(content$appendix$contingency$interpretation)
+#| output: asis
+
+display(
+    Markdown(
+        str(appendix_contingency.get("interpretation") or "")
+    )
+)
 ```
 
 #### Cohen's Kappa: Measuring Agreement Beyond Chance
 
-```{r}
-#| results: asis
+```{python}
 #| echo: false
-md(content$appendix$kappa$introduction)
+#| output: asis
+
+appendix_kappa = appendix.get("kappa") or {}
+
+display(
+    Markdown(
+        str(appendix_kappa.get("introduction") or "")
+    )
+)
 ```
 
 ::: {.netpp-equation-panel}
@@ -253,4 +540,3 @@ $$
 :::
 
 :::
-
