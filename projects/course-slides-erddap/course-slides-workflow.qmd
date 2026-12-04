@@ -2,6 +2,7 @@
 pagetitle: "Secure Automated ERDDAP Workflow"
 anchor-sections: false
 page-layout: full
+jupyter: python3
 format:
   html:
     toc: false
@@ -12,159 +13,153 @@ resources:
   - images/**
 ---
 
-```{r}
+```{python}
 #| echo: false
-#| results: asis
-#| message: false
-#| warning: false
+#| output: asis
 
-library(yaml)
-library(htmltools)
-library(commonmark)
+import yaml
+import re
+import markdown
+
+from html import escape
+from IPython.display import display, HTML
 
 # ==========================================================
 # LOAD PAGES CMS CONTENT
 # ==========================================================
 
-content <- yaml::read_yaml(
-  "../../content/course-slides-workflow.yml"
-)
+with open(
+    "../../content/course-slides-workflow.yml",
+    encoding="utf-8"
+) as f:
+    content = yaml.safe_load(f) or {}
 
 # ==========================================================
 # HELPERS
 # ==========================================================
 
-`%||%` <- function(x, y) {
-  if (is.null(x)) y else x
-}
+def esc(value):
+    return escape(
+        str(value if value is not None else ""),
+        quote=True
+    )
 
-esc <- function(x) {
-  htmltools::htmlEscape(
-    as.character(x %||% ""),
-    attribute = TRUE
-  )
-}
 
-md <- function(x) {
-  commonmark::markdown_html(
-    as.character(x %||% ""),
-    extensions = c("table", "strikethrough")
-  )
-}
+def md(value):
+    return markdown.markdown(
+        str(value if value is not None else ""),
+        extensions=["tables", "extra", "sane_lists"]
+    )
 
-emit <- function(...) {
-  cat(..., "\n", sep = "")
-}
 
-has_content <- function(x) {
-  !is.null(x) &&
-    length(x) > 0 &&
-    nzchar(trimws(as.character(x)[1]))
-}
+def has_content(value):
+    return value is not None and bool(str(value).strip())
 
-page_url <- function(x) {
 
-  url <- trimws(as.character(x %||% ""))
+def page_url(value):
 
-  if (grepl("^(https?:)?//", url)) {
-    return(url)
-  }
+    url = str(value or "").strip()
 
-  sub(
-    "\\.qmd(?=([?#]|$))",
-    ".html",
-    url,
-    perl = TRUE
-  )
-}
+    if re.match(r"^(https?:)?//", url):
+        return url
+
+    return re.sub(
+        r"\.qmd(?=([?#]|$))",
+        ".html",
+        url
+    )
+
+
+html_parts = []
+
+
+def emit(*args):
+    html_parts.append("".join(str(arg) for arg in args))
+
 
 # ==========================================================
 # CONTENT
 # ==========================================================
 
-navigation <- content$navigation %||% list()
-hero <- content$hero %||% list()
-introduction <- content$introduction %||% list()
-workflow <- content$workflow %||% list()
-end_product <- content$end_product %||% list()
-assessment <- content$assessment %||% list()
+navigation = content.get("navigation") or {}
+hero = content.get("hero") or {}
+introduction = content.get("introduction") or {}
+workflow = content.get("workflow") or {}
+end_product = content.get("end_product") or {}
+assessment = content.get("assessment") or {}
 
 # ==========================================================
 # SECTION HEADING HELPER
 # ==========================================================
 
-render_heading <- function(title, eyebrow = "") {
+def render_heading(title, eyebrow=""):
 
-  emit('<div class="course-workflow-section-heading">')
+    emit('<div class="course-workflow-section-heading">')
 
-  if (has_content(eyebrow)) {
+    if has_content(eyebrow):
+        emit(
+            '<span class="course-workflow-section-eyebrow">',
+            esc(eyebrow),
+            '</span>'
+        )
+
     emit(
-      '<span class="course-workflow-section-eyebrow">',
-      esc(eyebrow),
-      '</span>'
+        '<h2>',
+        esc(title),
+        '</h2>'
     )
-  }
 
-  emit(
-    '<h2>',
-    esc(title),
-    '</h2>'
-  )
+    emit('</div>')
 
-  emit('</div>')
-}
 
 # ==========================================================
 # IMAGE RENDERING HELPER
 # ==========================================================
 
-render_image <- function(item) {
+def render_image(item):
 
-  if (!has_content(item$image)) {
-    return(invisible(NULL))
-  }
+    if not has_content(item.get("image")):
+        return
 
-  emit('<figure class="course-workflow-figure">')
+    emit('<figure class="course-workflow-figure">')
 
-  emit(
-    '<img src="', esc(item$image), '" ',
-    'alt="', esc(item$image_alt), '" ',
-    'loading="lazy">'
-  )
-
-  if (has_content(item$image_caption)) {
     emit(
-      '<figcaption>',
-      esc(item$image_caption),
-      '</figcaption>'
+        '<img src="', esc(item.get("image")), '" ',
+        'alt="', esc(item.get("image_alt")), '" ',
+        'loading="lazy">'
     )
-  }
 
-  emit('</figure>')
-}
+    if has_content(item.get("image_caption")):
+        emit(
+            '<figcaption>',
+            esc(item.get("image_caption")),
+            '</figcaption>'
+        )
+
+    emit('</figure>')
+
 
 # ==========================================================
 # DESCRIPTION HELPER
 # ==========================================================
 
-render_description <- function(item) {
+def render_description(item):
 
-  if (has_content(item$description)) {
+    if has_content(item.get("description")):
 
-    emit(
-      '<div class="course-workflow-description">',
-      md(item$description),
-      '</div>'
-    )
-  }
-}
+        emit(
+            '<div class="course-workflow-description">',
+            md(item.get("description")),
+            '</div>'
+        )
+
 
 # ==========================================================
 # PAGE WRAPPER
 # ==========================================================
 
 emit(
-  '<div class="course-slides-page course-workflow-page">'
+    '<div class="course-slides-page course-workflow-page">'
 )
 
 # ==========================================================
@@ -172,38 +167,32 @@ emit(
 # ==========================================================
 
 emit(
-  '<nav class="course-slides-project-nav" ',
-  'aria-label="Secure ERDDAP Automation navigation">'
+    '<nav class="course-slides-project-nav" ',
+    'aria-label="Secure ERDDAP Automation navigation">'
 )
 
-for (link in navigation$links %||% list()) {
+for link in navigation.get("links") or []:
 
-  url <- page_url(link$url)
+    url = page_url(link.get("url"))
 
-  active <- identical(
-    basename(sub("[?#].*$", "", url)),
-    "course-slides-workflow.html"
-  )
+    filename = re.split(r"[?#]", url)[0].rsplit("/", 1)[-1]
 
-  classes <- paste0(
-    "course-slides-nav-link",
-    if (active) " active is-active" else ""
-  )
+    active = filename == "course-slides-workflow.html"
 
-  aria <- if (active) {
-    ' aria-current="page"'
-  } else {
-    ""
-  }
+    classes = "course-slides-nav-link"
 
-  emit(
-    '<a class="', classes, '" ',
-    'href="', esc(url), '"',
-    aria, '>',
-    esc(link$label),
-    '</a>'
-  )
-}
+    if active:
+        classes += " active is-active"
+
+    aria = ' aria-current="page"' if active else ""
+
+    emit(
+        '<a class="', classes, '" ',
+        'href="', esc(url), '"',
+        aria, '>',
+        esc(link.get("label")),
+        '</a>'
+    )
 
 emit('</nav>')
 
@@ -213,29 +202,27 @@ emit('</nav>')
 
 emit('<section class="course-workflow-hero">')
 
-if (has_content(hero$eyebrow)) {
+if has_content(hero.get("eyebrow")):
 
-  emit(
-    '<span class="course-workflow-hero-eyebrow">',
-    esc(hero$eyebrow),
-    '</span>'
-  )
-}
+    emit(
+        '<span class="course-workflow-hero-eyebrow">',
+        esc(hero.get("eyebrow")),
+        '</span>'
+    )
 
 emit(
-  '<h1>',
-  esc(hero$title),
-  '</h1>'
+    '<h1>',
+    esc(hero.get("title")),
+    '</h1>'
 )
 
-if (has_content(hero$subtitle)) {
+if has_content(hero.get("subtitle")):
 
-  emit(
-    '<p class="course-workflow-hero-subtitle">',
-    esc(hero$subtitle),
-    '</p>'
-  )
-}
+    emit(
+        '<p class="course-workflow-hero-subtitle">',
+        esc(hero.get("subtitle")),
+        '</p>'
+    )
 
 emit('</section>')
 
@@ -244,23 +231,22 @@ emit('</section>')
 # ==========================================================
 
 emit(
-  '<section class="course-workflow-section" ',
-  'id="workflow-overview">'
+    '<section class="course-workflow-section" ',
+    'id="workflow-overview">'
 )
 
 render_heading(
-  introduction$title,
-  introduction$eyebrow
+    introduction.get("title"),
+    introduction.get("eyebrow")
 )
 
-intro_class <- if (has_content(introduction$image)) {
-  "course-workflow-intro"
-} else {
-  "course-workflow-intro is-text-only"
-}
+intro_class = "course-workflow-intro"
+
+if not has_content(introduction.get("image")):
+    intro_class += " is-text-only"
 
 emit(
-  '<article class="', intro_class, '">'
+    '<article class="', intro_class, '">'
 )
 
 emit('<div class="course-workflow-intro-content">')
@@ -269,14 +255,13 @@ render_description(introduction)
 
 emit('</div>')
 
-if (has_content(introduction$image)) {
+if has_content(introduction.get("image")):
 
-  emit('<div class="course-workflow-intro-media">')
+    emit('<div class="course-workflow-intro-media">')
 
-  render_image(introduction)
+    render_image(introduction)
 
-  emit('</div>')
-}
+    emit('</div>')
 
 emit('</article>')
 emit('</section>')
@@ -286,49 +271,48 @@ emit('</section>')
 # ==========================================================
 
 emit(
-  '<section class="course-workflow-section" ',
-  'id="workflow-steps">'
+    '<section class="course-workflow-section" ',
+    'id="workflow-steps">'
 )
 
 render_heading(
-  workflow$title,
-  workflow$eyebrow
+    workflow.get("title"),
+    workflow.get("eyebrow")
 )
 
-steps <- workflow$steps %||% list()
+steps = workflow.get("steps") or []
 
 # ----------------------------------------------------------
 # Workflow step navigation
 # ----------------------------------------------------------
 
-if (length(steps) > 0) {
-
-  emit(
-    '<nav class="course-workflow-step-nav" ',
-    'aria-label="Workflow steps">'
-  )
-
-  for (i in seq_along(steps)) {
-
-    step <- steps[[i]]
-
-    number <- step$number %||% as.character(i)
+if steps:
 
     emit(
-      '<a class="course-workflow-step-nav-item" ',
-      'href="#workflow-step-', i, '">',
-      '<span class="course-workflow-step-nav-number">',
-      esc(number),
-      '</span>',
-      '<span class="course-workflow-step-nav-label">',
-      esc(step$tag %||% step$title),
-      '</span>',
-      '</a>'
+        '<nav class="course-workflow-step-nav" ',
+        'aria-label="Workflow steps">'
     )
-  }
 
-  emit('</nav>')
-}
+    for i, step in enumerate(steps, start=1):
+
+        number = step.get("number")
+
+        if number is None:
+            number = str(i)
+
+        emit(
+            '<a class="course-workflow-step-nav-item" ',
+            'href="#workflow-step-', i, '">',
+            '<span class="course-workflow-step-nav-number">',
+            esc(number),
+            '</span>',
+            '<span class="course-workflow-step-nav-label">',
+            esc(step.get("tag") or step.get("title")),
+            '</span>',
+            '</a>'
+        )
+
+    emit('</nav>')
 
 # ----------------------------------------------------------
 # Individual workflow steps
@@ -336,139 +320,129 @@ if (length(steps) > 0) {
 
 emit('<div class="course-workflow-steps">')
 
-for (i in seq_along(steps)) {
+for i, step in enumerate(steps, start=1):
 
-  step <- steps[[i]]
+    number = step.get("number")
 
-  number <- step$number %||% as.character(i)
+    if number is None:
+        number = str(i)
 
-  step_id <- paste0(
-    "workflow-step-",
-    i
-  )
-
-  emit(
-    '<article class="course-workflow-step" ',
-    'id="', step_id, '">'
-  )
-
-  # --------------------------------------------------------
-  # Step heading
-  # --------------------------------------------------------
-
-  emit('<header class="course-workflow-step-header">')
-
-  emit(
-    '<span class="course-workflow-step-number" ',
-    'aria-hidden="true">',
-    esc(number),
-    '</span>'
-  )
-
-  emit('<div class="course-workflow-step-heading">')
-
-  if (has_content(step$tag)) {
+    step_id = f"workflow-step-{i}"
 
     emit(
-      '<span class="course-workflow-step-tag">',
-      esc(step$tag),
-      '</span>'
+        '<article class="course-workflow-step" ',
+        'id="', step_id, '">'
     )
-  }
 
-  emit(
-    '<h3>Step ',
-    esc(number),
-    ': ',
-    esc(step$title),
-    '</h3>'
-  )
+    # ------------------------------------------------------
+    # Step heading
+    # ------------------------------------------------------
 
-  emit('</div>')
-  emit('</header>')
-
-  # --------------------------------------------------------
-  # Step image and description
-  # --------------------------------------------------------
-
-  body_class <- if (has_content(step$image)) {
-    "course-workflow-step-body"
-  } else {
-    "course-workflow-step-body is-text-only"
-  }
-
-  emit(
-    '<div class="', body_class, '">'
-  )
-
-  if (has_content(step$image)) {
-
-    emit('<div class="course-workflow-step-media">')
-
-    render_image(step)
-
-    emit('</div>')
-  }
-
-  emit('<div class="course-workflow-step-content">')
-
-  render_description(step)
-
-  emit('</div>')
-  emit('</div>')
-  emit('</article>')
-
-  # --------------------------------------------------------
-  # Optional supporting sections
-  # --------------------------------------------------------
-
-  supporting_sections <- step$supporting_sections %||% list()
-
-  for (support in supporting_sections) {
-
-    support_class <- if (has_content(support$image)) {
-      "course-workflow-support"
-    } else {
-      "course-workflow-support is-text-only"
-    }
+    emit('<header class="course-workflow-step-header">')
 
     emit(
-      '<article class="', support_class, '">'
-    )
-
-    emit('<div class="course-workflow-support-content">')
-
-    if (has_content(support$eyebrow)) {
-
-      emit(
-        '<span class="course-workflow-support-eyebrow">',
-        esc(support$eyebrow),
+        '<span class="course-workflow-step-number" ',
+        'aria-hidden="true">',
+        esc(number),
         '</span>'
-      )
-    }
-
-    emit(
-      '<h3>',
-      esc(support$title),
-      '</h3>'
     )
 
-    render_description(support)
+    emit('<div class="course-workflow-step-heading">')
+
+    if has_content(step.get("tag")):
+
+        emit(
+            '<span class="course-workflow-step-tag">',
+            esc(step.get("tag")),
+            '</span>'
+        )
+
+    emit(
+        '<h3>Step ',
+        esc(number),
+        ': ',
+        esc(step.get("title")),
+        '</h3>'
+    )
 
     emit('</div>')
+    emit('</header>')
 
-    if (has_content(support$image)) {
+    # ------------------------------------------------------
+    # Step image and description
+    # ------------------------------------------------------
 
-      emit('<div class="course-workflow-support-media">')
+    body_class = "course-workflow-step-body"
 
-      render_image(support)
+    if not has_content(step.get("image")):
+        body_class += " is-text-only"
 
-      emit('</div>')
-    }
+    emit(
+        '<div class="', body_class, '">'
+    )
 
+    if has_content(step.get("image")):
+
+        emit('<div class="course-workflow-step-media">')
+
+        render_image(step)
+
+        emit('</div>')
+
+    emit('<div class="course-workflow-step-content">')
+
+    render_description(step)
+
+    emit('</div>')
+    emit('</div>')
     emit('</article>')
-  }
-}
+
+    # ------------------------------------------------------
+    # Optional supporting sections
+    # ------------------------------------------------------
+
+    supporting_sections = step.get("supporting_sections") or []
+
+    for support in supporting_sections:
+
+        support_class = "course-workflow-support"
+
+        if not has_content(support.get("image")):
+            support_class += " is-text-only"
+
+        emit(
+            '<article class="', support_class, '">'
+        )
+
+        emit('<div class="course-workflow-support-content">')
+
+        if has_content(support.get("eyebrow")):
+
+            emit(
+                '<span class="course-workflow-support-eyebrow">',
+                esc(support.get("eyebrow")),
+                '</span>'
+            )
+
+        emit(
+            '<h3>',
+            esc(support.get("title")),
+            '</h3>'
+        )
+
+        render_description(support)
+
+        emit('</div>')
+
+        if has_content(support.get("image")):
+
+            emit('<div class="course-workflow-support-media">')
+
+            render_image(support)
+
+            emit('</div>')
+
+        emit('</article>')
 
 emit('</div>')
 emit('</section>')
@@ -478,33 +452,31 @@ emit('</section>')
 # ==========================================================
 
 emit(
-  '<section class="course-workflow-section" ',
-  'id="end-product">'
+    '<section class="course-workflow-section" ',
+    'id="end-product">'
 )
 
 render_heading(
-  end_product$title,
-  end_product$eyebrow
+    end_product.get("title"),
+    end_product.get("eyebrow")
 )
 
-product_class <- if (has_content(end_product$image)) {
-  "course-workflow-product"
-} else {
-  "course-workflow-product is-text-only"
-}
+product_class = "course-workflow-product"
+
+if not has_content(end_product.get("image")):
+    product_class += " is-text-only"
 
 emit(
-  '<article class="', product_class, '">'
+    '<article class="', product_class, '">'
 )
 
-if (has_content(end_product$image)) {
+if has_content(end_product.get("image")):
 
-  emit('<div class="course-workflow-product-media">')
+    emit('<div class="course-workflow-product-media">')
 
-  render_image(end_product)
+    render_image(end_product)
 
-  emit('</div>')
-}
+    emit('</div>')
 
 emit('<div class="course-workflow-product-content">')
 
@@ -519,55 +491,47 @@ emit('</section>')
 # ==========================================================
 
 emit(
-  '<section class="course-workflow-section" ',
-  'id="strengths-and-limitations">'
+    '<section class="course-workflow-section" ',
+    'id="strengths-and-limitations">'
 )
 
 render_heading(
-  assessment$title,
-  assessment$eyebrow
+    assessment.get("title"),
+    assessment.get("eyebrow")
 )
 
 emit('<div class="course-workflow-assessment-grid">')
 
-for (card in assessment$cards %||% list()) {
+for card in assessment.get("cards") or []:
 
-  card_style <- card$style %||% ""
+    card_style = card.get("style") or ""
 
-  card_class <- "course-workflow-assessment-card"
+    card_class = "course-workflow-assessment-card"
 
-  if (card_style %in% c("strengths", "limitations")) {
-
-    card_class <- paste0(
-      card_class,
-      " is-",
-      card_style
-    )
-  }
-
-  emit(
-    '<article class="', card_class, '">'
-  )
-
-  if (has_content(card$tag)) {
+    if card_style in ("strengths", "limitations"):
+        card_class += f" is-{card_style}"
 
     emit(
-      '<span class="course-workflow-assessment-tag">',
-      esc(card$tag),
-      '</span>'
+        '<article class="', card_class, '">'
     )
-  }
 
-  emit(
-    '<h3>',
-    esc(card$title),
-    '</h3>'
-  )
+    if has_content(card.get("tag")):
 
-  render_description(card)
+        emit(
+            '<span class="course-workflow-assessment-tag">',
+            esc(card.get("tag")),
+            '</span>'
+        )
 
-  emit('</article>')
-}
+    emit(
+        '<h3>',
+        esc(card.get("title")),
+        '</h3>'
+    )
+
+    render_description(card)
+
+    emit('</article>')
 
 emit('</div>')
 emit('</section>')
@@ -577,4 +541,10 @@ emit('</section>')
 # ==========================================================
 
 emit('</div>')
+
+# ==========================================================
+# DISPLAY PAGE
+# ==========================================================
+
+display(HTML("\n".join(html_parts)))
 ```

@@ -1,188 +1,259 @@
 ---
 pagetitle: "Secure ERDDAP Automation"
 anchor-sections: false
+page-layout: full
+jupyter: python3
 format:
   html:
     toc: false
-    page-layout: full
     css: ../../css/course-slides.css
+resources:
+  - images/**
 ---
 
-```{r}
-#| include: false
+```{python}
 #| echo: false
+#| output: asis
 
-library(yaml)
-library(htmltools)
-library(commonmark)
+import yaml
+import re
+import markdown
 
-content <- yaml::read_yaml("../../content/course-slides-erddap.yml")
+from html import escape
+from IPython.display import display, HTML
 
-`%||%` <- function(x, y) {
-  if (is.null(x)) y else x
-}
+# ==========================================================
+# LOAD PAGES CMS CONTENT
+# ==========================================================
 
-esc <- function(x) {
-  as.character(htmltools::htmlEscape(
-    as.character(x %||% ""),
-    attribute = TRUE
-  ))
-}
+with open(
+    "../../content/course-slides-erddap.yml",
+    encoding="utf-8"
+) as f:
+    content = yaml.safe_load(f) or {}
 
-md <- function(x) {
-  as.character(commonmark::markdown_html(
-    as.character(x %||% ""),
-    extensions = c("table", "strikethrough")
-  ))
-}
+# ==========================================================
+# HELPERS
+# ==========================================================
 
-emit <- function(...) {
-  cat(..., "\n", sep = "")
-}
-```
+def esc(value):
+    return escape(
+        str(value if value is not None else ""),
+        quote=True
+    )
 
-```{r}
-#| results: asis
-#| echo: false
+
+def md(value):
+    return markdown.markdown(
+        str(value if value is not None else ""),
+        extensions=["tables", "extra", "sane_lists"]
+    )
+
+
+def has_content(value):
+    return value is not None and bool(str(value).strip())
+
+
+def page_url(value):
+
+    url = str(value or "").strip()
+
+    if re.match(r"^(https?:)?//", url):
+        return url
+
+    return re.sub(
+        r"\.qmd(?=([?#]|$))",
+        ".html",
+        url
+    )
+
+
+html_parts = []
+
+
+def emit(*args):
+    html_parts.append("".join(str(arg) for arg in args))
+
+
+# ==========================================================
+# CONTENT
+# ==========================================================
+
+navigation = content.get("navigation") or {}
+hero = content.get("hero") or {}
+sections = content.get("sections") or {}
+
+# ==========================================================
+# PAGE WRAPPER
+# ==========================================================
 
 emit('<div class="course-slides-page">')
 
-# ============================================================
+# ==========================================================
 # PROJECT NAVIGATION
-# ============================================================
+# ==========================================================
 
 emit(
-  '<nav class="course-slides-project-nav" ',
-  'aria-label="Secure ERDDAP Automation navigation">'
+    '<nav class="course-slides-project-nav" ',
+    'aria-label="Secure ERDDAP Automation navigation">'
 )
 
-for (link in content$navigation$links) {
+for link in navigation.get("links") or []:
 
-  is_active <- identical(
-    link$url,
-    "course-slides-erddap.qmd"
-  )
+    url = page_url(link.get("url"))
 
-  active_class <- if (is_active) " active" else ""
-  aria_current <- if (is_active) ' aria-current="page"' else ""
+    filename = re.split(r"[?#]", url)[0].rsplit("/", 1)[-1]
 
-  emit(
-    '<a class="course-slides-nav-link', active_class,
-    '" href="', esc(link$url), '"',
-    aria_current, '>',
-    esc(link$label),
-    '</a>'
-  )
-}
+    active = filename == "course-slides-erddap.html"
+
+    classes = "course-slides-nav-link"
+
+    if active:
+        classes += " active is-active"
+
+    aria = ' aria-current="page"' if active else ""
+
+    emit(
+        '<a class="', classes, '" ',
+        'href="', esc(url), '"',
+        aria, '>',
+        esc(link.get("label")),
+        '</a>'
+    )
 
 emit('</nav>')
 
-
-# ============================================================
+# ==========================================================
 # HERO
-# ============================================================
+# ==========================================================
 
 emit('<section class="course-slides-hero-modern">')
 
 emit('<div class="course-slides-hero-content">')
 
-emit(
-  '<span class="course-slides-eyebrow">',
-  esc(content$hero$eyebrow),
-  '</span>'
-)
+if has_content(hero.get("eyebrow")):
+
+    emit(
+        '<span class="course-slides-eyebrow">',
+        esc(hero.get("eyebrow")),
+        '</span>'
+    )
 
 emit(
-  '<h1>',
-  esc(content$hero$title),
-  '</h1>'
+    '<h1>',
+    esc(hero.get("title")),
+    '</h1>'
 )
 
-emit(
-  '<p class="course-slides-hero-subtitle">',
-  esc(content$hero$subtitle),
-  '</p>'
-)
+if has_content(hero.get("subtitle")):
+
+    emit(
+        '<p class="course-slides-hero-subtitle">',
+        esc(hero.get("subtitle")),
+        '</p>'
+    )
 
 emit('</div>')
 
-emit('<div class="course-slides-hero-image">')
+if has_content(hero.get("image")):
 
-emit(
-  '<img src="', esc(content$hero$image),
-  '" alt="', esc(content$hero$image_alt),
-  '">'
-)
+    emit('<div class="course-slides-hero-image">')
 
-emit('</div>')
+    emit(
+        '<img src="', esc(hero.get("image")),
+        '" alt="', esc(hero.get("image_alt")),
+        '">'
+    )
+
+    emit('</div>')
 
 emit('</section>')
 
-
-# ============================================================
+# ==========================================================
 # PROJECT SECTIONS
-# ============================================================
+# ==========================================================
 
-emit('<section class="course-slides-section" id="project-sections">')
+emit(
+    '<section class="course-slides-section" ',
+    'id="project-sections">'
+)
 
 emit('<div class="course-slides-section-heading">')
 
-emit(
-  '<span class="course-slides-section-eyebrow">',
-  esc(content$sections$eyebrow),
-  '</span>'
-)
+if has_content(sections.get("eyebrow")):
+
+    emit(
+        '<span class="course-slides-section-eyebrow">',
+        esc(sections.get("eyebrow")),
+        '</span>'
+    )
 
 emit(
-  '<h2>',
-  esc(content$sections$title),
-  '</h2>'
+    '<h2>',
+    esc(sections.get("title")),
+    '</h2>'
 )
 
 emit('</div>')
 
+# ==========================================================
+# PROJECT CARDS
+# ==========================================================
+
 emit('<div class="course-slides-card-grid">')
 
-for (card in content$sections$cards) {
+for card in sections.get("cards") or []:
 
-  emit('<article class="course-slides-card">')
+    emit('<article class="course-slides-card">')
 
-  emit(
-    '<span class="course-slides-card-tag">',
-    esc(card$tag),
-    '</span>'
-  )
+    if has_content(card.get("tag")):
 
-  emit(
-    '<h3>',
-    esc(card$title),
-    '</h3>'
-  )
+        emit(
+            '<span class="course-slides-card-tag">',
+            esc(card.get("tag")),
+            '</span>'
+        )
 
-  emit('<div class="course-slides-card-description">')
+    emit(
+        '<h3>',
+        esc(card.get("title")),
+        '</h3>'
+    )
 
-  emit(md(card$description))
+    if has_content(card.get("description")):
 
-  emit('</div>')
+        emit('<div class="course-slides-card-description">')
 
-  emit(
-    '<a class="course-slides-primary-button" href="',
-    esc(card$button_url), '">',
-    esc(card$button_label),
-    '</a>'
-  )
+        emit(md(card.get("description")))
 
-  emit('</article>')
-}
+        emit('</div>')
+
+    if has_content(card.get("button_url")):
+
+        url = page_url(card.get("button_url"))
+
+        emit(
+            '<a class="course-slides-primary-button" ',
+            'href="', esc(url), '">',
+            esc(card.get("button_label")),
+            '</a>'
+        )
+
+    emit('</article>')
 
 emit('</div>')
 
 emit('</section>')
 
-
-# ============================================================
-# CLOSE PAGE
-# ============================================================
+# ==========================================================
+# CLOSE PAGE WRAPPER
+# ==========================================================
 
 emit('</div>')
+
+# ==========================================================
+# DISPLAY PAGE
+# ==========================================================
+
+display(HTML("\n".join(html_parts)))
 ```

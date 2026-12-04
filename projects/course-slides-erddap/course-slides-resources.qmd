@@ -2,6 +2,7 @@
 pagetitle: "Resources"
 anchor-sections: false
 page-layout: full
+jupyter: python3
 format:
   html:
     toc: false
@@ -12,87 +13,85 @@ resources:
   - resources/**
 ---
 
-```{r}
+```{python}
 #| echo: false
-#| results: asis
-#| message: false
-#| warning: false
+#| output: asis
 
-library(yaml)
-library(htmltools)
-library(commonmark)
+import yaml
+import re
+import markdown
+
+from html import escape
+from IPython.display import display, HTML
 
 # ==========================================================
 # LOAD PAGES CMS CONTENT
 # ==========================================================
 
-content <- yaml::read_yaml(
-  "../../content/course-slides-resources.yml"
-)
+with open(
+    "../../content/course-slides-resources.yml",
+    encoding="utf-8"
+) as f:
+    content = yaml.safe_load(f) or {}
 
 # ==========================================================
 # HELPERS
 # ==========================================================
 
-`%||%` <- function(x, y) {
-  if (is.null(x)) y else x
-}
+def esc(value):
+    return escape(
+        str(value if value is not None else ""),
+        quote=True
+    )
 
-esc <- function(x) {
-  htmltools::htmlEscape(
-    as.character(x %||% ""),
-    attribute = TRUE
-  )
-}
 
-md <- function(x) {
-  commonmark::markdown_html(
-    as.character(x %||% ""),
-    extensions = c("table", "strikethrough")
-  )
-}
+def md(value):
+    return markdown.markdown(
+        str(value if value is not None else ""),
+        extensions=["tables", "extra", "sane_lists"]
+    )
 
-emit <- function(...) {
-  cat(..., "\n", sep = "")
-}
 
-has_content <- function(x) {
-  !is.null(x) &&
-    length(x) > 0 &&
-    nzchar(trimws(as.character(x)[1]))
-}
+def has_content(value):
+    return value is not None and bool(str(value).strip())
 
-page_url <- function(x) {
 
-  url <- trimws(as.character(x %||% ""))
+def page_url(value):
 
-  if (grepl("^(https?:)?//", url)) {
-    return(url)
-  }
+    url = str(value or "").strip()
 
-  sub(
-    "\\.qmd(?=([?#]|$))",
-    ".html",
-    url,
-    perl = TRUE
-  )
-}
+    if re.match(r"^(https?:)?//", url):
+        return url
+
+    return re.sub(
+        r"\.qmd(?=([?#]|$))",
+        ".html",
+        url
+    )
+
+
+html_parts = []
+
+
+def emit(*args):
+    html_parts.append("".join(str(arg) for arg in args))
+
 
 # ==========================================================
 # CONTENT
 # ==========================================================
 
-navigation <- content$navigation %||% list()
-hero <- content$hero %||% list()
-resources <- content$resources %||% list()
-acknowledgements <- content$acknowledgements %||% list()
+navigation = content.get("navigation") or {}
+hero = content.get("hero") or {}
+resources = content.get("resources") or {}
+acknowledgements = content.get("acknowledgements") or {}
 
 # ==========================================================
 # PAGE WRAPPER
 # ==========================================================
 
 emit(
-  '<div class="course-slides-page course-resources-page">'
+    '<div class="course-slides-page course-resources-page">'
 )
 
 # ==========================================================
@@ -100,38 +99,32 @@ emit(
 # ==========================================================
 
 emit(
-  '<nav class="course-slides-project-nav" ',
-  'aria-label="Secure ERDDAP Automation navigation">'
+    '<nav class="course-slides-project-nav" ',
+    'aria-label="Secure ERDDAP Automation navigation">'
 )
 
-for (link in navigation$links %||% list()) {
+for link in navigation.get("links") or []:
 
-  url <- page_url(link$url)
+    url = page_url(link.get("url"))
 
-  active <- identical(
-    basename(sub("[?#].*$", "", url)),
-    "course-slides-resources.html"
-  )
+    filename = re.split(r"[?#]", url)[0].rsplit("/", 1)[-1]
 
-  classes <- paste0(
-    "course-slides-nav-link",
-    if (active) " active is-active" else ""
-  )
+    active = filename == "course-slides-resources.html"
 
-  aria <- if (active) {
-    ' aria-current="page"'
-  } else {
-    ""
-  }
+    classes = "course-slides-nav-link"
 
-  emit(
-    '<a class="', classes, '" ',
-    'href="', esc(url), '"',
-    aria, '>',
-    esc(link$label),
-    '</a>'
-  )
-}
+    if active:
+        classes += " active is-active"
+
+    aria = ' aria-current="page"' if active else ""
+
+    emit(
+        '<a class="', classes, '" ',
+        'href="', esc(url), '"',
+        aria, '>',
+        esc(link.get("label")),
+        '</a>'
+    )
 
 emit('</nav>')
 
@@ -141,28 +134,27 @@ emit('</nav>')
 
 emit('<section class="course-resources-hero">')
 
-if (has_content(hero$eyebrow)) {
-  emit(
-    '<span class="course-resources-hero-eyebrow">',
-    esc(hero$eyebrow),
-    '</span>'
-  )
-}
+if has_content(hero.get("eyebrow")):
+
+    emit(
+        '<span class="course-resources-hero-eyebrow">',
+        esc(hero.get("eyebrow")),
+        '</span>'
+    )
 
 emit(
-  '<h1>',
-  esc(hero$title),
-  '</h1>'
+    '<h1>',
+    esc(hero.get("title")),
+    '</h1>'
 )
 
-if (has_content(hero$description)) {
+if has_content(hero.get("description")):
 
-  emit(
-    '<div class="course-resources-hero-description">',
-    md(hero$description),
-    '</div>'
-  )
-}
+    emit(
+        '<div class="course-resources-hero-description">',
+        md(hero.get("description")),
+        '</div>'
+    )
 
 emit('</section>')
 
@@ -171,8 +163,8 @@ emit('</section>')
 # ==========================================================
 
 emit(
-  '<section class="course-resources-section" ',
-  'id="tutorials-and-resources">'
+    '<section class="course-resources-section" ',
+    'id="tutorials-and-resources">'
 )
 
 # ----------------------------------------------------------
@@ -180,21 +172,21 @@ emit(
 # ----------------------------------------------------------
 
 emit(
-  '<div class="course-resources-section-heading">'
+    '<div class="course-resources-section-heading">'
 )
 
-if (has_content(resources$eyebrow)) {
-  emit(
-    '<span class="course-resources-section-eyebrow">',
-    esc(resources$eyebrow),
-    '</span>'
-  )
-}
+if has_content(resources.get("eyebrow")):
+
+    emit(
+        '<span class="course-resources-section-eyebrow">',
+        esc(resources.get("eyebrow")),
+        '</span>'
+    )
 
 emit(
-  '<h2>',
-  esc(resources$title),
-  '</h2>'
+    '<h2>',
+    esc(resources.get("title")),
+    '</h2>'
 )
 
 emit('</div>')
@@ -205,107 +197,102 @@ emit('</div>')
 
 emit('<div class="course-resources-grid">')
 
-for (card in resources$cards %||% list()) {
+for card in resources.get("cards") or []:
 
-  emit('<article class="course-resources-card">')
+    emit('<article class="course-resources-card">')
 
-  # Resource category
+    # Resource category
 
-  if (has_content(card$tag)) {
-    emit(
-      '<span class="course-resources-card-tag">',
-      esc(card$tag),
-      '</span>'
-    )
-  }
+    if has_content(card.get("tag")):
 
-  # Resource title
+        emit(
+            '<span class="course-resources-card-tag">',
+            esc(card.get("tag")),
+            '</span>'
+        )
 
-  emit(
-    '<h3>',
-    esc(card$title),
-    '</h3>'
-  )
-
-  # File type
-
-  if (has_content(card$file_type)) {
-    emit(
-      '<div class="course-resources-file-type">',
-      '<i class="bi bi-file-earmark-text" ',
-      'aria-hidden="true"></i>',
-      '<span>',
-      esc(card$file_type),
-      '</span>',
-      '</div>'
-    )
-  }
-
-  # Description
-
-  if (has_content(card$description)) {
-    emit(
-      '<div class="course-resources-card-description">',
-      md(card$description),
-      '</div>'
-    )
-  }
-
-  # --------------------------------------------------------
-  # Resource button
-  # --------------------------------------------------------
-
-  if (has_content(card$button_url)) {
-
-    url <- page_url(card$button_url)
-
-    external <- grepl(
-      "^(https?:)?//",
-      url
-    )
-
-    downloadable <- isTRUE(card$download)
-
-    download_attr <- if (downloadable) {
-      ' download'
-    } else {
-      ""
-    }
-
-    target <- if (external && !downloadable) {
-      ' target="_blank" rel="noopener noreferrer"'
-    } else {
-      ""
-    }
-
-    button_icon <- if (downloadable) {
-      "bi-download"
-    } else {
-      "bi-arrow-up-right"
-    }
-
-    default_label <- if (downloadable) {
-      "Download Resource"
-    } else {
-      "View Resource"
-    }
+    # Resource title
 
     emit(
-      '<a class="course-resources-button" ',
-      'href="', esc(url), '"',
-      download_attr,
-      target, '>',
-      '<span>',
-      esc(card$button_label %||% default_label),
-      '</span>',
-      '<i class="bi ', button_icon, '" ',
-      'aria-hidden="true"></i>',
-      '</a>'
+        '<h3>',
+        esc(card.get("title")),
+        '</h3>'
     )
-  }
 
-  emit('</article>')
-}
+    # File type
+
+    if has_content(card.get("file_type")):
+
+        emit(
+            '<div class="course-resources-file-type">',
+            '<i class="bi bi-file-earmark-text" ',
+            'aria-hidden="true"></i>',
+            '<span>',
+            esc(card.get("file_type")),
+            '</span>',
+            '</div>'
+        )
+
+    # Description
+
+    if has_content(card.get("description")):
+
+        emit(
+            '<div class="course-resources-card-description">',
+            md(card.get("description")),
+            '</div>'
+        )
+
+    # ------------------------------------------------------
+    # Resource button
+    # ------------------------------------------------------
+
+    if has_content(card.get("button_url")):
+
+        url = page_url(card.get("button_url"))
+
+        external = bool(
+            re.match(r"^(https?:)?//", url)
+        )
+
+        downloadable = card.get("download") is True
+
+        download_attr = ' download' if downloadable else ""
+
+        target = (
+            ' target="_blank" rel="noopener noreferrer"'
+            if external and not downloadable
+            else ""
+        )
+
+        button_icon = (
+            "bi-download"
+            if downloadable
+            else "bi-arrow-up-right"
+        )
+
+        default_label = (
+            "Download Resource"
+            if downloadable
+            else "View Resource"
+        )
+
+        button_label = card.get("button_label") or default_label
+
+        emit(
+            '<a class="course-resources-button" ',
+            'href="', esc(url), '"',
+            download_attr,
+            target, '>',
+            '<span>',
+            esc(button_label),
+            '</span>',
+            '<i class="bi ', button_icon, '" ',
+            'aria-hidden="true"></i>',
+            '</a>'
+        )
+
+    emit('</article>')
 
 emit('</div>')
 emit('</section>')
@@ -315,34 +302,34 @@ emit('</section>')
 # ==========================================================
 
 emit(
-  '<section class="course-resources-section" ',
-  'id="acknowledgements">'
+    '<section class="course-resources-section" ',
+    'id="acknowledgements">'
 )
 
 emit(
-  '<div class="course-resources-section-heading">'
+    '<div class="course-resources-section-heading">'
 )
 
-if (has_content(acknowledgements$eyebrow)) {
-  emit(
-    '<span class="course-resources-section-eyebrow">',
-    esc(acknowledgements$eyebrow),
-    '</span>'
-  )
-}
+if has_content(acknowledgements.get("eyebrow")):
+
+    emit(
+        '<span class="course-resources-section-eyebrow">',
+        esc(acknowledgements.get("eyebrow")),
+        '</span>'
+    )
 
 emit(
-  '<h2>',
-  esc(acknowledgements$title),
-  '</h2>'
+    '<h2>',
+    esc(acknowledgements.get("title")),
+    '</h2>'
 )
 
 emit('</div>')
 
 emit(
-  '<div class="course-resources-acknowledgements">',
-  md(acknowledgements$description),
-  '</div>'
+    '<div class="course-resources-acknowledgements">',
+    md(acknowledgements.get("description")),
+    '</div>'
 )
 
 emit('</section>')
@@ -352,4 +339,10 @@ emit('</section>')
 # ==========================================================
 
 emit('</div>')
+
+# ==========================================================
+# DISPLAY PAGE
+# ==========================================================
+
+display(HTML("\n".join(html_parts)))
 ```

@@ -2,6 +2,7 @@
 pagetitle: "Automated Access to Password-Protected ERDDAP Datasets"
 anchor-sections: false
 page-layout: full
+jupyter: python3
 format:
   html:
     toc: false
@@ -12,141 +13,143 @@ resources:
   - images/**
 ---
 
-```{r}
+```{python}
 #| echo: false
-#| results: asis
-#| message: false
-#| warning: false
+#| output: asis
 
-library(yaml)
-library(htmltools)
-library(commonmark)
+import yaml
+import re
+import markdown
+
+from html import escape
+from IPython.display import display, HTML
 
 # ==========================================================
 # LOAD PAGES CMS CONTENT
 # ==========================================================
 
-content <- yaml::read_yaml(
-  "../../content/course-slides-overview.yml"
-)
+with open(
+    "../../content/course-slides-overview.yml",
+    encoding="utf-8"
+) as f:
+    content = yaml.safe_load(f) or {}
 
 # ==========================================================
 # HELPERS
 # ==========================================================
 
-`%||%` <- function(x, y) {
-  if (is.null(x)) y else x
-}
+def esc(value):
+    return escape(
+        str(value if value is not None else ""),
+        quote=True
+    )
 
-esc <- function(x) {
-  htmltools::htmlEscape(
-    as.character(x %||% ""),
-    attribute = TRUE
-  )
-}
 
-md <- function(x) {
-  commonmark::markdown_html(
-    as.character(x %||% ""),
-    extensions = c("table", "strikethrough")
-  )
-}
+def md(value):
+    return markdown.markdown(
+        str(value if value is not None else ""),
+        extensions=["tables", "extra", "sane_lists"]
+    )
 
-emit <- function(...) {
-  cat(..., "\n", sep = "")
-}
 
-has_content <- function(x) {
-  !is.null(x) &&
-    length(x) > 0 &&
-    nzchar(trimws(as.character(x)[1]))
-}
+def has_content(value):
+    return value is not None and bool(str(value).strip())
 
-page_url <- function(x) {
-  sub(
-    "\\.qmd(?=([?#]|$))",
-    ".html",
-    as.character(x %||% ""),
-    perl = TRUE
-  )
-}
+
+def page_url(value):
+
+    url = str(value or "").strip()
+
+    if re.match(r"^(https?:)?//", url):
+        return url
+
+    return re.sub(
+        r"\.qmd(?=([?#]|$))",
+        ".html",
+        url
+    )
+
+
+html_parts = []
+
+
+def emit(*args):
+    html_parts.append("".join(str(arg) for arg in args))
+
 
 # ==========================================================
 # CONTENT
 # ==========================================================
 
-navigation <- content$navigation %||% list()
-hero <- content$hero %||% list()
-sections <- content$sections %||% list()
+navigation = content.get("navigation") or {}
+hero = content.get("hero") or {}
+sections = content.get("sections") or []
 
 # ==========================================================
 # IMAGE RENDERING
 # ==========================================================
 
-render_image <- function(card) {
+def render_image(card):
 
-  if (!has_content(card$image)) {
-    return(invisible(NULL))
-  }
+    if not has_content(card.get("image")):
+        return
 
-  emit(
-    '<figure class="course-overview-figure">'
-  )
+    emit('<figure class="course-overview-figure">')
 
-  emit(
-    '<img src="', esc(card$image), '" ',
-    'alt="', esc(card$image_alt), '" ',
-    'loading="lazy">'
-  )
-
-  if (has_content(card$image_caption)) {
     emit(
-      '<figcaption>',
-      esc(card$image_caption),
-      '</figcaption>'
+        '<img src="', esc(card.get("image")), '" ',
+        'alt="', esc(card.get("image_alt")), '" ',
+        'loading="lazy">'
     )
-  }
 
-  emit('</figure>')
-}
+    if has_content(card.get("image_caption")):
+
+        emit(
+            '<figcaption>',
+            esc(card.get("image_caption")),
+            '</figcaption>'
+        )
+
+    emit('</figure>')
+
 
 # ==========================================================
 # CARD CONTENT
 # ==========================================================
 
-render_card_content <- function(card) {
+def render_card_content(card):
 
-  if (has_content(card$tag)) {
-    emit(
-      '<span class="course-overview-card-tag">',
-      esc(card$tag),
-      '</span>'
-    )
-  }
+    if has_content(card.get("tag")):
 
-  if (has_content(card$title)) {
-    emit(
-      '<h3>',
-      esc(card$title),
-      '</h3>'
-    )
-  }
+        emit(
+            '<span class="course-overview-card-tag">',
+            esc(card.get("tag")),
+            '</span>'
+        )
 
-  if (has_content(card$description)) {
-    emit(
-      '<div class="course-overview-card-description">',
-      md(card$description),
-      '</div>'
-    )
-  }
-}
+    if has_content(card.get("title")):
+
+        emit(
+            '<h3>',
+            esc(card.get("title")),
+            '</h3>'
+        )
+
+    if has_content(card.get("description")):
+
+        emit(
+            '<div class="course-overview-card-description">',
+            md(card.get("description")),
+            '</div>'
+        )
+
 
 # ==========================================================
 # PAGE WRAPPER
 # ==========================================================
 
 emit(
-  '<div class="course-slides-page course-overview-page">'
+    '<div class="course-slides-page course-overview-page">'
 )
 
 # ==========================================================
@@ -154,38 +157,32 @@ emit(
 # ==========================================================
 
 emit(
-  '<nav class="course-slides-project-nav" ',
-  'aria-label="Secure ERDDAP Automation navigation">'
+    '<nav class="course-slides-project-nav" ',
+    'aria-label="Secure ERDDAP Automation navigation">'
 )
 
-for (link in navigation$links %||% list()) {
+for link in navigation.get("links") or []:
 
-  url <- page_url(link$url)
+    url = page_url(link.get("url"))
 
-  active <- identical(
-    basename(url),
-    "course-slides-overview.html"
-  )
+    filename = re.split(r"[?#]", url)[0].rsplit("/", 1)[-1]
 
-  classes <- paste0(
-    "course-slides-nav-link",
-    if (active) " is-active" else ""
-  )
+    active = filename == "course-slides-overview.html"
 
-  aria <- if (active) {
-    ' aria-current="page"'
-  } else {
-    ""
-  }
+    classes = "course-slides-nav-link"
 
-  emit(
-    '<a class="', classes, '" ',
-    'href="', esc(url), '"',
-    aria, '>',
-    esc(link$label),
-    '</a>'
-  )
-}
+    if active:
+        classes += " active is-active"
+
+    aria = ' aria-current="page"' if active else ""
+
+    emit(
+        '<a class="', classes, '" ',
+        'href="', esc(url), '"',
+        aria, '>',
+        esc(link.get("label")),
+        '</a>'
+    )
 
 emit('</nav>')
 
@@ -195,27 +192,27 @@ emit('</nav>')
 
 emit('<section class="course-overview-hero">')
 
-if (has_content(hero$eyebrow)) {
-  emit(
-    '<span class="course-overview-eyebrow">',
-    esc(hero$eyebrow),
-    '</span>'
-  )
-}
+if has_content(hero.get("eyebrow")):
+
+    emit(
+        '<span class="course-overview-eyebrow">',
+        esc(hero.get("eyebrow")),
+        '</span>'
+    )
 
 emit(
-  '<h1>',
-  esc(hero$title),
-  '</h1>'
+    '<h1>',
+    esc(hero.get("title")),
+    '</h1>'
 )
 
-if (has_content(hero$subtitle)) {
-  emit(
-    '<p class="course-overview-hero-subtitle">',
-    esc(hero$subtitle),
-    '</p>'
-  )
-}
+if has_content(hero.get("subtitle")):
+
+    emit(
+        '<p class="course-overview-hero-subtitle">',
+        esc(hero.get("subtitle")),
+        '</p>'
+    )
 
 emit('</section>')
 
@@ -223,138 +220,128 @@ emit('</section>')
 # PROJECT SECTIONS
 # ==========================================================
 
-for (i in seq_along(sections)) {
+for i, section in enumerate(sections, start=1):
 
-  section <- sections[[i]]
+    layout = section.get("layout") or "two-column"
 
-  layout <- section$layout %||% "two-column"
+    cards = section.get("cards") or []
 
-  cards <- section$cards %||% list()
+    section_id = f"course-overview-section-{i}"
 
-  section_id <- paste0(
-    "course-overview-section-",
-    i
-  )
-
-  emit(
-    '<section class="course-overview-section" ',
-    'id="', section_id, '">'
-  )
-
-  # --------------------------------------------------------
-  # Section heading
-  # --------------------------------------------------------
-
-  emit(
-    '<div class="course-overview-section-heading">'
-  )
-
-  if (has_content(section$eyebrow)) {
     emit(
-      '<span class="course-overview-section-eyebrow">',
-      esc(section$eyebrow),
-      '</span>'
+        '<section class="course-overview-section" ',
+        'id="', section_id, '">'
     )
-  }
 
-  emit(
-    '<h2>',
-    esc(section$title),
-    '</h2>'
-  )
+    # ------------------------------------------------------
+    # Section heading
+    # ------------------------------------------------------
 
-  emit('</div>')
+    emit(
+        '<div class="course-overview-section-heading">'
+    )
 
-  # --------------------------------------------------------
-  # Feature layout
-  # --------------------------------------------------------
-
-  if (identical(layout, "feature")) {
-
-    for (card in cards) {
-
-      emit(
-        '<article class="course-overview-feature">'
-      )
-
-      emit(
-        '<div class="course-overview-feature-content">'
-      )
-
-      render_card_content(card)
-
-      emit('</div>')
-
-      if (has_content(card$image)) {
+    if has_content(section.get("eyebrow")):
 
         emit(
-          '<div class="course-overview-feature-media">'
+            '<span class="course-overview-section-eyebrow">',
+            esc(section.get("eyebrow")),
+            '</span>'
         )
-
-        render_image(card)
-
-        emit('</div>')
-      }
-
-      emit('</article>')
-    }
-
-  # --------------------------------------------------------
-  # Standard card layout
-  # --------------------------------------------------------
-
-  } else {
-
-    grid_class <- if (identical(layout, "single-column")) {
-      "course-overview-grid is-single-column"
-    } else {
-      "course-overview-grid"
-    }
 
     emit(
-      '<div class="', grid_class, '">'
+        '<h2>',
+        esc(section.get("title")),
+        '</h2>'
     )
 
-    for (card in cards) {
-
-      card_style <- card$style %||% ""
-
-      card_class <- "course-overview-card"
-
-      if (card_style %in% c("before", "after")) {
-        card_class <- paste0(
-          card_class,
-          " is-",
-          card_style
-        )
-      }
-
-      emit(
-        '<article class="', card_class, '">'
-      )
-
-      emit(
-        '<div class="course-overview-card-content">'
-      )
-
-      render_card_content(card)
-
-      emit('</div>')
-
-      render_image(card)
-
-      emit('</article>')
-    }
-
     emit('</div>')
-  }
 
-  emit('</section>')
-}
+    # ------------------------------------------------------
+    # Feature layout
+    # ------------------------------------------------------
+
+    if layout == "feature":
+
+        for card in cards:
+
+            emit(
+                '<article class="course-overview-feature">'
+            )
+
+            emit(
+                '<div class="course-overview-feature-content">'
+            )
+
+            render_card_content(card)
+
+            emit('</div>')
+
+            if has_content(card.get("image")):
+
+                emit(
+                    '<div class="course-overview-feature-media">'
+                )
+
+                render_image(card)
+
+                emit('</div>')
+
+            emit('</article>')
+
+    # ------------------------------------------------------
+    # Standard card layout
+    # ------------------------------------------------------
+
+    else:
+
+        grid_class = "course-overview-grid"
+
+        if layout == "single-column":
+            grid_class += " is-single-column"
+
+        emit(
+            '<div class="', grid_class, '">'
+        )
+
+        for card in cards:
+
+            card_style = card.get("style") or ""
+
+            card_class = "course-overview-card"
+
+            if card_style in ("before", "after"):
+                card_class += f" is-{card_style}"
+
+            emit(
+                '<article class="', card_class, '">'
+            )
+
+            emit(
+                '<div class="course-overview-card-content">'
+            )
+
+            render_card_content(card)
+
+            emit('</div>')
+
+            render_image(card)
+
+            emit('</article>')
+
+        emit('</div>')
+
+    emit('</section>')
 
 # ==========================================================
 # CLOSE PAGE WRAPPER
 # ==========================================================
 
 emit('</div>')
+
+# ==========================================================
+# DISPLAY PAGE
+# ==========================================================
+
+display(HTML("\n".join(html_parts)))
 ```
